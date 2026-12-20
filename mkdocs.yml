@@ -1,0 +1,79 @@
+# Online edition of book/, published to GitHub Pages by .github/workflows/pages.yml.
+# Local preview: pip install -r docs-site/requirements.txt && mkdocs serve
+site_name: 想想的 3–6 岁自然万物大百科
+site_url: https://zyaochen.github.io/xiangxiang-encyclopedia/
+site_description: 献给想想妈妈和想想的 3–6 岁手绘+实拍双轨自然大百科：195 个动植物与自然万物词条 · 24 对易混好朋友 · 195 张公版实拍 WebP + 手绘科普图解 · 离线「想想的自然博物馆」PWA 游乐场与 A4 寻宝打印卡。
+repo_url: https://github.com/zyaochen/xiangxiang-encyclopedia
+repo_name: zyaochen/xiangxiang-encyclopedia
+edit_uri: blob/main/book/
+docs_dir: book
+site_dir: site
+copyright: 献给想想和妈妈 · <a href="https://github.com/zyaochen/xiangxiang-encyclopedia">xiangxiang-encyclopedia</a> · <a href="https://zyaochen.github.io/xiangxiang-3to6/">姐妹馆：想想的 3–6 岁成长手账</a> · MIT
+
+theme:
+  name: material
+  custom_dir: docs-site/overrides
+  language: zh
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.sections
+    - navigation.path
+    - navigation.footer
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - content.action.view
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: 切换到夜间模式 }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: 切换到暖纸模式 }
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      # lunr.zh needs a server-side segmenter; split on every CJK character instead.
+      lang: en
+      separator: '[\s​\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])|(?<=[㐀-鿿])|(?=[㐀-鿿])'
+
+hooks:
+  - docs-site/hooks.py
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - footnotes
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+extra:
+  repo_prefix: "book"
+  nav_stages:
+    共读指南与安全: 零、爸妈共读指南与安全红线（WOND-01 ~ 02）
+    动物王国: 一、动物王国（WOND-03 ~ 08 · 80 种）
+    植物与菌类花园: 二、植物与菌类花园（WOND-09 ~ 12 · 50 种）
+    天气、四季与地球: 三、天气、四季与地球（WOND-13 · 20 词）
+    星空与宇宙: 四、星空与宇宙（WOND-14 · 15 词）
+    人体小工厂: 五、人体小工厂（WOND-15 · 15 词）
+    身边的交通与机械: 六、身边的交通与机械（WOND-16 · 15 词）
+    对比、寻宝与打印: 七、易混好朋友、出门寻宝与打印（WOND-17 ~ 18）
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/zyaochen/xiangxiang-encyclopedia

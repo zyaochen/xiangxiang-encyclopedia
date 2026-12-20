@@ -1,0 +1,28 @@
+{# Route homepage (WOND-00) through home.html to render the Natural Museum Hero above H1. #}
+{% set base_file = "home.html" if page and page.is_homepage else "base.html" %}
+{% extends base_file %}
+
+{% block announce %}
+  <div class="pg-announce">
+    <span class="pg-announce-dot" aria-hidden="true"></span>
+    <span class="pg-announce-tag">想想的自然博物馆</span>
+    <span class="pg-announce-text">195 个实拍+手绘万物词条 · 想想比身高尺 · 24 对易混翻翻卡 · 语音朗读 · 支持离线收藏与 A4 寻宝打印</span>
+    <a class="pg-announce-cta" href="{{ 'playground/' | url }}">
+      <span>打开博物馆</span>
+      <span class="pg-announce-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="pg-announce-cta" href="{{ 'playground/#print' | url }}">
+      <span>🖨️ A4 寻宝打印</span>
+    </a>
+  </div>
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/stylesheets/site.css' | url }}">
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'assets/javascripts/site.js' | url }}"></script>
+{% endblock %}

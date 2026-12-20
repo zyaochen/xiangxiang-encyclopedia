@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "想想的自然探险家护照（仅存本机浏览器 localStorage & IndexedDB，绝不上传）",
+  "type": "object",
+  "properties": {
+    "child_name": { "type": "string", "default": "想想" },
+    "height_cm": { "type": "number", "minimum": 70, "maximum": 140, "default": 100 },
+    "age_band": { "type": "string", "enum": ["age3", "age4", "age5"], "default": "age3" },
+    "spotted_entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string" },
+          "place": { "type": "string" },
+          "quote": { "type": "string" }
+        }
+      }
+    },
+    "favorites": { "type": "array", "items": { "type": "string" } },
+    "quiz_done": { "type": "array", "items": { "type": "string" } },
+    "night_mode": { "type": "boolean", "default": false }
+  }
+}

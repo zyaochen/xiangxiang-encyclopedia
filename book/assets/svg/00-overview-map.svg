@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 490" width="860" height="490" role="img" aria-label="00-overview-map">
+  <defs><pattern id="dots-6b0db41c" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.15" fill="#E7E1D3" /></pattern></defs>
+  <rect x="0" y="0" width="860" height="490" rx="18" fill="#FCFBF7" />
+  <rect x="4" y="4" width="852" height="482" rx="15" fill="url(#dots-6b0db41c)" stroke="#DFD8C8" stroke-width="1.8" />
+  <rect x="28" y="-3" width="66" height="16" rx="3" fill="#FEF3C7" fill-opacity="0.9" stroke="#E5C98B" stroke-width="1" transform="rotate(-4 61 5)" />
+  <rect x="764" y="-2" width="66" height="16" rx="3" fill="#DCFCE7" fill-opacity="0.88" stroke="#86EFAC" stroke-width="1" transform="rotate(3 797 6)" />
+  <text x="430.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.0" font-weight="700" fill="#2B2D42" text-anchor="middle">想想的 3–6 岁自然万物大百科 · 六大主题全景图</text>
+  <text x="430.0" y="62.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="500" fill="#5C6378" text-anchor="middle">195 个实拍 + 手绘双轨词条 · 24 对易混好朋友 · 6 大实地探险场景</text>
+  <line x1="36" y1="76" x2="824" y2="76" stroke="#DFD8C8" stroke-width="1.5" stroke-dasharray="6,5" />
+  <rect x="37.0" y="100.0" width="250.0" height="140.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 48.1,96.2 Q 159.0,96.2 269.7,95.5 Q 284.0,96.0 284.2,110.0 Q 284.4,166.0 284.5,222.0 Q 284.0,236.0 270.0,236.5 Q 159.0,235.9 48.0,236.2 Q 34.0,236.0 34.3,222.0 Q 34.9,166.0 33.5,110.0 Q 34.0,96.0 47.5,95.4 Z" fill="#FFFFFF" stroke="#C85A32" stroke-width="1.8" />
+  <rect x="203.0" y="111.2" width="54.0" height="21.5" rx="10.8" fill="#FCEAE3" stroke="#C85A32" stroke-width="1.3" />
+  <text x="230.0" y="126.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#7C2D12" text-anchor="middle">80 种</text>
+  <text x="50.0" y="128.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#7C2D12" text-anchor="start">一 · 动物王国</text>
+  <line x1="48" y1="142" x2="270" y2="142" stroke="#FCEAE3" stroke-width="2" />
+  <text x="50.0" y="166.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">哺乳 / 飞鸟 / 海洋 / 爬行 / 昆虫 </text>
+  <text x="50.0" y="186.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">/ 恐龙</text>
+  <text x="50.0" y="220.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="500" fill="#5C6378" text-anchor="start">实拍 WebP + 三层分龄口播 + 小问答</text>
+  <rect x="307.0" y="100.0" width="250.0" height="140.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 317.7,96.2 Q 429.0,96.0 540.4,95.7 Q 554.0,96.0 554.3,110.0 Q 553.8,166.0 553.7,222.0 Q 554.0,236.0 540.0,235.5 Q 429.0,235.4 318.0,236.6 Q 304.0,236.0 304.0,222.0 Q 303.1,166.0 304.0,110.0 Q 304.0,96.0 318.1,95.9 Z" fill="#FFFFFF" stroke="#1F6E4A" stroke-width="1.8" />
+  <rect x="473.0" y="111.2" width="54.0" height="21.5" rx="10.8" fill="#DCFCE7" stroke="#1F6E4A" stroke-width="1.3" />
+  <text x="500.0" y="126.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#14532D" text-anchor="middle">50 种</text>
+  <text x="320.0" y="128.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#14532D" text-anchor="start">二 · 植物与菌类</text>
+  <line x1="318" y1="142" x2="540" y2="142" stroke="#DCFCE7" stroke-width="2" />
+  <text x="320.0" y="166.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">小区树花 / 菜场根茎叶 / 奇异植物 </text>
+  <text x="320.0" y="186.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">/ 菌藓</text>
+  <text x="320.0" y="220.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="500" fill="#5C6378" text-anchor="start">实拍 WebP + 三层分龄口播 + 小问答</text>
+  <rect x="577.0" y="100.0" width="250.0" height="140.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 588.3,95.7 Q 699.0,96.3 810.0,96.2 Q 824.0,96.0 824.1,110.0 Q 824.4,166.0 823.8,222.0 Q 824.0,236.0 810.0,236.0 Q 699.0,235.2 588.0,235.8 Q 574.0,236.0 574.4,222.0 Q 574.8,166.0 573.4,110.0 Q 574.0,96.0 588.6,95.8 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+  <rect x="743.0" y="111.2" width="54.0" height="21.5" rx="10.8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3" />
+  <text x="770.0" y="126.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">20 词</text>
+  <text x="590.0" y="128.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#1E3A8A" text-anchor="start">三 · 天气与地球</text>
+  <line x1="588" y1="142" x2="810" y2="142" stroke="#DBEAFE" stroke-width="2" />
+  <text x="590.0" y="166.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">彩虹雷电 / 四季变化 / 火山地震 / </text>
+  <text x="590.0" y="186.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">溶洞土壤</text>
+  <text x="590.0" y="220.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="500" fill="#5C6378" text-anchor="start">实拍 WebP + 三层分龄口播 + 小问答</text>
+  <rect x="37.0" y="264.0" width="250.0" height="140.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 47.7,259.8 Q 159.0,260.7 269.5,259.7 Q 284.0,260.0 284.2,274.0 Q 283.8,330.0 283.7,386.0 Q 284.0,400.0 270.0,400.1 Q 159.0,399.4 48.0,400.4 Q 34.0,400.0 34.2,386.0 Q 33.7,330.0 34.0,274.0 Q 34.0,260.0 47.9,260.2 Z" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8" />
+  <rect x="203.0" y="275.2" width="54.0" height="21.5" rx="10.8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.3" />
+  <text x="230.0" y="290.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4C1D95" text-anchor="middle">15 词</text>
+  <text x="50.0" y="292.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#4C1D95" text-anchor="start">四 · 星空与宇宙</text>
+  <line x1="48" y1="306" x2="270" y2="306" stroke="#EDE9FE" stroke-width="2" />
+  <text x="50.0" y="330.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">太阳月亮 / 八大行星 / 流星彗星 / </text>
+  <text x="50.0" y="350.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">空间站</text>
+  <text x="50.0" y="384.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="500" fill="#5C6378" text-anchor="start">实拍 WebP + 三层分龄口播 + 小问答</text>
+  <rect x="307.0" y="264.0" width="250.0" height="140.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 318.2,260.0 Q 429.0,260.2 539.6,259.5 Q 554.0,260.0 553.7,274.0 Q 554.3,330.0 553.9,386.0 Q 554.0,400.0 540.0,399.4 Q 429.0,400.9 318.0,399.8 Q 304.0,400.0 304.0,386.0 Q 304.9,330.0 304.3,274.0 Q 304.0,260.0 318.1,260.4 Z" fill="#FFFFFF" stroke="#BE185D" stroke-width="1.8" />
+  <rect x="473.0" y="275.2" width="54.0" height="21.5" rx="10.8" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.3" />
+  <text x="500.0" y="290.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#831843" text-anchor="middle">15 词</text>
+  <text x="320.0" y="292.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#831843" text-anchor="start">五 · 人体小工厂</text>
+  <line x1="318" y1="306" x2="540" y2="306" stroke="#FCE7F3" stroke-width="2" />
+  <text x="320.0" y="330.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">护眼乳牙 / 心跳呼吸 / 消化做梦 / </text>
+  <text x="320.0" y="350.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">睡觉长高</text>
+  <text x="320.0" y="384.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="500" fill="#5C6378" text-anchor="start">实拍 WebP + 三层分龄口播 + 小问答</text>
+  <rect x="577.0" y="264.0" width="250.0" height="140.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 587.8,260.5 Q 699.0,259.9 810.5,259.6 Q 824.0,260.0 824.2,274.0 Q 824.1,330.0 824.1,386.0 Q 824.0,400.0 810.0,399.5 Q 699.0,400.8 588.0,399.5 Q 574.0,400.0 574.0,386.0 Q 574.6,330.0 574.1,274.0 Q 574.0,260.0 588.2,259.8 Z" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8" />
+  <rect x="743.0" y="275.2" width="54.0" height="21.5" rx="10.8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3" />
+  <text x="770.0" y="290.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#78350F" text-anchor="middle">15 词</text>
+  <text x="590.0" y="292.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" fill="#78350F" text-anchor="start">六 · 交通与机械</text>
+  <line x1="588" y1="306" x2="810" y2="306" stroke="#FEF3C7" stroke-width="2" />
+  <text x="590.0" y="330.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">119/120/110 / 挖掘机高铁 / 电梯</text>
+  <text x="590.0" y="350.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="400" fill="#2B2D42" text-anchor="start">安全红线</text>
+  <text x="590.0" y="384.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="500" fill="#5C6378" text-anchor="start">实拍 WebP + 三层分龄口播 + 小问答</text>
+  <rect x="37.0" y="428.0" width="792.0" height="36.0" rx="12" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 46.3,424.3 Q 430.0,424.3 813.5,423.8 Q 826.0,424.0 826.2,436.0 Q 827.0,442.0 825.5,448.0 Q 826.0,460.0 814.0,460.5 Q 430.0,459.0 46.0,459.5 Q 34.0,460.0 33.7,448.0 Q 33.0,442.0 33.7,436.0 Q 34.0,424.0 46.5,423.8 Z" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8" />
+  <text x="430.0" y="447.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" fill="#134E4A" text-anchor="middle">双轨设计：真实开放许可照片让孩子在动物园/公园一眼认出 + 暖纸手绘科普图解讲透原理，零广告离线可用</text>
+</svg>

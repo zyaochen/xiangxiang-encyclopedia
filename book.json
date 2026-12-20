@@ -1,0 +1,24 @@
+{
+  "title": "想想的 3–6 岁自然万物大百科",
+  "github_user": "zyaochen",
+  "repo": "xiangxiang-encyclopedia",
+  "author": "陈子瑶",
+  "description": "献给想想妈妈和想想的 3–6 岁手绘+实拍双轨自然大百科：六大主题卷 · 195 个动植物与自然万物词条 · 24 对易混好朋友 · 195 张公版高清实拍 WebP 照片 + 暖纸手绘科普 SVG 图解 · 可离线收藏到手机的「想想的自然博物馆」PWA 游乐场与 A4 无屏打印寻宝卡。",
+  "prefix": "WOND",
+  "stages": [
+    "共读指南与安全",
+    "动物王国",
+    "植物与菌类花园",
+    "天气、四季与地球",
+    "星空与宇宙",
+    "人体小工厂",
+    "身边的交通与机械",
+    "对比、寻宝与打印"
+  ],
+  "min_chars": 1500,
+  "max_chars": 80000,
+  "min_figs": 1,
+  "entry_count": 195,
+  "lookalike_count": 24,
+  "scene_count": 6
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-label="17-lookalikes-cheatsheet">
+  <defs><pattern id="dots-046df187" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.15" fill="#E7E1D3" /></pattern></defs>
+  <rect x="0" y="0" width="860" height="460" rx="18" fill="#FCFBF7" />
+  <rect x="4" y="4" width="852" height="452" rx="15" fill="url(#dots-046df187)" stroke="#DFD8C8" stroke-width="1.8" />
+  <rect x="28" y="-3" width="66" height="16" rx="3" fill="#FEF3C7" fill-opacity="0.9" stroke="#E5C98B" stroke-width="1" transform="rotate(-4 61 5)" />
+  <rect x="764" y="-2" width="66" height="16" rx="3" fill="#DCFCE7" fill-opacity="0.88" stroke="#86EFAC" stroke-width="1" transform="rotate(3 797 6)" />
+  <text x="430.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.0" font-weight="700" fill="#2B2D42" text-anchor="middle">高频易混好朋友 · 一秒钟认出来的小口诀</text>
+  <text x="430.0" y="62.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="500" fill="#5C6378" text-anchor="middle">全书收录 24 对易混对照卡，这里是动物园和菜市场最常考倒大人的 6 对！</text>
+  <line x1="36" y1="76" x2="824" y2="76" stroke="#DFD8C8" stroke-width="1.5" stroke-dasharray="6,5" />
+  <rect x="37.0" y="98.0" width="382.0" height="100.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 47.9,93.8 Q 225.0,93.9 402.4,94.4 Q 416.0,94.0 416.6,108.0 Q 415.0,144.0 415.9,180.0 Q 416.0,194.0 402.0,193.9 Q 225.0,193.3 48.0,193.8 Q 34.0,194.0 33.9,180.0 Q 34.0,144.0 34.4,108.0 Q 34.0,94.0 47.8,94.2 Z" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8" />
+  <rect x="78.6" y="107.0" width="94.9" height="22.0" rx="11.0" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3" />
+  <text x="126.0" y="122.3" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#78350F" text-anchor="middle">猎豹 vs 花豹</text>
+  <text x="50.0" y="148.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">脸上两条黑泪痕、实心小圆点是猎豹；无泪痕、空心玫瑰斑会上树</text>
+  <text x="50.0" y="166.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">是花豹。</text>
+  <rect x="447.0" y="98.0" width="382.0" height="100.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 458.2,94.2 Q 635.0,93.4 811.8,93.8 Q 826.0,94.0 825.6,108.0 Q 826.8,144.0 826.0,180.0 Q 826.0,194.0 812.0,193.4 Q 635.0,193.9 458.0,193.4 Q 444.0,194.0 444.1,180.0 Q 444.8,144.0 443.7,108.0 Q 444.0,94.0 458.4,94.3 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+  <rect x="488.6" y="107.0" width="94.9" height="22.0" rx="11.0" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3" />
+  <text x="536.0" y="122.3" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#1E3A8A" text-anchor="middle">海豹 vs 海狮</text>
+  <text x="460.0" y="148.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">没外耳廓、肚皮蠕动爬是海豹；有小耳朵、前鳍撑地走还会顶球是</text>
+  <text x="460.0" y="166.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">海狮。</text>
+  <rect x="37.0" y="212.0" width="382.0" height="100.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 48.5,207.9 Q 225.0,207.5 402.0,208.3 Q 416.0,208.0 415.5,222.0 Q 416.8,258.0 415.4,294.0 Q 416.0,308.0 402.0,308.5 Q 225.0,307.8 48.0,308.0 Q 34.0,308.0 33.9,294.0 Q 33.3,258.0 33.8,222.0 Q 34.0,208.0 47.9,207.4 Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" />
+  <rect x="78.6" y="221.0" width="94.9" height="22.0" rx="11.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3" />
+  <text x="126.0" y="236.3" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#134E4A" text-anchor="middle">海龟 vs 陆龟</text>
+  <text x="50.0" y="262.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">前肢像船桨一生海里游是海龟；四腿像小象柱子背高穹顶是陆龟。</text>
+  <rect x="447.0" y="212.0" width="382.0" height="100.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 458.0,208.1 Q 635.0,207.5 811.8,208.3 Q 826.0,208.0 825.4,222.0 Q 826.4,258.0 825.5,294.0 Q 826.0,308.0 812.0,308.4 Q 635.0,308.9 458.0,307.7 Q 444.0,308.0 444.5,294.0 Q 443.3,258.0 443.5,222.0 Q 444.0,208.0 457.6,207.5 Z" fill="#FFFFFF" stroke="#C85A32" stroke-width="1.8" />
+  <rect x="488.6" y="221.0" width="94.9" height="22.0" rx="11.0" fill="#FCEAE3" stroke="#C85A32" stroke-width="1.3" />
+  <text x="536.0" y="236.3" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#7C2D12" text-anchor="middle">蜜蜂 vs 胡蜂</text>
+  <text x="460.0" y="262.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">毛茸茸胖嘟嘟采花蜜是蜜蜂；细腰光滑黄黑条纹易发脾气是胡蜂。</text>
+  <rect x="37.0" y="326.0" width="382.0" height="100.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 47.7,322.0 Q 225.0,322.4 401.5,321.9 Q 416.0,322.0 416.0,336.0 Q 416.0,372.0 416.1,408.0 Q 416.0,422.0 402.0,422.4 Q 225.0,422.9 48.0,421.9 Q 34.0,422.0 34.0,408.0 Q 34.8,372.0 33.9,336.0 Q 34.0,322.0 48.1,321.5 Z" fill="#FFFFFF" stroke="#1F6E4A" stroke-width="1.8" />
+  <rect x="78.6" y="335.0" width="94.9" height="22.0" rx="11.0" fill="#DCFCE7" stroke="#1F6E4A" stroke-width="1.3" />
+  <text x="126.0" y="350.3" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#14532D" text-anchor="middle">土豆 vs 红薯</text>
+  <text x="50.0" y="376.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">长芽眼的是地下块茎（土豆）；光滑长须根的是地下块根（红薯）</text>
+  <text x="50.0" y="394.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">。</text>
+  <rect x="447.0" y="326.0" width="382.0" height="100.0" rx="14" fill="#E4DEC9" opacity="0.65" />
+  <path d="M 457.9,321.5 Q 635.0,322.3 812.1,322.6 Q 826.0,322.0 825.6,336.0 Q 825.4,372.0 826.6,408.0 Q 826.0,422.0 812.0,421.5 Q 635.0,422.4 458.0,422.2 Q 444.0,422.0 443.9,408.0 Q 444.7,372.0 443.6,336.0 Q 444.0,322.0 458.4,322.1 Z" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8" />
+  <rect x="488.6" y="335.0" width="94.9" height="22.0" rx="11.0" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.3" />
+  <text x="536.0" y="350.3" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#4C1D95" text-anchor="middle">翼龙 vs 恐龙</text>
+  <text x="460.0" y="376.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#2B2D42" text-anchor="start">恐龙在陆地上直立行走；会飞的翼龙是独立亲戚，不是恐龙！</text>
+  <text x="430.0" y="445.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" fill="#5C6378" text-anchor="middle">在游乐场「易混翻翻卡」标签页里，24 对都能点图对照、玩猜一猜！</text>
+</svg>
