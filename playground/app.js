@@ -11,9 +11,10 @@
   const ECOSYSTEMS = DATA.ecosystems || [];
   const SCENE_LABELS = DATA.sceneLabels || {};
   const SVG_ASSETS = DATA.svgAssets || [];
+  const RESTORATION_ASSETS = DATA.restorationAssets || [];
   const BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 
-  const CACHE_NAME = "xiangxiang-encyclopedia-v2";
+  const CACHE_NAME = "xiangxiang-encyclopedia-v3";
   const STORAGE_KEY = "xiangxiang_encyclopedia_profile_v1";
   const IDB_NAME = "xiangxiang_encyclopedia_photos_v1";
   const IDB_STORE = "kid_photos";
@@ -276,6 +277,7 @@
       ...ENTRIES.map((e) => e.photo),
       ...ENTRIES.filter((e) => e.audio).map((e) => e.audio),
       ...SVG_ASSETS,
+      ...RESTORATION_ASSETS,
     ];
     const unique = [...new Set(urls)];
     let done = 0;
@@ -606,7 +608,7 @@
               <span class="code-badge">${esc(e.code)}</span>
               ${spotted ? '<span class="stamp-badge">✓ 见过啦</span>' : ""}
               ${e.audio ? '<span class="audio-badge">🔊 真声音</span>' : ""}
-              ${e.restoration_svg ? '<span class="dino-badge">🎨 双图复原</span>' : ""}
+              ${e.restoration_img ? '<span class="dino-badge">🎨 博物馆复原</span>' : ""}
             </div>
             <div class="entry-body">
               <div class="entry-title-row">
@@ -685,11 +687,11 @@
     const kidPhoto = await getKidPhoto(entryId);
     const today = new Date().toISOString().slice(0, 10);
 
-    const showingSvg = state.modalMediaMode === "svg" && e.restoration_svg;
-    const mediaToggleHtml = e.restoration_svg
+    const showingRest = state.modalMediaMode === "svg" && e.restoration_img;
+    const mediaToggleHtml = e.restoration_img
       ? `<div class="media-toggle">
-          <button class="chip ${!showingSvg ? "active" : ""}" id="btn-mode-photo" type="button">🦴 博物馆化石实拍</button>
-          <button class="chip ${showingSvg ? "active" : ""}" id="btn-mode-svg" type="button">🎨 活着长啥样（彩色复原）</button>
+          <button class="chip ${!showingRest ? "active" : ""}" id="btn-mode-photo" type="button">🦴 博物馆化石实拍</button>
+          <button class="chip ${showingRest ? "active" : ""}" id="btn-mode-svg" type="button">🎨 活着长啥样（博物馆复原画）</button>
         </div>`
       : "";
 
@@ -716,9 +718,9 @@
       <div class="modal-hero">
         <div>
           ${mediaToggleHtml}
-          <img class="modal-photo" src="${esc(showingSvg ? e.restoration_svg : e.photo)}" alt="${esc(e.name)}" style="${showingSvg ? "aspect-ratio:auto;object-fit:contain;background:#fcfbf7;" : ""}">
+          <img class="modal-photo" src="${esc(showingRest ? e.restoration_img : e.photo)}" alt="${esc(e.name)}" style="${showingRest ? "aspect-ratio:16/10;object-fit:contain;background:#ffffff;" : ""}">
           <div class="credit-line">
-            ${showingSvg ? "暖纸手绘彩色科学复原图（MIT 原创）" : `实拍图源：${esc(e.credit)}（<a href="${esc(e.source_url)}" target="_blank" rel="noopener">原图页面</a>）`}
+            ${showingRest ? `古生物科学复原画：${esc(e.restoration_credit)}（<a href="${esc(e.restoration_url)}" target="_blank" rel="noopener">原图页面</a>）` : `实拍图源：${esc(e.credit)}（<a href="${esc(e.source_url)}" target="_blank" rel="noopener">原图页面</a>）`}
             ${e.audio ? `<br>🔊 实录音频：${esc(e.audio_credit)}` : ""}
           </div>
         </div>

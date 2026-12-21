@@ -1,0 +1,82 @@
+{
+  "tyrannosaurus-rex": {
+    "file": "assets/restorations/tyrannosaurus-rex.webp",
+    "caption": "白垩纪霸王龙彩色科学复原画",
+    "commons_title": "File:Rjpalmer tyrannosaurusrex (white background).jpg",
+    "author": "RJPalmerArt",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rjpalmer_tyrannosaurusrex_(white_background).jpg",
+    "sha256_16": "e25c7cf6dc274cc6",
+    "bytes": 21892
+  },
+  "triceratops": {
+    "file": "assets/restorations/triceratops.webp",
+    "caption": "白垩纪三角龙彩色科学复原画",
+    "commons_title": "File:Triceratops liveDB.jpg",
+    "author": "Creator: Dmitry Bogdanov",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Triceratops_liveDB.jpg",
+    "sha256_16": "3dbcaf29569212ce",
+    "bytes": 23550
+  },
+  "stegosaurus": {
+    "file": "assets/restorations/stegosaurus.webp",
+    "caption": "侏罗纪剑龙彩色科学复原画",
+    "commons_title": "File:Stegosaurus 2026.jpg",
+    "author": "Plegadis",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stegosaurus_2026.jpg",
+    "sha256_16": "b79e6ba1530b9f29",
+    "bytes": 22344
+  },
+  "brachiosaurus": {
+    "file": "assets/restorations/brachiosaurus.webp",
+    "caption": "侏罗纪腕龙彩色科学复原画",
+    "commons_title": "File:Brachiosaurus DB flipped.jpg",
+    "author": "Богданов dmitrchel@mail.ru",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_DB_flipped.jpg",
+    "sha256_16": "532476fd67d196ec",
+    "bytes": 22228
+  },
+  "ankylosaurus": {
+    "file": "assets/restorations/ankylosaurus.webp",
+    "caption": "白垩纪甲龙彩色科学复原画",
+    "commons_title": "File:Ankylosaurus 2026.jpg",
+    "author": "Plegadis",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_2026.jpg",
+    "sha256_16": "dddb4d2effe2c9db",
+    "bytes": 18682
+  },
+  "parasaurolophus": {
+    "file": "assets/restorations/parasaurolophus.webp",
+    "caption": "白垩纪副栉龙彩色科学复原画",
+    "commons_title": "File:Life reconstruction of Parasaurolophus walkeri.png",
+    "author": "Connor Ashbridge",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Parasaurolophus_walkeri.png",
+    "sha256_16": "144728763bb99c5d",
+    "bytes": 10610
+  },
+  "velociraptor": {
+    "file": "assets/restorations/velociraptor.webp",
+    "caption": "白垩纪有羽毛迅猛龙彩色科学复原画",
+    "commons_title": "File:Fred Wierum Velociraptor.png",
+    "author": "Fred Wierum",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fred_Wierum_Velociraptor.png",
+    "sha256_16": "c24d08c345d28f57",
+    "bytes": 15084
+  },
+  "pteranodon": {
+    "file": "assets/restorations/pteranodon.webp",
+    "caption": "白垩纪无齿翼龙展翅彩色科学复原画",
+    "commons_title": "File:Pteranodon BW.jpg",
+    "author": "No machine-readable author provided. ArthurWeasley~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pteranodon_BW.jpg",
+    "sha256_16": "6a45e2503e5bfd6c",
+    "bytes": 8672
+  }
+}

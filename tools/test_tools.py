@@ -47,7 +47,7 @@ class TestLicenseFilter(unittest.TestCase):
 
 class TestFigures(unittest.TestCase):
     def test_all_svgs_lint_clean_and_valid_xml(self):
-        self.assertEqual(len(build_figures.BUILDERS), 27)
+        self.assertEqual(len(build_figures.BUILDERS), 19)
         for fn in build_figures.BUILDERS:
             canvas = fn()
             self.assertEqual(canvas.validate(), [], f"{canvas.fig_id} lint failed")

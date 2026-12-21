@@ -23,7 +23,9 @@
 
 ![霸王龙实拍照片（Tyrannosaurus rex）](assets/photos/tyrannosaurus-rex.webp)
 
-![霸王龙彩色科学复原图解](assets/svg/dino-tyrannosaurus-rex.svg)
+![霸王龙博物馆级彩色科学复原画](assets/restorations/tyrannosaurus-rex.webp)
+
+*彩色复原画署名：CC BY-SA 4.0 · RJPalmerArt*
 - **姐妹馆成长手账联动**：象形汉字 `C061「龙」`（腾云驾雾、弯弯翘尾巴的东方小龙） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：全长约 1200 厘米（12 米） — 霸王龙从鼻尖到尾巴约 12 米长，相当于 12 个 1 米高的想想手拉手躺成一排，光是一颗大脑袋就有 1.5 个想想那么长！
@@ -54,7 +56,9 @@
 
 ![三角龙实拍照片（Triceratops）](assets/photos/triceratops.webp)
 
-![三角龙彩色科学复原图解](assets/svg/dino-triceratops.svg)
+![三角龙博物馆级彩色科学复原画](assets/restorations/triceratops.webp)
+
+*彩色复原画署名：CC BY 3.0 · Creator: Dmitry Bogdanov*
 - **姐妹馆成长手账联动**：象形汉字 `C153「三」`（三根整整齐齐叠好的小木棍） ｜ 象形汉字 `C061「龙」`（腾云驾雾、弯弯翘尾巴的东方小龙） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：全长约 900 厘米（9 米） — 三角龙全长约 9 米，相当于 9 个 1 米高的想想排成一队，光是它眉毛上方那两根大长角，每根就跟想想差不多高！
@@ -85,7 +89,9 @@
 
 ![剑龙实拍照片（Stegosaurus）](assets/photos/stegosaurus.webp)
 
-![剑龙彩色科学复原图解](assets/svg/dino-stegosaurus.svg)
+![剑龙博物馆级彩色科学复原画](assets/restorations/stegosaurus.webp)
+
+*彩色复原画署名：CC0 · Plegadis*
 - **姐妹馆成长手账联动**：象形汉字 `C061「龙」`（腾云驾雾、弯弯翘尾巴的东方小龙） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：全长约 900 厘米（9 米） — 剑龙全长约 9 米，相当于 9 个 1 米高的想想连成一队，可它的小脑袋特别袖珍，里面的脑子竟然只有一颗核桃大！
@@ -116,7 +122,9 @@
 
 ![腕龙实拍照片（Brachiosaurus）](assets/photos/brachiosaurus.webp)
 
-![腕龙彩色科学复原图解](assets/svg/dino-brachiosaurus.svg)
+![腕龙博物馆级彩色科学复原画](assets/restorations/brachiosaurus.webp)
+
+*彩色复原画署名：Public domain · Богданов dmitrchel@mail.ru*
 - **姐妹馆成长手账联动**：象形汉字 `C061「龙」`（腾云驾雾、弯弯翘尾巴的东方小龙） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：全长约 2200 厘米（22 米，抬头高约 12 米） — 腕龙全长约 22 米、抬头能到 12 米高，相当于 12 个 1 米高的想想叠罗汉，一抬头就能轻松吃到四层楼高的树叶！
@@ -147,7 +155,9 @@
 
 ![甲龙实拍照片（Ankylosaurus）](assets/photos/ankylosaurus.webp)
 
-![甲龙彩色科学复原图解](assets/svg/dino-ankylosaurus.svg)
+![甲龙博物馆级彩色科学复原画](assets/restorations/ankylosaurus.webp)
+
+*彩色复原画署名：CC0 · Plegadis*
 - **姐妹馆成长手账联动**：象形汉字 `C061「龙」`（腾云驾雾、弯弯翘尾巴的东方小龙） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：全长约 800 厘米（8 米） — 甲龙全长约 8 米，相当于 8 个 1 米高的想想头尾相接，宽宽矮矮的身体活像一辆长满骨头盔甲的恐龙大坦克！
@@ -178,7 +188,9 @@
 
 ![副栉龙实拍照片（Parasaurolophus）](assets/photos/parasaurolophus.webp)
 
-![副栉龙彩色科学复原图解](assets/svg/dino-parasaurolophus.svg)
+![副栉龙博物馆级彩色科学复原画](assets/restorations/parasaurolophus.webp)
+
+*彩色复原画署名：CC BY-SA 4.0 · Connor Ashbridge*
 - **姐妹馆成长手账联动**：象形汉字 `C061「龙」`（腾云驾雾、弯弯翘尾巴的东方小龙） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：全长约 950 厘米（9.5 米） — 副栉龙全长约 9.5 米，快赶上 10 个 1 米高的想想排成一队，光脑袋后面那根向后弯的长头冠就比想想还要长！
@@ -209,7 +221,9 @@
 
 ![迅猛龙实拍照片（Velociraptor）](assets/photos/velociraptor.webp)
 
-![迅猛龙彩色科学复原图解](assets/svg/dino-velociraptor.svg)
+![迅猛龙博物馆级彩色科学复原画](assets/restorations/velociraptor.webp)
+
+*彩色复原画署名：CC BY-SA 4.0 · Fred Wierum*
 - **姐妹馆成长手账联动**：象形汉字 `C061「龙」`（腾云驾雾、弯弯翘尾巴的东方小龙） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：含长尾全长约 200 厘米（站立臀高约 50 厘米） — 真实的迅猛龙虽然连上长尾巴约 2 米长，但站起来臀部只有约 50 厘米，只到 1 米高想想的膝盖到大腿，体型其实跟一只大火鸡差不多大！
@@ -240,7 +254,9 @@
 
 ![无齿翼龙实拍照片（Pteranodon）](assets/photos/pteranodon.webp)
 
-![无齿翼龙彩色科学复原图解](assets/svg/dino-pteranodon.svg)
+![无齿翼龙博物馆级彩色科学复原画](assets/restorations/pteranodon.webp)
+
+*彩色复原画署名：CC BY 2.5 · No machine-readable author provided. ArthurWeasley~commonswiki assumed (based on copyright claims).*
 - **姐妹馆成长手账联动**：象形汉字 `C061「龙」`（腾云驾雾、弯弯翘尾巴的东方小龙） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：双翼翼展约 650 厘米（6.5 米） — 无齿翼龙张开双翼宽约 6.5 米，相当于六个半 1 米高的想想手拉手伸直胳膊，像一架在古代大海上滑翔的小飞机！

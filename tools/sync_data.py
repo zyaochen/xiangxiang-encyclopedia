@@ -156,6 +156,10 @@ def load_data():
     ecosystems = (
         json.loads(eco_path.read_text(encoding="utf-8")) if eco_path.exists() else []
     )
+    rest_path = DATA_DIR / "restoration_manifest.json"
+    rest_manifest = (
+        json.loads(rest_path.read_text(encoding="utf-8")) if rest_path.exists() else {}
+    )
     return (
         entries,
         lookalikes,
@@ -164,6 +168,7 @@ def load_data():
         audio_manifest,
         cross_links,
         ecosystems,
+        rest_manifest,
     )
 
 
@@ -176,7 +181,11 @@ SEASON_CN = {
 
 
 def render_entry_block(
-    e: dict, rec: dict, audio_rec: dict | None, cross: dict | None
+    e: dict,
+    rec: dict,
+    audio_rec: dict | None,
+    cross: dict | None,
+    rest_rec: dict | None = None,
 ) -> str:
     scene_tags = " · ".join(SCENE_LABELS.get(s, s) for s in e["scenes"])
     trait_tags = " / ".join(e["traits"])
@@ -189,10 +198,10 @@ def render_entry_block(
     credit = f"实拍图源：{rec['license']} · {rec['author']}"
 
     extra_media = ""
-    dino_svg = ROOT / "book" / "assets" / "svg" / f"dino-{e['id']}.svg"
-    if dino_svg.exists():
+    if rest_rec:
         extra_media += (
-            f"\n![{e['name']}彩色科学复原图解](assets/svg/dino-{e['id']}.svg)\n"
+            f"\n![{e['name']}博物馆级彩色科学复原画]({rest_rec['file']})\n"
+            f"\n*彩色复原画署名：{rest_rec['license']} · {rest_rec['author']}*\n"
         )
     if audio_rec:
         extra_media += f"\n- **真实自然声音**：已收录 {audio_rec['duration_s']} 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）\n"
@@ -395,6 +404,7 @@ def build_volume_chapter(
     manifest: dict,
     audio_manifest: dict,
     cross_links: dict,
+    rest_manifest: dict,
 ) -> str:
     code, stage, title, svg_name, intro = CHAPTER_META[ch]
     toc_rows = [
@@ -410,7 +420,11 @@ def build_volume_chapter(
 
     blocks = "\n\n---\n\n".join(
         render_entry_block(
-            e, manifest[e["id"]], audio_manifest.get(e["id"]), cross_links.get(e["id"])
+            e,
+            manifest[e["id"]],
+            audio_manifest.get(e["id"]),
+            cross_links.get(e["id"]),
+            rest_manifest.get(e["id"]),
         )
         for e in ch_entries
     )
@@ -517,16 +531,18 @@ def build_playground_data_js(
     audio_manifest: dict,
     cross_links: dict,
     ecosystems: list[dict],
+    rest_manifest: dict,
 ) -> str:
     slim_entries = []
     svg_files = sorted(
         f"../assets/svg/{p.name}"
         for p in (ROOT / "book" / "assets" / "svg").glob("*.svg")
     )
+    restoration_files = sorted(f"../{r['file']}" for r in rest_manifest.values())
     for e in entries:
         rec = manifest[e["id"]]
         arec = audio_manifest.get(e["id"])
-        dino_svg = ROOT / "book" / "assets" / "svg" / f"dino-{e['id']}.svg"
+        rrec = rest_manifest.get(e["id"])
         slim_entries.append(
             {
                 **e,
@@ -537,9 +553,11 @@ def build_playground_data_js(
                 "audio_credit": f"{arec['license']} · {arec['author']}"
                 if arec
                 else None,
-                "restoration_svg": f"../assets/svg/dino-{e['id']}.svg"
-                if dino_svg.exists()
+                "restoration_img": f"../{rrec['file']}" if rrec else None,
+                "restoration_credit": f"{rrec['license']} · {rrec['author']}"
+                if rrec
                 else None,
+                "restoration_url": rrec["source_url"] if rrec else None,
                 "cross_links": cross_links.get(e["id"], None),
             }
         )
@@ -550,6 +568,7 @@ def build_playground_data_js(
         "ecosystems": ecosystems,
         "sceneLabels": SCENE_LABELS,
         "svgAssets": svg_files,
+        "restorationAssets": restoration_files,
         "audioCount": len(audio_manifest),
     }
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
@@ -576,6 +595,7 @@ def main() -> int:
         audio_manifest,
         cross_links,
         ecosystems,
+        rest_manifest,
     ) = load_data()
     by_ch: dict[str, list[dict]] = {}
     for e in entries:
@@ -595,11 +615,12 @@ def main() -> int:
             audio_manifest,
             cross_links,
             ecosystems,
+            rest_manifest,
         ),
     }
     for ch in CHAPTER_META:
         targets[BOOK_DIR / ch] = build_volume_chapter(
-            ch, by_ch.get(ch, []), manifest, audio_manifest, cross_links
+            ch, by_ch.get(ch, []), manifest, audio_manifest, cross_links, rest_manifest
         )
 
     drift: list[str] = []

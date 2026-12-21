@@ -1,5 +1,5 @@
-/* Offline-first Service Worker v2 for 想想的自然博物馆 */
-const CACHE_NAME = "xiangxiang-encyclopedia-v2";
+/* Offline-first Service Worker v3 for 想想的自然博物馆 */
+const CACHE_NAME = "xiangxiang-encyclopedia-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -31,6 +31,7 @@ self.addEventListener("fetch", (event) => {
 
   const isMedia =
     url.pathname.includes("/assets/photos/") ||
+    url.pathname.includes("/assets/restorations/") ||
     url.pathname.includes("/assets/svg/") ||
     url.pathname.includes("/assets/audio/");
 
