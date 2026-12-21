@@ -1,0 +1,99 @@
+/* Shared 想想 six-pavilion family eye-care reading foundation (Synced SSOT).
+   Each pavilion's local site.css overrides brand colors (--site-accent etc.) above this import. */
+
+/* Low-blue-light warm Sepia reading theme */
+html.xx-sepia [data-md-color-scheme="default"],
+html.xx-sepia {
+  --site-bg: #efe5ce;
+  --site-surface: #e6d8b9;
+  --site-card: #f8f1df;
+  --site-text: #382e21;
+  --site-muted: #6c5b45;
+  --site-border: #d5c39e;
+  --site-story-bg: #f3e8ce;
+  --site-story-border: #c5ae7c;
+  --md-default-bg-color: var(--site-bg);
+  --md-typeset-color: var(--site-text);
+}
+
+/* 3-level comfortable font sizes */
+html.xx-size-sm .md-typeset { font-size: 0.9rem; line-height: 1.9; }
+html.xx-size-md .md-typeset { font-size: 1.02rem; line-height: 2.0; }
+html.xx-size-lg .md-typeset { font-size: 1.16rem; line-height: 2.08; }
+
+/* Focus reading mode: hide sidebars & banner, center 68ch golden measure */
+html.xx-focus .md-banner,
+html.xx-focus .md-sidebar {
+  display: none !important;
+}
+html.xx-focus .md-main__inner {
+  max-width: 860px;
+}
+html.xx-focus .md-content__inner {
+  max-width: 740px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Compact comfort toolbar */
+.site-comfort-bar {
+  padding: 0.45rem 0.72rem !important;
+  gap: 0.45rem 0.65rem !important;
+  background: var(--site-surface) !important;
+  border: 1px solid var(--site-border) !important;
+  font-size: 0.8rem;
+  color: var(--site-muted);
+}
+.xx-comfort-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.xx-mini-btn {
+  border: 1px solid var(--site-border);
+  background: var(--site-card);
+  color: var(--site-text);
+  border-radius: 999px;
+  padding: 0.24rem 0.62rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.xx-mini-btn:hover { border-color: var(--site-accent); }
+.xx-mini-btn.active {
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  color: #ffffff;
+}
+[data-md-color-scheme="slate"] .xx-mini-btn.active { color: #0f172a; }
+
+/* Gentle 15-min eye-rest reminder toast */
+.xx-eye-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  z-index: 950;
+  max-width: min(92vw, 680px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.72rem 1rem;
+  border-radius: 16px;
+  background: var(--site-story-bg);
+  border: 1.5px solid var(--site-story-border);
+  color: var(--site-text);
+  font-size: 0.84rem;
+  box-shadow: 0 12px 32px rgba(24, 28, 38, 0.16);
+}
+
+/* Mobile announcement slimming so正文 appears immediately */
+@media screen and (max-width: 720px) {
+  .pg-announce-text { display: none; }
+  .pg-announce { gap: 0.4rem; padding: 0.1rem 0; }
+}
