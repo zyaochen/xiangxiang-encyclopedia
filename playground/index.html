@@ -4,9 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>想想的自然博物馆 · 3–6 岁实拍+手绘+有声大百科</title>
-  <meta name="description" content="献给想想妈妈和想想的零广告离线自然博物馆：240 个实拍+手绘动植物与万物词条 · 34 段真实自然音效 · 恐龙彩色复原 · 睡前熄屏电台 · 生态拼图 · 探险家护照 · A4 纪念墙打印。">
+  <meta name="description" content="献给想想妈妈和想想的零广告离线自然博物馆：240 个实拍+手绘动植物与万物词条 · 60 段真实自然音效 · 恐龙彩色复原 · 听声音猜动物 · 睡前熄屏电台 · 生态拼图 · 探险家护照 · A4 纪念墙打印。">
   <meta name="theme-color" content="#1F6E4A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="想想大百科">
   <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -18,10 +24,10 @@
           <a class="back-link" href="https://zyaochen.github.io/xiangxiang-3to6/">📚 姐妹馆：想想的 3–6 岁成长手账</a>
         </div>
         <h1>🌿 想想的自然博物馆</h1>
-        <p class="subtitle">240 个实拍+手绘词条 · 34 段真实自然声音 · 恐龙彩色复原 · 零广告纯本机隐私存储</p>
+        <p class="subtitle">240 个实拍+手绘词条 · 60 段真实自然声音 · 恐龙彩色复原 · 零广告纯本机隐私存储</p>
       </div>
       <div class="topbar-actions">
-        <button id="btn-offline-pack" class="primary-btn" type="button">📥 下载离线包（8MB）</button>
+        <button id="btn-offline-pack" class="primary-btn" type="button">📥 下载离线包（9MB）</button>
         <button id="btn-radio-toggle" class="pill-btn" type="button">📻 睡前电台</button>
         <button id="btn-random" class="coral-btn" type="button">🎲 随机抽 1 张</button>
         <button id="btn-sfx" class="pill-btn" type="button">🔔 音效：开</button>
@@ -102,7 +108,7 @@
         </div>
         <div class="filter-row">
           <input id="search-input" class="search-input" type="search" placeholder="搜名称、拼音、英文或关键词（比如：熊猫、雪豹、吃根、恐龙、有毒、月亮…）">
-          <button id="btn-audio-only" class="pill-btn" type="button">🔊 只看有真声音（34）</button>
+          <button id="btn-audio-only" class="pill-btn" type="button">🔊 只看有真声音（60）</button>
           <button id="btn-reset-filter" class="pill-btn" type="button">重置筛选</button>
         </div>
       </div>
@@ -160,8 +166,12 @@
     <section id="panel-quiz" class="panel">
       <div class="game-card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
-          <h2 style="margin:0;font-size:1.2rem;">🎯 听线索 · 猜猜我是谁</h2>
-          <div style="display:flex;gap:0.45rem;align-items:center;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+            <h2 style="margin:0;font-size:1.2rem;">🎯 猜猜我是谁</h2>
+            <button id="btn-quiz-mode-clue" class="pill-btn active" type="button">🔎 听线索猜</button>
+            <button id="btn-quiz-mode-audio" class="pill-btn" type="button">🐾 听真声音猜（60 声）</button>
+          </div>
+          <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
             <select id="quiz-scope" class="pill-btn">
               <option value="all">全部 240 万物</option>
               <option value="动物王国">动物王国</option>

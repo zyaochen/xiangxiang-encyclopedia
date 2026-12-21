@@ -1,5 +1,5 @@
-/* Offline-first Service Worker v3 for 想想的自然博物馆 */
-const CACHE_NAME = "xiangxiang-encyclopedia-v3";
+/* Offline-first Service Worker v4 for 想想的自然博物馆 */
+const CACHE_NAME = "xiangxiang-encyclopedia-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const CORE_ASSETS = [
   "./data.js",
   "./app.js",
   "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {

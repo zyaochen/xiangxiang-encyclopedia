@@ -249,17 +249,18 @@
 
 ## 真实动物与自然界声音署名清单（Audio）
 
-共收录开放许可短音效 **34** 段（48 kbps 单声道 MP3，均裁切至 5 秒以内）。
+共收录开放许可短音效 **60** 段（48 kbps 单声道 MP3，均裁切至 5 秒以内）。
 
 | 编号 | 词条 | 本地音频 | 时长 | 许可证 | 作者 / 来源 | 原音频页面 |
 |---|---|---|---:|---|---|---|
 | W002 | 亚洲象（Asian Elephant） | `book/assets/audio/asian-elephant.mp3` | 1.44s | CC0 | தகவலுழவன் | [File:Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) |
 | W004 | 非洲狮（Lion） | `book/assets/audio/lion.mp3` | 5.0s | CC BY 4.0 | Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons | [File:Lionroar.wav](https://commons.wikimedia.org/wiki/File:Lionroar.wav) |
+| W005 | 东北虎（Siberian Tiger） | `book/assets/audio/siberian-tiger.mp3` | 5.0s | CC0 | schots | [File:439280 schots angry-tiger.wav](https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav) |
 | W014 | 狼（Gray Wolf） | `book/assets/audio/gray-wolf.mp3` | 5.0s | Public domain | Wikimedia Commons contributor | [File:Wolf howls.ogg](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) |
 | W015 | 赤狐（Red Fox） | `book/assets/audio/red-fox.mp3` | 4.81s | CC BY-SA 4.0 | Alexander Kurthy | [File:Vulpes vulpes, at Henclová, Slovakia XC108315.mp3](https://commons.wikimedia.org/wiki/File:Vulpes_vulpes,_at_Henclov%C3%A1,_Slovakia_XC108315.mp3) |
 | W019 | 黑猩猩（Chimpanzee） | `book/assets/audio/chimpanzee.mp3` | 1.08s | CC BY 2.5 | Schel A, Townsend S, Machanda Z, Zuberbuhler K, Slocombe K | [File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s004.oga](https://commons.wikimedia.org/wiki/File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s004.oga) |
 | W201 | 家猫（Domestic Cat） | `book/assets/audio/domestic-cat.mp3` | 5.0s | CC BY-SA 4.0 | Pangea1962 | [File:Jupey purring.wav](https://commons.wikimedia.org/wiki/File:Jupey_purring.wav) |
-| W011 | 河马（Hippopotamus） | `book/assets/audio/hippopotamus.mp3` | 0.9s | CC0 | Danjuma Anthony | [File:Kcg-jem (hippopotamus).ogg](https://commons.wikimedia.org/wiki/File:Kcg-jem_(hippopotamus).ogg) |
+| W011 | 河马（Hippopotamus） | `book/assets/audio/hippopotamus.mp3` | 5.0s | CC0 | Zagzav12 | [File:Hippopotamus sound effect.wav](https://commons.wikimedia.org/wiki/File:Hippopotamus_sound_effect.wav) |
 | W025 | 帝企鹅（Emperor Penguin） | `book/assets/audio/emperor-penguin.mp3` | 5.0s | CC BY-SA 3.0 | Hullwarren | [File:King Penguin Rookery Audio.oga](https://commons.wikimedia.org/wiki/File:King_Penguin_Rookery_Audio.oga) |
 | W029 | 猫头鹰（Owl） | `book/assets/audio/owl.mp3` | 5.0s | CC BY-SA 4.0 | عثمان | [File:Maghreb owl hooting.wav](https://commons.wikimedia.org/wiki/File:Maghreb_owl_hooting.wav) |
 | W030 | 啄木鸟（Woodpecker） | `book/assets/audio/woodpecker.mp3` | 5.0s | CC BY-SA 4.0 | Wikimedia Commons contributor | [File:Great Spotted Woodpecker (Picoides major) (W1CDR0001405 BD15).ogg](https://commons.wikimedia.org/wiki/File:Great_Spotted_Woodpecker_(Picoides_major)_(W1CDR0001405_BD15).ogg) |
@@ -271,11 +272,12 @@
 | W204 | 喜鹊（Eurasian Magpie） | `book/assets/audio/eurasian-magpie.mp3` | 5.0s | CC BY-SA 4.0 | Joost van Bruggen | [File:Pica pica - Eurasian Magpie XC432921.mp3](https://commons.wikimedia.org/wiki/File:Pica_pica_-_Eurasian_Magpie_XC432921.mp3) |
 | W205 | 大雁（Swan Goose） | `book/assets/audio/swan-goose.mp3` | 5.0s | Public domain | U.S. Fish and Wildlife Service | [File:Geese Honking (loud).ogg](https://commons.wikimedia.org/wiki/File:Geese_Honking_(loud).ogg) |
 | W047 | 蓝鲸（Blue Whale） | `book/assets/audio/blue-whale.mp3` | 5.0s | Public domain | Wikimedia Commons contributor | [File:Blue Whale NE Pacific.ogg](https://commons.wikimedia.org/wiki/File:Blue_Whale_NE_Pacific.ogg) |
+| W048 | 宽吻海豚（Bottlenose Dolphin） | `book/assets/audio/bottlenose-dolphin.mp3` | 5.0s | CC0 | The user Felix.Blume https://freesound.org/people/felix.blume/ | [File:161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav](https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav) |
 | W049 | 虎鲸（Orca） | `book/assets/audio/orca.mp3` | 5.0s | Public domain | Wikimedia Commons contributor | [File:Killer whale simple.ogg](https://commons.wikimedia.org/wiki/File:Killer_whale_simple.ogg) |
 | W209 | 白鲸（Beluga Whale） | `book/assets/audio/beluga-whale.mp3` | 5.0s | Public domain | Recorded by Fisheries Research Agency, Japan, with contract support from NOAA to Hubbs-SeaWorld Research Institute | [File:Beluga vocalizations.ogg](https://commons.wikimedia.org/wiki/File:Beluga_vocalizations.ogg) |
 | W065 | 绿树蛙（Tree Frog） | `book/assets/audio/tree-frog.mp3` | 5.0s | CC BY-SA 3.0 | llap | [File:Gray Tree Frog (Hyla versicolor), Peoria, Illinois XC135285.mp3](https://commons.wikimedia.org/wiki/File:Gray_Tree_Frog_(Hyla_versicolor),_Peoria,_Illinois_XC135285.mp3) |
 | W066 | 蟾蜍（Toad） | `book/assets/audio/toad.mp3` | 5.0s | CC BY 3.0 | Ljud: Jonn Leffmann | [File:Grodsång - Bufo bufo.ogg](https://commons.wikimedia.org/wiki/File:Grods%C3%A5ng_-_Bufo_bufo.ogg) |
-| W072 | 蜜蜂（Honey Bee） | `book/assets/audio/honey-bee.mp3` | 1.1s | Public domain | Man vyi | [File:Jer-Moûque à myi.ogg](https://commons.wikimedia.org/wiki/File:Jer-Mo%C3%BBque_%C3%A0_myi.ogg) |
+| W072 | 蜜蜂（Honey Bee） | `book/assets/audio/honey-bee.mp3` | 5.0s | CC BY-SA 4.0 | Luis Alvaz | [File:Zumbido de abejorro.wav](https://commons.wikimedia.org/wiki/File:Zumbido_de_abejorro.wav) |
 | W214 | 蝉（Cicada） | `book/assets/audio/cicada.mp3` | 5.0s | Public domain | Channel R | [File:Cicadas in Greece.ogg](https://commons.wikimedia.org/wiki/File:Cicadas_in_Greece.ogg) |
 | W217 | 蟋蟀（Cricket） | `book/assets/audio/cricket.mp3` | 5.0s | CC BY-SA 4.0 | Baudewijn Odé | [File:Gryllus campestris - sound.ogg](https://commons.wikimedia.org/wiki/File:Gryllus_campestris_-_sound.ogg) |
 | W133 | 雨滴（Rain） | `book/assets/audio/rain.mp3` | 5.0s | CC BY-SA 3.0 | Sage Ross | [File:Heavy rain in Glenshaw, PA.ogg](https://commons.wikimedia.org/wiki/File:Heavy_rain_in_Glenshaw,_PA.ogg) |
@@ -283,10 +285,34 @@
 | W137 | 大风（Wind） | `book/assets/audio/wind.mp3` | 5.0s | CC BY-SA 4.0 | W.carter | [File:Wind in Swedish pine forest at 25 mps.ogg](https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg) |
 | W145 | 潮汐与海浪（Ocean Tides and Waves） | `book/assets/audio/ocean-tides.mp3` | 5.0s | CC BY-SA 4.0 | Ganesh Mohan T | [File:Sea waves.wav](https://commons.wikimedia.org/wiki/File:Sea_waves.wav) |
 | W146 | 河流与瀑布（River and Waterfall） | `book/assets/audio/river-waterfall.mp3` | 5.0s | CC BY-SA 3.0 | Benzband | [File:Water fall.ogg](https://commons.wikimedia.org/wiki/File:Water_fall.ogg) |
+| W171 | 心脏与心跳（Heart and Heartbeat） | `book/assets/audio/heart-beat.mp3` | 5.0s | CC BY 3.0 | Glaneur de sons | [File:Heart beats sounds - Glaneur de sons.ogg](https://commons.wikimedia.org/wiki/File:Heart_beats_sounds_-_Glaneur_de_sons.ogg) |
 | W181 | 消防车（Fire Engine） | `book/assets/audio/fire-engine.mp3` | 5.0s | Public domain | Nallchen | [File:Motorsirene - Feuerwehralarm.ogg](https://commons.wikimedia.org/wiki/File:Motorsirene_-_Feuerwehralarm.ogg) |
 | W182 | 救护车（Ambulance） | `book/assets/audio/ambulance.mp3` | 5.0s | CC BY-SA 4.0 | Demircimehmed | [File:Ambulance Sounds2.wav](https://commons.wikimedia.org/wiki/File:Ambulance_Sounds2.wav) |
-| W187 | 高铁（High-Speed Rail） | `book/assets/audio/high-speed-rail.mp3` | 5.0s | Public domain | VulcanSphere | [File:Digital Sonata of the Speed God (Lyria 3).opus](https://commons.wikimedia.org/wiki/File:Digital_Sonata_of_the_Speed_God_(Lyria_3).opus) |
+| W187 | 高铁（High-Speed Rail） | `book/assets/audio/high-speed-rail.mp3` | 5.0s | CC BY 3.0 | Glaneur de sons | [File:Train sounds from Iowa - Glaneur de sons.ogg](https://commons.wikimedia.org/wiki/File:Train_sounds_from_Iowa_-_Glaneur_de_sons.ogg) |
 | W190 | 直升机（Helicopter） | `book/assets/audio/helicopter.mp3` | 5.0s | Public domain | NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-Supaéro | [File:Sounds-of-Mars -Helicopter Flying on Mars.ogg](https://commons.wikimedia.org/wiki/File:Sounds-of-Mars_-Helicopter_Flying_on_Mars.ogg) |
+| W001 | 大熊猫（Giant Panda） | `book/assets/audio/giant-panda.mp3` | 3.11s | Public domain | Myself | [File:Giant panda twittering.ogg](https://commons.wikimedia.org/wiki/File:Giant_panda_twittering.ogg) |
+| W016 | 棕熊（Brown Bear） | `book/assets/audio/brown-bear.mp3` | 5.0s | Public domain | NPS & MSU Acoustic Atlas / Jennifer Jerrett | [File:Yellowstone sound library - Grizzly Bear vocalizations - 001.mp3](https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bear_vocalizations_-_001.mp3) |
+| W006 | 猎豹（Cheetah） | `book/assets/audio/cheetah.mp3` | 5.0s | CC BY 4.0 | Smirnova D, Volodin I, Demina T, Volodina E | [File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga](https://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga) |
+| W008 | 梅花鹿（Sika Deer） | `book/assets/audio/sika-deer.mp3` | 5.0s | CC BY-SA 4.0 | Wikimedia Commons contributor | [File:Sika Deer (Cervus nippon) (W1CDR0001426 BD2).ogg](https://commons.wikimedia.org/wiki/File:Sika_Deer_(Cervus_nippon)_(W1CDR0001426_BD2).ogg) |
+| W021 | 松鼠（Red Squirrel） | `book/assets/audio/red-squirrel.mp3` | 5.0s | CC BY-SA 4.0 | Wikimedia Commons contributor | [File:Grey Squirrel (Sciurus carolinensis) (W1CDR0001470 BD12).ogg](https://commons.wikimedia.org/wiki/File:Grey_Squirrel_(Sciurus_carolinensis)_(W1CDR0001470_BD12).ogg) |
+| W024 | 蝙蝠（Bat） | `book/assets/audio/bat.mp3` | 5.0s | CC BY 2.5 | Wikimedia Commons contributor | [File:Yannick Dauby - Bats echolocation (CC by).ogg](https://commons.wikimedia.org/wiki/File:Yannick_Dauby_-_Bats_echolocation_(CC_by).ogg) |
+| W026 | 丹顶鹤（Red-crowned Crane） | `book/assets/audio/red-crowned-crane.mp3` | 5.0s | CC BY-SA 4.0 | Pálos Lőrinc | [File:Grus grus - Common Crane XC594758.mp3](https://commons.wikimedia.org/wiki/File:Grus_grus_-_Common_Crane_XC594758.mp3) |
+| W028 | 火烈鸟（Flamingo） | `book/assets/audio/flamingo.mp3` | 5.0s | CC BY-SA 4.0 | Joost van Bruggen | [File:Phoenicopterus roseus - Greater Flamingo XC432217.mp3](https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3) |
+| W033 | 翠鸟（Common Kingfisher） | `book/assets/audio/kingfisher.mp3` | 5.0s | CC BY-SA 4.0 | Marie-Lan Taÿ Pamart | [File:Alcedo atthis - Common Kingfisher XC476785.mp3](https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-_Common_Kingfisher_XC476785.mp3) |
+| W037 | 鹦鹉（Parrot） | `book/assets/audio/parrot.mp3` | 5.0s | CC BY-SA 4.0 | Ganesh Mohan T | [File:Scarlet macaw 01.wav](https://commons.wikimedia.org/wiki/File:Scarlet_macaw_01.wav) |
+| W038 | 信鸽（Homing Pigeon） | `book/assets/audio/homing-pigeon.mp3` | 5.0s | CC BY-SA 4.0 | Marie-Lan Taÿ Pamart | [File:Columba livia - Rock Dove XC539061.mp3](https://commons.wikimedia.org/wiki/File:Columba_livia_-_Rock_Dove_XC539061.mp3) |
+| W036 | 蜂鸟（Hummingbird） | `book/assets/audio/hummingbird.mp3` | 5.0s | CC BY-SA 3.0 | Jonathon Jongsma | [File:Calypte anna - Anna's Hummingbird XC99550.mp3](https://commons.wikimedia.org/wiki/File:Calypte_anna_-_Anna%27s_Hummingbird_XC99550.mp3) |
+| W059 | 港海豹（Harbor Seal） | `book/assets/audio/harbor-seal.mp3` | 5.0s | CC BY-SA 3.0 | Hullwarren | [File:AudioElleSeals.oga](https://commons.wikimedia.org/wiki/File:AudioElleSeals.oga) |
+| W061 | 扬子鳄（Chinese Alligator） | `book/assets/audio/chinese-alligator.mp3` | 5.0s | Public domain | Wikimedia Commons contributor | [File:Alligatorhiss.ogg](https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg) |
+| W213 | 虎纹蛙（Chinese Edible Frog） | `book/assets/audio/chinese-edible-frog.mp3` | 4.37s | CC BY-SA 4.0 | MichaeltheFox8621 | [File:Single Frog Croak.oga](https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga) |
+| W143 | 火山（Volcano） | `book/assets/audio/volcano.mp3` | 5.0s | CC BY 3.0 | Freesound user "Digifish", based on a recording by Freesound user "DaveInCamas" | [File:Eruption of Mount St. Helens, heard from 140 miles away (filtered and amplified).wav](https://commons.wikimedia.org/wiki/File:Eruption_of_Mount_St._Helens,_heard_from_140_miles_away_(filtered_and_amplified).wav) |
+| W168 | 鼻子与打喷嚏（Nose and Sneeze） | `book/assets/audio/nose-sneeze.mp3` | 2.58s | CC BY-SA 4.0 | Nikolay Komarov | [File:Double sneeze (man).ogg](https://commons.wikimedia.org/wiki/File:Double_sneeze_(man).ogg) |
+| W173 | 胃与消化（Stomach and Digestion） | `book/assets/audio/stomach-digestion.mp3` | 5.0s | CC BY-SA 4.0 | Surinameri | [File:Borborigmos.wav](https://commons.wikimedia.org/wiki/File:Borborigmos.wav) |
+| W183 | 警车（Police Car） | `book/assets/audio/police-car.mp3` | 5.0s | Public domain | lezer | [File:American police siren i.ogg](https://commons.wikimedia.org/wiki/File:American_police_siren_i.ogg) |
+| W189 | 民航客机（Airliner） | `book/assets/audio/airliner.mp3` | 5.0s | CC BY-SA 3.0 | Beeld en Geluid | [File:Schiphol, landen van een Boeing 747 - SoundCloud - Beeld en Geluid.ogg](https://commons.wikimedia.org/wiki/File:Schiphol,_landen_van_een_Boeing_747_-_SoundCloud_-_Beeld_en_Geluid.ogg) |
+| W188 | 地铁（Subway Train） | `book/assets/audio/subway-train.mp3` | 5.0s | CC0 | Beijing MTR Corporation Limited | [File:Beijing Subway Line 4 train announcement from EGPKU to Zhongguancun 20200323.ogg](https://commons.wikimedia.org/wiki/File:Beijing_Subway_Line_4_train_announcement_from_EGPKU_to_Zhongguancun_20200323.ogg) |
+| W191 | 集装箱船（Container Ship） | `book/assets/audio/container-ship.mp3` | 5.0s | CC0 | Tvabutzku1234 | [File:Cruise ship Albatros ship horn.ogg](https://commons.wikimedia.org/wiki/File:Cruise_ship_Albatros_ship_horn.ogg) |
+| W193 | 电梯（Elevator） | `book/assets/audio/elevator.mp3` | 5.0s | Public domain | stephan | [File:Elevator door closing.ogg](https://commons.wikimedia.org/wiki/File:Elevator_door_closing.ogg) |
 
 ## 古生物博物馆级彩色科学复原画署名清单（Paleoart Restorations）
 

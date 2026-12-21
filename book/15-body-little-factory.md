@@ -87,6 +87,8 @@
 ## W168 · 鼻子与打喷嚏（bí zi yǔ dǎ pēn tì）· Nose and Sneeze
 
 ![鼻子与打喷嚏实拍照片（Nose and Sneeze）](assets/photos/nose-sneeze.webp)
+
+- **真实自然声音**：已收录 2.58 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：英语核心词 `W006 nose`（鼻子） ｜ 英语核心词 `W577 and`（和、并且） ｜ 象形汉字 `C042「子」`（裹着小被子张开双臂的小宝宝） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：外鼻长度约 4.5 厘米 — 想想的小鼻子差不多有一根小手指那么长，可一个喷嚏喷出的小水珠能飞出比1米高的想想还远的距离。
@@ -174,6 +176,8 @@
 ## W171 · 心脏与心跳（xīn zàng yǔ xīn tiào）· Heart and Heartbeat
 
 ![心脏与心跳实拍照片（Heart and Heartbeat）](assets/photos/heart-beat.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：英语核心词 `W067 heart`（爱心） ｜ 英语核心词 `W577 and`（和、并且） ｜ 象形汉字 `C032「心」`（一颗噗通跳动的小心脏带三滴暖意） ｜ 象形汉字 `C133「跳」`（足字旁，双脚一蹬像小兔蹦高高） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：大小约等于自己握紧的小拳头（约 8 厘米） — 想想把右手紧紧握成小拳头，放到胸口偏左的位置——你的心脏就和这只小拳头一样大！
@@ -232,6 +236,8 @@
 ## W173 · 胃与消化（wèi yǔ xiāo huà）· Stomach and Digestion
 
 ![胃与消化实拍照片（Stomach and Digestion）](assets/photos/stomach-digestion.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：英语核心词 `W577 and`（和、并且） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：进食后长度约 15 厘米 — 吃饱时的胃像一只弯曲的小香蕉或小口袋，长约 15 厘米，和想想的小鞋子差不多长。

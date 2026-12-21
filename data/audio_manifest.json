@@ -21,6 +21,17 @@
     "author": "Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons",
     "license": "CC BY 4.0"
   },
+  "siberian-tiger": {
+    "id": "siberian-tiger",
+    "file": "book/assets/audio/siberian-tiger.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "87f51548ea7c0438109f2c39b42a312e3242fa6e6074a931c0246ad55a98a618",
+    "commons_file": "File:439280 schots angry-tiger.wav",
+    "source_url": "https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav",
+    "author": "schots",
+    "license": "CC0"
+  },
   "gray-wolf": {
     "id": "gray-wolf",
     "file": "book/assets/audio/gray-wolf.mp3",
@@ -68,12 +79,12 @@
   "hippopotamus": {
     "id": "hippopotamus",
     "file": "book/assets/audio/hippopotamus.mp3",
-    "duration_s": 0.9,
-    "bytes": 6026,
-    "sha256": "942b91957e2887145aaa3e790d2f837f0fe4df0b5d889d62dd3262d710cea567",
-    "commons_file": "File:Kcg-jem (hippopotamus).ogg",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Kcg-jem_(hippopotamus).ogg",
-    "author": "Danjuma Anthony",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "33f2d022c5b74b5f692618664fdd7ab81687ee1ebdfb567f12a6458362bef60e",
+    "commons_file": "File:Hippopotamus sound effect.wav",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hippopotamus_sound_effect.wav",
+    "author": "Zagzav12",
     "license": "CC0"
   },
   "emperor-penguin": {
@@ -197,6 +208,17 @@
     "author": "Wikimedia Commons contributor",
     "license": "Public domain"
   },
+  "bottlenose-dolphin": {
+    "id": "bottlenose-dolphin",
+    "file": "book/assets/audio/bottlenose-dolphin.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "1a518393a6b72093387723e6edb98f4b54ffcfe01d9fcca7ed57e60dda9520f1",
+    "commons_file": "File:161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav",
+    "source_url": "https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav",
+    "author": "The user Felix.Blume https://freesound.org/people/felix.blume/",
+    "license": "CC0"
+  },
   "orca": {
     "id": "orca",
     "file": "book/assets/audio/orca.mp3",
@@ -244,13 +266,13 @@
   "honey-bee": {
     "id": "honey-bee",
     "file": "book/assets/audio/honey-bee.mp3",
-    "duration_s": 1.1,
-    "bytes": 7280,
-    "sha256": "b76307f119a3b71c3c8dcae19e19d07c21e1dc539b6ee998e21d344b3de127fa",
-    "commons_file": "File:Jer-Moûque à myi.ogg",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Jer-Mo%C3%BBque_%C3%A0_myi.ogg",
-    "author": "Man vyi",
-    "license": "Public domain"
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "bf2c589fac4ceab7f81771ca05a90accd62c89595d37bfec805cbe1f9b7cdf8b",
+    "commons_file": "File:Zumbido de abejorro.wav",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zumbido_de_abejorro.wav",
+    "author": "Luis Alvaz",
+    "license": "CC BY-SA 4.0"
   },
   "cicada": {
     "id": "cicada",
@@ -329,6 +351,17 @@
     "author": "Benzband",
     "license": "CC BY-SA 3.0"
   },
+  "heart-beat": {
+    "id": "heart-beat",
+    "file": "book/assets/audio/heart-beat.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "d01023c74c58ec16ba5181b9fa3d425ce35c93aa97e4e88ebcd1957d9fbe8e34",
+    "commons_file": "File:Heart beats sounds - Glaneur de sons.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Heart_beats_sounds_-_Glaneur_de_sons.ogg",
+    "author": "Glaneur de sons",
+    "license": "CC BY 3.0"
+  },
   "fire-engine": {
     "id": "fire-engine",
     "file": "book/assets/audio/fire-engine.mp3",
@@ -356,11 +389,11 @@
     "file": "book/assets/audio/high-speed-rail.mp3",
     "duration_s": 5.0,
     "bytes": 30633,
-    "sha256": "76c2140def8dee56f45d2e79989d27e3910595f5bdc73582f38bf4f97e4749f3",
-    "commons_file": "File:Digital Sonata of the Speed God (Lyria 3).opus",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Digital_Sonata_of_the_Speed_God_(Lyria_3).opus",
-    "author": "VulcanSphere",
-    "license": "Public domain"
+    "sha256": "fba62cd2fb57f1aeab6a9bf243d34da88e5f0034d29f2d00b503a9f6949c185f",
+    "commons_file": "File:Train sounds from Iowa - Glaneur de sons.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Train_sounds_from_Iowa_-_Glaneur_de_sons.ogg",
+    "author": "Glaneur de sons",
+    "license": "CC BY 3.0"
   },
   "helicopter": {
     "id": "helicopter",
@@ -371,6 +404,259 @@
     "commons_file": "File:Sounds-of-Mars -Helicopter Flying on Mars.ogg",
     "source_url": "https://commons.wikimedia.org/wiki/File:Sounds-of-Mars_-Helicopter_Flying_on_Mars.ogg",
     "author": "NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-Supaéro",
+    "license": "Public domain"
+  },
+  "giant-panda": {
+    "id": "giant-panda",
+    "file": "book/assets/audio/giant-panda.mp3",
+    "duration_s": 3.11,
+    "bytes": 19348,
+    "sha256": "d404a5ae4a28a6b28e37a1807f256dee79fe6337d7757af7b7b9b91b36ecdc4c",
+    "commons_file": "File:Giant panda twittering.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Giant_panda_twittering.ogg",
+    "author": "Myself",
+    "license": "Public domain"
+  },
+  "brown-bear": {
+    "id": "brown-bear",
+    "file": "book/assets/audio/brown-bear.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "3cc6c17c95b8e6875a98bec36db54c6de892ad38f0a1df8314c60297adce04c2",
+    "commons_file": "File:Yellowstone sound library - Grizzly Bear vocalizations - 001.mp3",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bear_vocalizations_-_001.mp3",
+    "author": "NPS & MSU Acoustic Atlas / Jennifer Jerrett",
+    "license": "Public domain"
+  },
+  "cheetah": {
+    "id": "cheetah",
+    "file": "book/assets/audio/cheetah.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "a89217f0b60c2d646a0c6bd433505ea410cc5a5544e1ae87aa2e8059f0716fb1",
+    "commons_file": "File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga",
+    "author": "Smirnova D, Volodin I, Demina T, Volodina E",
+    "license": "CC BY 4.0"
+  },
+  "sika-deer": {
+    "id": "sika-deer",
+    "file": "book/assets/audio/sika-deer.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "60ed8508b9185655eca4be74412309b438b16f070a84ed47e16b6aa59968e7d1",
+    "commons_file": "File:Sika Deer (Cervus nippon) (W1CDR0001426 BD2).ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sika_Deer_(Cervus_nippon)_(W1CDR0001426_BD2).ogg",
+    "author": "Wikimedia Commons contributor",
+    "license": "CC BY-SA 4.0"
+  },
+  "red-squirrel": {
+    "id": "red-squirrel",
+    "file": "book/assets/audio/red-squirrel.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "1a61890bb00cbf46b2625d0a65d749ffcb68a8d7bf749ec3526489f413796932",
+    "commons_file": "File:Grey Squirrel (Sciurus carolinensis) (W1CDR0001470 BD12).ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Grey_Squirrel_(Sciurus_carolinensis)_(W1CDR0001470_BD12).ogg",
+    "author": "Wikimedia Commons contributor",
+    "license": "CC BY-SA 4.0"
+  },
+  "bat": {
+    "id": "bat",
+    "file": "book/assets/audio/bat.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "afbab39732c7dd7119cef1b716715a137d938183343d4b26ceded518af00f25f",
+    "commons_file": "File:Yannick Dauby - Bats echolocation (CC by).ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yannick_Dauby_-_Bats_echolocation_(CC_by).ogg",
+    "author": "Wikimedia Commons contributor",
+    "license": "CC BY 2.5"
+  },
+  "red-crowned-crane": {
+    "id": "red-crowned-crane",
+    "file": "book/assets/audio/red-crowned-crane.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "89d6854025657626c29e11db04a2f92cdad75808e0e2c4bdf649fe85df4cd084",
+    "commons_file": "File:Grus grus - Common Crane XC594758.mp3",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Grus_grus_-_Common_Crane_XC594758.mp3",
+    "author": "Pálos Lőrinc",
+    "license": "CC BY-SA 4.0"
+  },
+  "flamingo": {
+    "id": "flamingo",
+    "file": "book/assets/audio/flamingo.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "d193c05233ceecaf3b208c1282bf4bdcd243f0ca1e1d92cea2aa3b9e0591e4b9",
+    "commons_file": "File:Phoenicopterus roseus - Greater Flamingo XC432217.mp3",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3",
+    "author": "Joost van Bruggen",
+    "license": "CC BY-SA 4.0"
+  },
+  "kingfisher": {
+    "id": "kingfisher",
+    "file": "book/assets/audio/kingfisher.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "7ff56ba41e7009e6bd0a82dc7758fca626154da1d2888d9e0ab7c0b22867c4e3",
+    "commons_file": "File:Alcedo atthis - Common Kingfisher XC476785.mp3",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-_Common_Kingfisher_XC476785.mp3",
+    "author": "Marie-Lan Taÿ Pamart",
+    "license": "CC BY-SA 4.0"
+  },
+  "parrot": {
+    "id": "parrot",
+    "file": "book/assets/audio/parrot.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "a81f292c8c3429f1fdbf79c58bb9516d3c21a8cb4ae5551cc75684f275e2b7da",
+    "commons_file": "File:Scarlet macaw 01.wav",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_01.wav",
+    "author": "Ganesh Mohan T",
+    "license": "CC BY-SA 4.0"
+  },
+  "homing-pigeon": {
+    "id": "homing-pigeon",
+    "file": "book/assets/audio/homing-pigeon.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "3733a2cb3cbaea189834c61af7708e2885af38211ecff84801554b3ec5ad76b3",
+    "commons_file": "File:Columba livia - Rock Dove XC539061.mp3",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Columba_livia_-_Rock_Dove_XC539061.mp3",
+    "author": "Marie-Lan Taÿ Pamart",
+    "license": "CC BY-SA 4.0"
+  },
+  "hummingbird": {
+    "id": "hummingbird",
+    "file": "book/assets/audio/hummingbird.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "3b309a79a4c30cf3e4b7da11f109f51c7fff1d6f7c9f339c1100380d6c9128ae",
+    "commons_file": "File:Calypte anna - Anna's Hummingbird XC99550.mp3",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Calypte_anna_-_Anna%27s_Hummingbird_XC99550.mp3",
+    "author": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0"
+  },
+  "harbor-seal": {
+    "id": "harbor-seal",
+    "file": "book/assets/audio/harbor-seal.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "af9c52998fc3b560a9f5a290452ba82613da6436466c387e20d023031c4b2ded",
+    "commons_file": "File:AudioElleSeals.oga",
+    "source_url": "https://commons.wikimedia.org/wiki/File:AudioElleSeals.oga",
+    "author": "Hullwarren",
+    "license": "CC BY-SA 3.0"
+  },
+  "chinese-alligator": {
+    "id": "chinese-alligator",
+    "file": "book/assets/audio/chinese-alligator.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "53e2a22c69b833e4b1924be87e74746ffd9a5979181e8d6ed5375515c751cc53",
+    "commons_file": "File:Alligatorhiss.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
+    "author": "Wikimedia Commons contributor",
+    "license": "Public domain"
+  },
+  "chinese-edible-frog": {
+    "id": "chinese-edible-frog",
+    "file": "book/assets/audio/chinese-edible-frog.mp3",
+    "duration_s": 4.37,
+    "bytes": 26872,
+    "sha256": "581e916782d077897b020d77dc9e6fdad2b3c0fc7b018b217cd2cc9843be6f2d",
+    "commons_file": "File:Single Frog Croak.oga",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga",
+    "author": "MichaeltheFox8621",
+    "license": "CC BY-SA 4.0"
+  },
+  "volcano": {
+    "id": "volcano",
+    "file": "book/assets/audio/volcano.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "8d048b7c2f1f038a7141f87bfe4f7e69134e6e996dcf4507ba5a23a94ecb577f",
+    "commons_file": "File:Eruption of Mount St. Helens, heard from 140 miles away (filtered and amplified).wav",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Eruption_of_Mount_St._Helens,_heard_from_140_miles_away_(filtered_and_amplified).wav",
+    "author": "Freesound user \"Digifish\", based on a recording by Freesound user \"DaveInCamas\"",
+    "license": "CC BY 3.0"
+  },
+  "nose-sneeze": {
+    "id": "nose-sneeze",
+    "file": "book/assets/audio/nose-sneeze.mp3",
+    "duration_s": 2.58,
+    "bytes": 16057,
+    "sha256": "0128d7fad6eb713cc92e6ac8326655a75153fe8588416a100a6ad1ad50023b67",
+    "commons_file": "File:Double sneeze (man).ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Double_sneeze_(man).ogg",
+    "author": "Nikolay Komarov",
+    "license": "CC BY-SA 4.0"
+  },
+  "stomach-digestion": {
+    "id": "stomach-digestion",
+    "file": "book/assets/audio/stomach-digestion.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "07a5805fa72bc664712207134d4567fed15e4007a2d60413d70a20c6cfeb3c46",
+    "commons_file": "File:Borborigmos.wav",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Borborigmos.wav",
+    "author": "Surinameri",
+    "license": "CC BY-SA 4.0"
+  },
+  "police-car": {
+    "id": "police-car",
+    "file": "book/assets/audio/police-car.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "09aa8875d9ce820f260b771e2b6242d540daa39a5aec5db32334976ad240798f",
+    "commons_file": "File:American police siren i.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:American_police_siren_i.ogg",
+    "author": "lezer",
+    "license": "Public domain"
+  },
+  "airliner": {
+    "id": "airliner",
+    "file": "book/assets/audio/airliner.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "581177fcd7ae1b4975b9fcd605cf024cc190bbd979d7c35d17d32fa83f4e53b8",
+    "commons_file": "File:Schiphol, landen van een Boeing 747 - SoundCloud - Beeld en Geluid.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Schiphol,_landen_van_een_Boeing_747_-_SoundCloud_-_Beeld_en_Geluid.ogg",
+    "author": "Beeld en Geluid",
+    "license": "CC BY-SA 3.0"
+  },
+  "subway-train": {
+    "id": "subway-train",
+    "file": "book/assets/audio/subway-train.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "1bc554f0827f6023915404ebd461bdcb690964c42ca91abbd2a1b0adbd760548",
+    "commons_file": "File:Beijing Subway Line 4 train announcement from EGPKU to Zhongguancun 20200323.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beijing_Subway_Line_4_train_announcement_from_EGPKU_to_Zhongguancun_20200323.ogg",
+    "author": "Beijing MTR Corporation Limited",
+    "license": "CC0"
+  },
+  "container-ship": {
+    "id": "container-ship",
+    "file": "book/assets/audio/container-ship.mp3",
+    "duration_s": 5.0,
+    "bytes": 30790,
+    "sha256": "a141f8c332880042fef332266ac3dce69897e50702acb4c3a46388b9f4981291",
+    "commons_file": "File:Cruise ship Albatros ship horn.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cruise_ship_Albatros_ship_horn.ogg",
+    "author": "Tvabutzku1234",
+    "license": "CC0"
+  },
+  "elevator": {
+    "id": "elevator",
+    "file": "book/assets/audio/elevator.mp3",
+    "duration_s": 5.0,
+    "bytes": 30633,
+    "sha256": "6a4733c0a5c70a929cba4c3622b6c81bce98e3ecd7bd3f04eb85887b728c01dd",
+    "commons_file": "File:Elevator door closing.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Elevator_door_closing.ogg",
+    "author": "stephan",
     "license": "Public domain"
   }
 }
