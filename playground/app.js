@@ -14,7 +14,7 @@
   const RESTORATION_ASSETS = DATA.restorationAssets || [];
   const BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 
-  const CACHE_NAME = "xiangxiang-encyclopedia-v3";
+  const CACHE_NAME = "xiangxiang-encyclopedia-v4";
   const STORAGE_KEY = "xiangxiang_encyclopedia_profile_v1";
   const IDB_NAME = "xiangxiang_encyclopedia_photos_v1";
   const IDB_STORE = "kid_photos";
@@ -274,6 +274,8 @@
       "./data.js",
       "./app.js",
       "./manifest.json",
+      "./icons/icon-192.png",
+      "./icons/apple-touch-icon.png",
       ...ENTRIES.map((e) => e.photo),
       ...ENTRIES.filter((e) => e.audio).map((e) => e.audio),
       ...SVG_ASSETS,
@@ -364,6 +366,7 @@
     volume: "all",
     trait: "all",
     audioOnly: false,
+    quizMode: "clue",
     query: "",
     lkCategory: "all",
     rulerIds: ["giraffe", "asian-elephant", "giant-panda", "emperor-penguin"],
@@ -1175,29 +1178,82 @@
     );
   }
 
-  // ---------- TAB 5: Quiz Game ----------
+  // ---------- TAB 5: Quiz Game (Clue Mode + Real Audio Mode) ----------
   const quizScope = document.getElementById("quiz-scope");
+  const btnQuizModeClue = document.getElementById("btn-quiz-mode-clue");
+  const btnQuizModeAudio = document.getElementById("btn-quiz-mode-audio");
+  const btnQuizSpeak = document.getElementById("btn-quiz-speak");
+  const AUDIO_ENTRIES = ENTRIES.filter((e) => Boolean(e.audio));
+
+  function playQuizRealAudio() {
+    if (!state.quizCurrent || !state.quizCurrent.target.audio) return;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    realAudio.src = state.quizCurrent.target.audio;
+    realAudio.currentTime = 0;
+    realAudio.play().catch(() => {});
+  }
+
+  function setQuizMode(mode) {
+    state.quizMode = mode === "audio" ? "audio" : "clue";
+    stopAllAudio();
+    btnQuizModeClue.classList.toggle("active", state.quizMode === "clue");
+    btnQuizModeAudio.classList.toggle("active", state.quizMode === "audio");
+    btnQuizSpeak.textContent = state.quizMode === "audio" ? "🔊 再听真声音" : "🔊 读线索";
+    nextQuizQuestion();
+  }
+  btnQuizModeClue.addEventListener("click", () => setQuizMode("clue"));
+  btnQuizModeAudio.addEventListener("click", () => setQuizMode("audio"));
+
   function nextQuizQuestion() {
+    stopAllAudio();
     const scope = quizScope.value;
-    const pool = scope === "all" ? ENTRIES : ENTRIES.filter((e) => e.volume === scope);
+    const isAudio = state.quizMode === "audio";
+    let pool = isAudio
+      ? scope === "all"
+        ? AUDIO_ENTRIES
+        : AUDIO_ENTRIES.filter((e) => e.volume === scope)
+      : scope === "all"
+        ? ENTRIES
+        : ENTRIES.filter((e) => e.volume === scope);
+    let fallbackNote = "";
+    if (isAudio && pool.length < 3) {
+      pool = AUDIO_ENTRIES;
+      fallbackNote = "（该分卷真声音不足 3 条，已自动切到全部 60 段真声音题库）";
+    }
     const target = pool[Math.floor(Math.random() * pool.length)];
     const distractors = [];
-    const sameVol = pool.filter((e) => e.id !== target.id);
-    while (distractors.length < 2 && sameVol.length) {
-      const idx = Math.floor(Math.random() * sameVol.length);
-      distractors.push(sameVol.splice(idx, 1)[0]);
+    const sameCat = pool.filter((e) => e.id !== target.id && e.category === target.category);
+    const otherPool = pool.filter((e) => e.id !== target.id && e.category !== target.category);
+    const pickPool = [...sameCat.sort(() => Math.random() - 0.5), ...otherPool.sort(() => Math.random() - 0.5)];
+    while (distractors.length < 2 && pickPool.length) {
+      distractors.push(pickPool.shift());
     }
     const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
     state.quizCurrent = { target, opts, answered: false };
 
-    document.getElementById("quiz-score-line").textContent = `当前连对：${state.quizStreak} 题 ｜ 累计答对不同词条：${profile.quiz_done.length} / ${ENTRIES.length}`;
-    document.getElementById("quiz-clue-box").innerHTML = `
-      <div style="font-size:0.95rem;font-weight:800;margin-bottom:0.4rem;">🔎 听线索，点出正确的小伙伴：</div>
-      <ul style="margin:0;padding-left:1.2rem;">
-        ${target.clues.map((c) => `<li>${esc(c)}</li>`).join("")}
-      </ul>
-      <div style="margin-top:0.45rem;font-size:0.86rem;"><strong>提示：</strong>${esc(target.sound_mimic)}</div>
-    `;
+    document.getElementById("quiz-score-line").textContent = `当前连对：${state.quizStreak} 题 ｜ 累计答对不同词条：${profile.quiz_done.length} / ${ENTRIES.length} ${fallbackNote}`;
+    const clueBox = document.getElementById("quiz-clue-box");
+    if (isAudio) {
+      clueBox.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+          <div>
+            <div style="font-size:1rem;font-weight:800;margin-bottom:0.25rem;">🐾 竖起小耳朵！听听这段真实声音，猜猜是谁？</div>
+            <div style="font-size:0.84rem;color:var(--muted);">范围提示：${esc(target.volume)} · ${esc(target.category)}（点击右边大按钮可随时重听）</div>
+          </div>
+          <button id="btn-quiz-play-audio" class="coral-btn" type="button" style="font-size:0.95rem;padding:0.65rem 1.15rem;">🔊 播放 / 再听一遍真声音</button>
+        </div>
+      `;
+      document.getElementById("btn-quiz-play-audio").addEventListener("click", playQuizRealAudio);
+      playQuizRealAudio();
+    } else {
+      clueBox.innerHTML = `
+        <div style="font-size:0.95rem;font-weight:800;margin-bottom:0.4rem;">🔎 听线索，点出正确的小伙伴：</div>
+        <ul style="margin:0;padding-left:1.2rem;">
+          ${target.clues.map((c) => `<li>${esc(c)}</li>`).join("")}
+        </ul>
+        <div style="margin-top:0.45rem;font-size:0.86rem;"><strong>提示：</strong>${esc(target.sound_mimic)}</div>
+      `;
+    }
     document.getElementById("quiz-feedback").textContent = "";
 
     const optsEl = document.getElementById("quiz-options");
@@ -1218,6 +1274,7 @@
         const picked = btn.dataset.qid;
         const ok = picked === target.id;
         state.quizCurrent.answered = true;
+        stopRealAudio();
         optsEl.querySelectorAll(".game-opt").forEach((b) => {
           if (b.dataset.qid === target.id) b.classList.add("correct");
           else if (b.dataset.qid === picked) b.classList.add("wrong");
@@ -1242,8 +1299,12 @@
   }
   quizScope.addEventListener("change", nextQuizQuestion);
   document.getElementById("btn-quiz-next").addEventListener("click", nextQuizQuestion);
-  document.getElementById("btn-quiz-speak").addEventListener("click", () => {
+  btnQuizSpeak.addEventListener("click", () => {
     if (!state.quizCurrent) return;
+    if (state.quizMode === "audio") {
+      playQuizRealAudio();
+      return;
+    }
     const t = state.quizCurrent.target;
     speakText(`猜猜我是谁？第一条线索：${t.clues[0]}。第二条线索：${t.clues[1]}。声音和动作提示：${t.sound_mimic}`, "zh-CN", 0.88);
   });

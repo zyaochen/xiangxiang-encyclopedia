@@ -63,6 +63,8 @@
 ## W048 · 宽吻海豚（kuān wěn hǎi tún）· Bottlenose Dolphin
 
 ![宽吻海豚实拍照片（Bottlenose Dolphin）](assets/photos/bottlenose-dolphin.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：英语核心词 `W287 dolphin`（海豚） ｜ 象形汉字 `C018「海」`（三点水加上「每」天都装满大水池） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：体长约 300 厘米（3 米） — 一条成年宽吻海豚有 3 个 1 米高的想想首尾相连那么长，流线型的灰蓝身子像一艘灵活的小潜艇。
@@ -383,6 +385,8 @@
 ## W059 · 港海豹（gǎng hǎi bào）· Harbor Seal
 
 ![港海豹实拍照片（Harbor Seal）](assets/photos/harbor-seal.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：象形汉字 `C018「海」`（三点水加上「每」天都装满大水池） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：体长约 160 厘米 — 一只成年港海豹躺在礁石上晒太阳时，比 1 米高的想想长出一大半，胖乎乎的像一条长满小斑点的大抱枕。

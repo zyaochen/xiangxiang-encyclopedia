@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="想想的自然博物馆图标">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#228B5B"/>
+      <stop offset="100%" stop-color="#14532D"/>
+    </linearGradient>
+    <radialGradient id="paper" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F6EFE0"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="62%">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FDE2C8"/>
+    </radialGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <clipPath id="badgeClip">
+      <circle cx="256" cy="256" r="204"/>
+    </clipPath>
+  </defs>
+  <!-- Full-bleed forest emerald background (iOS masks corners cleanly) -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+  <!-- Soft subtle corner leaves -->
+  <circle cx="72" cy="72" r="56" fill="#34D399" opacity="0.16"/>
+  <circle cx="446" cy="446" r="68" fill="#FDE68A" opacity="0.14"/>
+  <!-- Outer gold stitch ring -->
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#FDE68A" stroke-width="5" stroke-dasharray="14,10" opacity="0.72"/>
+  <!-- Warm paper medallion -->
+  <circle cx="256" cy="256" r="204" fill="url(#paper)" stroke="#E5DAC3" stroke-width="4"/>
+  <g clip-path="url(#badgeClip)">
+    <!-- Soft sky & meadow inside medallion -->
+    <rect x="44" y="44" width="424" height="270" fill="#E6F6FE" opacity="0.75"/>
+    <circle cx="362" cy="144" r="44" fill="#FEF08A" opacity="0.55"/>
+    <circle cx="362" cy="144" r="26" fill="#FDE047" stroke="#D97706" stroke-width="4"/>
+    <path d="M40,348 Q160,308 274,338 T472,324 L472,472 L40,472 Z" fill="url(#meadow)" stroke="#15803D" stroke-width="4"/>
+    <!-- Tiny flowers -->
+    <circle cx="118" cy="376" r="9" fill="#F472B6"/><circle cx="118" cy="376" r="4" fill="#FEF08A"/>
+    <circle cx="392" cy="370" r="10" fill="#FBBF24"/><circle cx="392" cy="370" r="4.5" fill="#92400E"/>
+    <!-- Little butterfly top-left -->
+    <g transform="translate(142,158) rotate(-14)">
+      <ellipse cx="-16" cy="-4" rx="18" ry="12" fill="#F472B6" stroke="#831843" stroke-width="3"/>
+      <ellipse cx="16" cy="-4" rx="18" ry="12" fill="#F472B6" stroke="#831843" stroke-width="3"/>
+      <ellipse cx="-12" cy="12" rx="12" ry="9" fill="#FDE047" stroke="#831843" stroke-width="2.5"/>
+      <ellipse cx="12" cy="12" rx="12" ry="9" fill="#FDE047" stroke="#831843" stroke-width="2.5"/>
+      <ellipse cx="0" cy="4" rx="4.5" ry="16" fill="#2B2D42"/>
+    </g>
+    <!-- Cute Q-version Xiangxiang with magnifying glass -->
+    <g transform="translate(242,350) scale(2.7)">
+      <ellipse cx="0" cy="5" rx="32" ry="8" fill="#15803D" opacity="0.22"/>
+      <ellipse cx="0" cy="-64" rx="24" ry="22" fill="#3B2F2F"/>
+      <path d="M-19,-44 Q0,-48 19,-44 L31,-4 Q0,3 -31,-4 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M-13,-43 L13,-43 L18,-17 Q0,-13 -18,-17 Z" fill="#FCE7F3"/>
+      <circle cx="0" cy="-26" r="4.5" fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>
+      <path d="M-18,-37 Q-30,-29 -26,-19" fill="none" stroke="#FDBA74" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M18,-37 Q28,-40 31,-46" fill="none" stroke="#FDBA74" stroke-width="6.5" stroke-linecap="round"/>
+      <circle cx="-21" cy="-82" r="10.5" fill="#3B2F2F"/>
+      <circle cx="21" cy="-82" r="10.5" fill="#3B2F2F"/>
+      <circle cx="-18" cy="-73" r="4.2" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/>
+      <circle cx="18" cy="-73" r="4.2" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/>
+      <circle cx="0" cy="-65" r="22" fill="url(#skin)" stroke="#9A3412" stroke-width="2"/>
+      <path d="M-21,-70 Q-12,-90 0,-88 Q13,-90 21,-70 Q10,-77 0,-72 Q-10,-77 -21,-70 Z" fill="#3B2F2F"/>
+      <circle cx="-7.5" cy="-64" r="3.2" fill="#2B2D42"/><circle cx="-8.5" cy="-65.2" r="1.2" fill="#FFFFFF"/>
+      <circle cx="7.5" cy="-64" r="3.2" fill="#2B2D42"/><circle cx="6.5" cy="-65.2" r="1.2" fill="#FFFFFF"/>
+      <ellipse cx="-12.5" cy="-59" rx="4.2" ry="2.4" fill="#FDA4AF" opacity="0.72"/>
+      <ellipse cx="12.5" cy="-59" rx="4.2" ry="2.4" fill="#FDA4AF" opacity="0.72"/>
+      <path d="M-5,-58 Q0,-52.5 5,-58" fill="none" stroke="#BE185D" stroke-width="1.9" stroke-linecap="round"/>
+      <!-- Magnifying glass -->
+      <line x1="29" y1="-44" x2="40" y2="-56" stroke="#78350F" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="48" cy="-64" r="13.5" fill="#DBEAFE" fill-opacity="0.85" stroke="#1F6E4A" stroke-width="3.2"/>
+      <path d="M42,-69 Q47,-74 53,-68" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

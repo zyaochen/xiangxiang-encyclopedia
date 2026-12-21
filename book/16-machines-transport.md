@@ -91,6 +91,8 @@
 ## W183 · 警车（jǐng chē）· Police Car
 
 ![警车实拍照片（Police Car）](assets/photos/police-car.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：英语核心词 `W226 car`（小汽车） ｜ 象形汉字 `C113「车」`（俯视一辆带车厢和两边车轮的小车） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：车身长约 4.7 米 — 一辆常见警车大约有将近 5 个1米高的想想躺平排成一排那么长，灵活又迅速。
@@ -236,6 +238,8 @@
 ## W188 · 地铁（dì tiě）· Subway Train
 
 ![地铁实拍照片（Subway Train）](assets/photos/subway-train.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：英语核心词 `W228 train`（火车） ｜ 英语核心词 `W233 subway`（地铁） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：6 节编组长约 120 米 — 一列 6 节车厢的地铁长约 120 米，有 120 个1米高的想想排成一字长队那么长，却能灵活地钻进地下隧道！
@@ -265,6 +269,8 @@
 ## W189 · 民航客机（mín háng kè jī）· Airliner
 
 ![民航客机实拍照片（Airliner）](assets/photos/airliner.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：英语核心词 `W229 plane`（飞机） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：常见客机机身长约 39 米 — 一架常见民航客机大约有 39 个1米高的想想首尾躺平那么长，两只大翅膀展开也差不多一样宽！
@@ -324,6 +330,8 @@
 ## W191 · 集装箱船（jí zhuāng xiāng chuán）· Container Ship
 
 ![集装箱船实拍照片（Container Ship）](assets/photos/container-ship.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：象形汉字 `C114「船」`（舟字旁，像一艘在水里漂的小木船） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：大型集装箱船长约 360 米 — 一艘大型集装箱船长达 360 米，足足有 360 个1米高的想想手拉手排成队那么长，像一座漂在海上的移动高楼！
@@ -381,6 +389,8 @@
 ## W193 · 电梯（diàn tī）· Elevator
 
 ![电梯实拍照片（Elevator）](assets/photos/elevator.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：象形汉字 `C016「电」`（天空里曲折闪过的一道亮尾巴） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：轿厢高度约 2.3 米 — 一间电梯小房间大约有 2.3 米高，比两个1米高的想想叠起来还要高出一小截。

@@ -27,6 +27,8 @@
 ## W061 · 扬子鳄（yáng zǐ è）· Chinese Alligator
 
 ![扬子鳄实拍照片（Chinese Alligator）](assets/photos/chinese-alligator.webp)
+
+- **真实自然声音**：已收录 5.0 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：象形汉字 `C042「子」`（裹着小被子张开双臂的小宝宝） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：体长约 150 厘米 — 一条成年扬子鳄比 1 米高的想想长出半个身子，趴在水边草丛里像一根披着硬铠甲的深色大木头。
@@ -376,6 +378,8 @@
 ## W213 · 虎纹蛙（hǔ wén wā）· Chinese Edible Frog
 
 ![虎纹蛙实拍照片（Chinese Edible Frog）](assets/photos/chinese-edible-frog.webp)
+
+- **真实自然声音**：已收录 4.37 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）
 - **姐妹馆成长手账联动**：英语核心词 `W140 frog`（青蛙） ｜ 象形汉字 `C063「虎」`（额头「王」字纹路威风凛凛的大猫） ｜ 象形汉字 `C070「蛙」`（虫字旁加上两块泥土，爱住田埂边） → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)
 
 > **体型与尺度**：体长约 12 厘米 — 一只成年虎纹蛙身子大约 12 厘米长，蹲在荷叶边差不多有 1 米高的想想两个小拳头并在一起那么大，是青蛙里的“大块头”！

@@ -81,7 +81,6 @@ AUDIO_TARGETS: dict[str, list[str]] = {
     "bottlenose-dolphin": ["Tursiops truncatus", "dolphin clicks"],
     "orca": ["Orcinus orca", "killer whale"],
     "beluga-whale": ["Delphinapterus leucas", "beluga whale"],
-    "california-sea-lion": ["sea lion", "Zalophus"],
     "tree-frog": ["Hyla arborea", "tree frog"],
     "toad": ["Bufo bufo", "toad"],
     "honey-bee": ["Apis mellifera", "honeybee buzzing"],
@@ -97,6 +96,30 @@ AUDIO_TARGETS: dict[str, list[str]] = {
     "ambulance": ["ambulance siren", "emergency siren"],
     "high-speed-rail": ["train passing", "high speed train"],
     "helicopter": ["helicopter", "helicopter flying"],
+    # P0 audio expansion — verified real animal, bird, ocean, body, nature & transport sounds
+    "giant-panda": ["Giant panda twittering", "Ailuropoda melanoleuca"],
+    "brown-bear": ["Grizzly Bear vocalizations", "Ursus arctos"],
+    "cheetah": ["Acinonyx jubatus", "cheetah purr"],
+    "sika-deer": ["Cervus nippon", "sika deer"],
+    "red-squirrel": ["Grey Squirrel", "Sciurus carolinensis"],
+    "bat": ["bat echolocation", "Pipistrellus"],
+    "red-crowned-crane": ["Grus grus XC594758", "crane call"],
+    "flamingo": ["Phoenicopterus roseus XC", "flamingo"],
+    "kingfisher": ["Alcedo atthis XC", "kingfisher call"],
+    "parrot": ["Scarlet macaw", "Psittacus erithacus"],
+    "homing-pigeon": ["Columba livia XC", "pigeon coo"],
+    "hummingbird": ["Calypte anna XC", "hummingbird"],
+    "harbor-seal": ["AudioElleSeals", "Phoca vitulina"],
+    "chinese-alligator": ["Alligatorhiss", "alligator hiss"],
+    "chinese-edible-frog": ["Single Frog Croak", "frog croaking"],
+    "volcano": ["Mount St. Helens", "volcano eruption"],
+    "nose-sneeze": ["Double sneeze", "sneeze"],
+    "stomach-digestion": ["Borborigmos", "stomach growl"],
+    "police-car": ["American police siren", "police siren"],
+    "airliner": ["Boeing 747", "jet aircraft takeoff"],
+    "subway-train": ["Beijing Subway Line 4", "subway train"],
+    "container-ship": ["Albatros ship horn", "foghorn"],
+    "elevator": ["Elevator door closing", "elevator ride"],
 }
 
 MAX_SECONDS = 5.0
@@ -104,16 +127,34 @@ MAX_SECONDS = 5.0
 CURATED_AUDIO_FILES: dict[str, str] = {
     "lion": "File:Lionroar.wav",
     "siberian-tiger": "File:439280 schots angry-tiger.wav",
+    "giant-panda": "File:Giant panda twittering.ogg",
+    "hippopotamus": "File:Hippopotamus sound effect.wav",
+    "brown-bear": "File:Yellowstone sound library - Grizzly Bear vocalizations - 001.mp3",
+    "red-squirrel": "File:Grey Squirrel (Sciurus carolinensis) (W1CDR0001470 BD12).ogg",
     "woodpecker": "File:Great Spotted Woodpecker (Picoides major) (W1CDR0001405 BD15).ogg",
     "tree-sparrow": "File:Passer montanus.ogg",
     "common-cuckoo": "File:Cuculus canorus.ogg",
     "mute-swan": "File:Cygnus olor - Mute Swan XC434964.mp3",
+    "red-crowned-crane": "File:Grus grus - Common Crane XC594758.mp3",
+    "kingfisher": "File:Alcedo atthis - Common Kingfisher XC476785.mp3",
+    "homing-pigeon": "File:Columba livia - Rock Dove XC539061.mp3",
+    "parrot": "File:Scarlet macaw 01.wav",
     "blue-whale": "File:Blue Whale NE Pacific.ogg",
     "beluga-whale": "File:Beluga vocalizations.ogg",
+    "bottlenose-dolphin": "File:161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav",
+    "harbor-seal": "File:AudioElleSeals.oga",
+    "honey-bee": "File:Zumbido de abejorro.wav",
     "cicada": "File:Cicadas in Greece.ogg",
     "rain": "File:Heavy rain in Glenshaw, PA.ogg",
-    "heart-beat": "File:Emily's heartbeat.wav",
+    "volcano": "File:Eruption of Mount St. Helens, heard from 140 miles away (filtered and amplified).wav",
+    "heart-beat": "File:Heart beats sounds - Glaneur de sons.ogg",
+    "nose-sneeze": "File:Double sneeze (man).ogg",
+    "stomach-digestion": "File:Borborigmos.wav",
     "fire-engine": "File:Motorsirene - Feuerwehralarm.ogg",
+    "high-speed-rail": "File:Train sounds from Iowa - Glaneur de sons.ogg",
+    "airliner": "File:Schiphol, landen van een Boeing 747 - SoundCloud - Beeld en Geluid.ogg",
+    "container-ship": "File:Cruise ship Albatros ship horn.ogg",
+    "elevator": "File:Elevator door closing.ogg",
 }
 
 
@@ -184,8 +225,8 @@ def query_audio_info(file_title: str) -> dict | None:
         info = infos[0]
         mime = info.get("mime", "")
         size = int(info.get("size", 0) or 0)
-        # Skip huge raw multi-minute files (> 5 MB) to keep downloads fast
-        if size <= 1000 or size > 5_500_000:
+        # Skip huge raw multi-minute files (> 12 MB) to keep downloads fast
+        if size <= 1000 or size > 12_000_000:
             continue
         if not (mime.startswith("audio/") or mime in ("application/ogg", "video/ogg")):
             continue
@@ -237,15 +278,30 @@ def search_commons_audio(queries: list[str]) -> dict | None:
                     "en-us-",
                     "en-uk-",
                     "en-au-",
+                    "en-ca-",
+                    "en-gb-",
                     "de-",
                     "fr-",
                     "nl-",
                     "zh-",
                     "ru-",
+                    "pl-",
+                    "it-",
+                    "es-",
+                    "sv-",
+                    "ja-",
+                    "uk-",
+                    "cs-",
+                    "hu-",
+                    "be-",
+                    "hy-",
+                    "ar-",
+                    "pt-",
                     "pronunciation",
                     "pron_",
                     "spoken",
                     "ll-q",
+                    "wikipedia",
                 )
             ):
                 continue
