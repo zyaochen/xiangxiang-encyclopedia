@@ -5,7 +5,7 @@
 - **在线电子书（推荐收藏在手机 / iPad 随时翻阅）**：<https://zyaochen.github.io/xiangxiang-encyclopedia/>
 - **想想的自然博物馆（当季雷达 · 一键离线包 · 真实动物叫声 · 睡前熄屏电台 · 生态拼图 · 想想比身高 · 24 对易混 · 探险家护照 · A4 寻宝与照片纪念墙打印）**：<https://zyaochen.github.io/xiangxiang-encyclopedia/playground/>
 - **从总览开始翻阅**：[`book/README.md`](book/README.md) ｜ **结构化书库数据**：[`data/README.md`](data/README.md) ｜ **妈妈自然 AI 伴读助手**：[`ai/README.md`](ai/README.md) ｜ **照片与音效署名清单**：[`CREDITS.md`](CREDITS.md)
-- **姐妹馆（3–6 岁三年陪伴手账）**：[想想的 3–6 岁成长手账](https://zyaochen.github.io/xiangxiang-3to6/)（203 个词条已自动关联姐妹馆 600 英语核心词与 200 象形汉字）
+- **姐妹馆**：🎠 [想想的 3–6 岁成长手账](https://zyaochen.github.io/xiangxiang-3to6/) ｜ 🌍 [想想的世界地图](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🎨 [名画古典乐手作馆](https://zyaochen.github.io/xiangxiang-art-music/) ｜ 🏙️ [城市生活社会馆](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🏮 [中国文化时间长河馆](https://zyaochen.github.io/xiangxiang-culture-time/)（203 词条跨馆自动关联）
 
 ![想想的 3–6 岁自然万物大百科六大主题全景图](book/assets/svg/00-overview-map.svg)
 
