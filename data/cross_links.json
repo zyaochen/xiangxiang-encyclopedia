@@ -1,0 +1,3116 @@
+{
+  "giant-panda": {
+    "vocab": [
+      {
+        "id": "W142",
+        "word": "panda",
+        "meaning": "熊猫"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C161",
+        "char": "大",
+        "pictograph": "一个人张开双臂双腿站得稳稳当当"
+      },
+      {
+        "id": "C060",
+        "char": "熊",
+        "pictograph": "下面四点像毛茸茸的四只大熊掌"
+      }
+    ]
+  },
+  "asian-elephant": {
+    "vocab": [
+      {
+        "id": "W145",
+        "word": "elephant",
+        "meaning": "大象"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C065",
+        "char": "象",
+        "pictograph": "长长鼻子卷起来、宽耳朵大象形"
+      }
+    ]
+  },
+  "giraffe": {
+    "vocab": [
+      {
+        "id": "W283",
+        "word": "giraffe",
+        "meaning": "长颈鹿"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C062",
+        "char": "鹿",
+        "pictograph": "头顶漂亮分叉鹿角、修长四条腿"
+      }
+    ]
+  },
+  "lion": {
+    "vocab": [
+      {
+        "id": "W144",
+        "word": "lion",
+        "meaning": "狮子"
+      }
+    ],
+    "hanzi": []
+  },
+  "siberian-tiger": {
+    "vocab": [
+      {
+        "id": "W143",
+        "word": "tiger",
+        "meaning": "老虎"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C063",
+        "char": "虎",
+        "pictograph": "额头「王」字纹路威风凛凛的大猫"
+      }
+    ]
+  },
+  "leopard": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "sika-deer": {
+    "vocab": [
+      {
+        "id": "W276",
+        "word": "deer",
+        "meaning": "小鹿"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      },
+      {
+        "id": "C062",
+        "char": "鹿",
+        "pictograph": "头顶漂亮分叉鹿角、修长四条腿"
+      }
+    ]
+  },
+  "kangaroo": {
+    "vocab": [
+      {
+        "id": "W285",
+        "word": "kangaroo",
+        "meaning": "袋鼠"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C074",
+        "char": "鼠",
+        "pictograph": "上面两颗大门牙，下面一条细长尾"
+      }
+    ]
+  },
+  "koala": {
+    "vocab": [
+      {
+        "id": "W282",
+        "word": "koala",
+        "meaning": "考拉"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C142",
+        "char": "拉",
+        "pictograph": "提手旁牵起好朋友的手稳稳往前走"
+      }
+    ]
+  },
+  "hippopotamus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C017",
+        "char": "河",
+        "pictograph": "左边三滴水，流过一条弯弯大河"
+      },
+      {
+        "id": "C051",
+        "char": "马",
+        "pictograph": "竖着飞扬的鬃毛和四条奔跑长腿"
+      }
+    ]
+  },
+  "white-rhinoceros": {
+    "vocab": [
+      {
+        "id": "W058",
+        "word": "white",
+        "meaning": "白色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C173",
+        "char": "白",
+        "pictograph": "一颗洁白晶莹的大米粒顶着小亮点"
+      },
+      {
+        "id": "C052",
+        "char": "牛",
+        "pictograph": "头顶一对弯弯牛角，中间一条长背"
+      }
+    ]
+  },
+  "zebra": {
+    "vocab": [
+      {
+        "id": "W284",
+        "word": "zebra",
+        "meaning": "斑马"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C051",
+        "char": "马",
+        "pictograph": "竖着飞扬的鬃毛和四条奔跑长腿"
+      }
+    ]
+  },
+  "gray-wolf": {
+    "vocab": [
+      {
+        "id": "W278",
+        "word": "wolf",
+        "meaning": "狼"
+      },
+      {
+        "id": "W061",
+        "word": "gray",
+        "meaning": "灰色"
+      }
+    ],
+    "hanzi": []
+  },
+  "red-fox": {
+    "vocab": [
+      {
+        "id": "W277",
+        "word": "fox",
+        "meaning": "狐狸"
+      },
+      {
+        "id": "W051",
+        "word": "red",
+        "meaning": "红色"
+      }
+    ],
+    "hanzi": []
+  },
+  "brown-bear": {
+    "vocab": [
+      {
+        "id": "W129",
+        "word": "bear",
+        "meaning": "熊"
+      },
+      {
+        "id": "W060",
+        "word": "brown",
+        "meaning": "棕色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C060",
+        "char": "熊",
+        "pictograph": "下面四点像毛茸茸的四只大熊掌"
+      }
+    ]
+  },
+  "polar-bear": {
+    "vocab": [
+      {
+        "id": "W129",
+        "word": "bear",
+        "meaning": "熊"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C060",
+        "char": "熊",
+        "pictograph": "下面四点像毛茸茸的四只大熊掌"
+      }
+    ]
+  },
+  "golden-snub-nosed-monkey": {
+    "vocab": [
+      {
+        "id": "W141",
+        "word": "monkey",
+        "meaning": "猴子"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C064",
+        "char": "猴",
+        "pictograph": "左边动物旁，爱爬树翻跟头的小候"
+      }
+    ]
+  },
+  "chimpanzee": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C174",
+        "char": "黑",
+        "pictograph": "上面烟囱冒黑烟，下面四点小炭火"
+      }
+    ]
+  },
+  "hedgehog": {
+    "vocab": [
+      {
+        "id": "W281",
+        "word": "hedgehog",
+        "meaning": "刺猬"
+      }
+    ],
+    "hanzi": []
+  },
+  "red-squirrel": {
+    "vocab": [
+      {
+        "id": "W280",
+        "word": "squirrel",
+        "meaning": "松鼠"
+      },
+      {
+        "id": "W051",
+        "word": "red",
+        "meaning": "红色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C074",
+        "char": "鼠",
+        "pictograph": "上面两颗大门牙，下面一条细长尾"
+      }
+    ]
+  },
+  "rabbit": {
+    "vocab": [
+      {
+        "id": "W128",
+        "word": "rabbit",
+        "meaning": "兔子"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C057",
+        "char": "兔",
+        "pictograph": "两只竖起的长耳朵和短短小尾巴点"
+      },
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      }
+    ]
+  },
+  "capybara": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C004",
+        "char": "水",
+        "pictograph": "中间一道小河，两边溅起水花"
+      }
+    ]
+  },
+  "emperor-penguin": {
+    "vocab": [
+      {
+        "id": "W293",
+        "word": "penguin",
+        "meaning": "企鹅"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C069",
+        "char": "鹅",
+        "pictograph": "左边「我」扬起长脖子，右边大鸟"
+      }
+    ]
+  },
+  "red-crowned-crane": {
+    "vocab": [
+      {
+        "id": "W051",
+        "word": "red",
+        "meaning": "红色"
+      }
+    ],
+    "hanzi": []
+  },
+  "indian-peafowl": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C171",
+        "char": "蓝",
+        "pictograph": "草字头下古人用蓝草染出的天空色"
+      }
+    ]
+  },
+  "flamingo": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C005",
+        "char": "火",
+        "pictograph": "一团向上跳动的小火苗加两点火星"
+      },
+      {
+        "id": "C055",
+        "char": "鸟",
+        "pictograph": "圆圆小脑袋、亮眼睛和翘起尾羽"
+      }
+    ]
+  },
+  "owl": {
+    "vocab": [
+      {
+        "id": "W279",
+        "word": "owl",
+        "meaning": "猫头鹰"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C058",
+        "char": "猫",
+        "pictograph": "左边动物旁，右边田里抓鼠的小苗苗"
+      },
+      {
+        "id": "C033",
+        "char": "头",
+        "pictograph": "一个人字顶着两颗亮晶晶的小发髻"
+      }
+    ]
+  },
+  "woodpecker": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C076",
+        "char": "木",
+        "pictograph": "直直树干加上伸开的树枝和树根"
+      },
+      {
+        "id": "C055",
+        "char": "鸟",
+        "pictograph": "圆圆小脑袋、亮眼睛和翘起尾羽"
+      }
+    ]
+  },
+  "barn-swallow": {
+    "vocab": [
+      {
+        "id": "W138",
+        "word": "bird",
+        "meaning": "小鸟"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C047",
+        "char": "家",
+        "pictograph": "屋顶宝盖头下面住着圆滚滚小猪宝"
+      }
+    ]
+  },
+  "tree-sparrow": {
+    "vocab": [
+      {
+        "id": "W209",
+        "word": "tree",
+        "meaning": "树"
+      }
+    ],
+    "hanzi": []
+  },
+  "kingfisher": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C055",
+        "char": "鸟",
+        "pictograph": "圆圆小脑袋、亮眼睛和翘起尾羽"
+      }
+    ]
+  },
+  "mute-swan": {
+    "vocab": [
+      {
+        "id": "W130",
+        "word": "duck",
+        "meaning": "鸭子"
+      },
+      {
+        "id": "W294",
+        "word": "swan",
+        "meaning": "天鹅"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C013",
+        "char": "天",
+        "pictograph": "一个「大」人头顶着高高蓝天一横"
+      },
+      {
+        "id": "C069",
+        "char": "鹅",
+        "pictograph": "左边「我」扬起长脖子，右边大鸟"
+      }
+    ]
+  },
+  "ostrich": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C055",
+        "char": "鸟",
+        "pictograph": "圆圆小脑袋、亮眼睛和翘起尾羽"
+      }
+    ]
+  },
+  "hummingbird": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C073",
+        "char": "蜂",
+        "pictograph": "虫字旁加上尖尖山峰，爱飞花丛间"
+      },
+      {
+        "id": "C055",
+        "char": "鸟",
+        "pictograph": "圆圆小脑袋、亮眼睛和翘起尾羽"
+      }
+    ]
+  },
+  "tyrannosaurus-rex": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "triceratops": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C153",
+        "char": "三",
+        "pictograph": "三根整整齐齐叠好的小木棍"
+      },
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "stegosaurus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "brachiosaurus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "ankylosaurus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "parasaurolophus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "velociraptor": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "pteranodon": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "blue-whale": {
+    "vocab": [
+      {
+        "id": "W286",
+        "word": "whale",
+        "meaning": "鲸鱼"
+      },
+      {
+        "id": "W052",
+        "word": "blue",
+        "meaning": "蓝色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C171",
+        "char": "蓝",
+        "pictograph": "草字头下古人用蓝草染出的天空色"
+      }
+    ]
+  },
+  "bottlenose-dolphin": {
+    "vocab": [
+      {
+        "id": "W287",
+        "word": "dolphin",
+        "meaning": "海豚"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      }
+    ]
+  },
+  "orca": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C063",
+        "char": "虎",
+        "pictograph": "额头「王」字纹路威风凛凛的大猫"
+      }
+    ]
+  },
+  "great-white-shark": {
+    "vocab": [
+      {
+        "id": "W288",
+        "word": "shark",
+        "meaning": "鲨鱼"
+      },
+      {
+        "id": "W058",
+        "word": "white",
+        "meaning": "白色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C161",
+        "char": "大",
+        "pictograph": "一个人张开双臂双腿站得稳稳当当"
+      },
+      {
+        "id": "C173",
+        "char": "白",
+        "pictograph": "一颗洁白晶莹的大米粒顶着小亮点"
+      }
+    ]
+  },
+  "clownfish": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C162",
+        "char": "小",
+        "pictograph": "缩起肩膀、中间竖直、两边缩成两点"
+      },
+      {
+        "id": "C054",
+        "char": "鱼",
+        "pictograph": "尖尖鱼头、菱形鱼身和摆动鱼尾"
+      }
+    ]
+  },
+  "seahorse": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      },
+      {
+        "id": "C051",
+        "char": "马",
+        "pictograph": "竖着飞扬的鬃毛和四条奔跑长腿"
+      }
+    ]
+  },
+  "octopus": {
+    "vocab": [
+      {
+        "id": "W289",
+        "word": "octopus",
+        "meaning": "章鱼"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C054",
+        "char": "鱼",
+        "pictograph": "尖尖鱼头、菱形鱼身和摆动鱼尾"
+      }
+    ]
+  },
+  "moon-jellyfish": {
+    "vocab": [
+      {
+        "id": "W202",
+        "word": "moon",
+        "meaning": "月亮"
+      },
+      {
+        "id": "W292",
+        "word": "jellyfish",
+        "meaning": "水母"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      },
+      {
+        "id": "C002",
+        "char": "月",
+        "pictograph": "弯弯的月牙船挂在天边"
+      }
+    ]
+  },
+  "starfish": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "hermit-crab": {
+    "vocab": [
+      {
+        "id": "W291",
+        "word": "crab",
+        "meaning": "螃蟹"
+      }
+    ],
+    "hanzi": []
+  },
+  "green-sea-turtle": {
+    "vocab": [
+      {
+        "id": "W290",
+        "word": "turtle",
+        "meaning": "乌龟"
+      },
+      {
+        "id": "W054",
+        "word": "green",
+        "meaning": "绿色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C172",
+        "char": "绿",
+        "pictograph": "绞丝旁染上春天嫩草叶的清爽颜色"
+      },
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      }
+    ]
+  },
+  "harbor-seal": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      }
+    ]
+  },
+  "california-sea-lion": {
+    "vocab": [
+      {
+        "id": "W214",
+        "word": "sea",
+        "meaning": "大海"
+      },
+      {
+        "id": "W144",
+        "word": "lion",
+        "meaning": "狮子"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      }
+    ]
+  },
+  "chinese-alligator": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      }
+    ]
+  },
+  "sulcata-tortoise": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C071",
+        "char": "龟",
+        "pictograph": "圆圆花纹龟壳加上伸出的小脑袋"
+      }
+    ]
+  },
+  "chameleon": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C061",
+        "char": "龙",
+        "pictograph": "腾云驾雾、弯弯翘尾巴的东方小龙"
+      }
+    ]
+  },
+  "gecko": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C063",
+        "char": "虎",
+        "pictograph": "额头「王」字纹路威风凛凛的大猫"
+      }
+    ]
+  },
+  "tree-frog": {
+    "vocab": [
+      {
+        "id": "W140",
+        "word": "frog",
+        "meaning": "青蛙"
+      },
+      {
+        "id": "W209",
+        "word": "tree",
+        "meaning": "树"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C172",
+        "char": "绿",
+        "pictograph": "绞丝旁染上春天嫩草叶的清爽颜色"
+      },
+      {
+        "id": "C081",
+        "char": "树",
+        "pictograph": "木字旁加上一对枝丫枝繁叶茂"
+      }
+    ]
+  },
+  "chinese-giant-salamander": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C161",
+        "char": "大",
+        "pictograph": "一个人张开双臂双腿站得稳稳当当"
+      }
+    ]
+  },
+  "komodo-dragon": {
+    "vocab": [
+      {
+        "id": "W410",
+        "word": "dragon",
+        "meaning": "龙"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C163",
+        "char": "多",
+        "pictograph": "两个「夕」叠在一起，多得数不过来"
+      }
+    ]
+  },
+  "cabbage-white-butterfly": {
+    "vocab": [
+      {
+        "id": "W150",
+        "word": "butterfly",
+        "meaning": "蝴蝶"
+      },
+      {
+        "id": "W058",
+        "word": "white",
+        "meaning": "白色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C092",
+        "char": "菜",
+        "pictograph": "草字头下面用手「采」摘新鲜蔬果"
+      },
+      {
+        "id": "C072",
+        "char": "蝶",
+        "pictograph": "虫字旁加上展开像树叶一样的花翅膀"
+      }
+    ]
+  },
+  "honey-bee": {
+    "vocab": [
+      {
+        "id": "W149",
+        "word": "bee",
+        "meaning": "小蜜蜂"
+      },
+      {
+        "id": "W262",
+        "word": "honey",
+        "meaning": "蜂蜜"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C073",
+        "char": "蜂",
+        "pictograph": "虫字旁加上尖尖山峰，爱飞花丛间"
+      }
+    ]
+  },
+  "hornet": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C073",
+        "char": "蜂",
+        "pictograph": "虫字旁加上尖尖山峰，爱飞花丛间"
+      }
+    ]
+  },
+  "seven-spot-ladybug": {
+    "vocab": [
+      {
+        "id": "W082",
+        "word": "seven",
+        "meaning": "七"
+      },
+      {
+        "id": "W297",
+        "word": "ladybug",
+        "meaning": "瓢虫"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C157",
+        "char": "七",
+        "pictograph": "弯弯拐了个小弯的神奇数字"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "ant": {
+    "vocab": [
+      {
+        "id": "W296",
+        "word": "ant",
+        "meaning": "蚂蚁"
+      }
+    ],
+    "hanzi": []
+  },
+  "dragonfly": {
+    "vocab": [
+      {
+        "id": "W300",
+        "word": "dragonfly",
+        "meaning": "蜻蜓"
+      }
+    ],
+    "hanzi": []
+  },
+  "firefly": {
+    "vocab": [
+      {
+        "id": "W299",
+        "word": "firefly",
+        "meaning": "萤火虫"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C005",
+        "char": "火",
+        "pictograph": "一团向上跳动的小火苗加两点火星"
+      },
+      {
+        "id": "C056",
+        "char": "虫",
+        "pictograph": "弯弯扭动身子的一条小毛毛虫"
+      }
+    ]
+  },
+  "orb-weaver-spider": {
+    "vocab": [
+      {
+        "id": "W298",
+        "word": "spider",
+        "meaning": "蜘蛛"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C117",
+        "char": "园",
+        "pictograph": "四面围墙里开满花草的小花园"
+      }
+    ]
+  },
+  "london-plane": {
+    "vocab": [
+      {
+        "id": "W229",
+        "word": "plane",
+        "meaning": "飞机"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C076",
+        "char": "木",
+        "pictograph": "直直树干加上伸开的树枝和树根"
+      }
+    ]
+  },
+  "sweet-osmanthus": {
+    "vocab": [
+      {
+        "id": "W267",
+        "word": "sweet",
+        "meaning": "甜甜的"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "cherry-blossom": {
+    "vocab": [
+      {
+        "id": "W259",
+        "word": "cherry",
+        "meaning": "樱桃"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "sacred-lotus": {
+    "vocab": [
+      {
+        "id": "W409",
+        "word": "lotus",
+        "meaning": "莲花"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "sunflower": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C001",
+        "char": "日",
+        "pictograph": "圆圆太阳里有一颗小亮点"
+      }
+    ]
+  },
+  "morning-glory": {
+    "vocab": [
+      {
+        "id": "W426",
+        "word": "morning",
+        "meaning": "早晨、上午"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C052",
+        "char": "牛",
+        "pictograph": "头顶一对弯弯牛角，中间一条长背"
+      },
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "mimosa-pudica": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C079",
+        "char": "草",
+        "pictograph": "顶着草字头，太阳下早早长出嫩叶"
+      }
+    ]
+  },
+  "plum-blossom": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "bamboo": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C086",
+        "char": "竹",
+        "pictograph": "两根细竹竿挂着几片尖尖竹叶"
+      },
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      }
+    ]
+  },
+  "pine-tree": {
+    "vocab": [
+      {
+        "id": "W209",
+        "word": "tree",
+        "meaning": "树"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C081",
+        "char": "树",
+        "pictograph": "木字旁加上一对枝丫枝繁叶茂"
+      }
+    ]
+  },
+  "maple-tree": {
+    "vocab": [
+      {
+        "id": "W209",
+        "word": "tree",
+        "meaning": "树"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C081",
+        "char": "树",
+        "pictograph": "木字旁加上一对枝丫枝繁叶茂"
+      }
+    ]
+  },
+  "oleander": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C086",
+        "char": "竹",
+        "pictograph": "两根细竹竿挂着几片尖尖竹叶"
+      },
+      {
+        "id": "C088",
+        "char": "桃",
+        "pictograph": "木字旁结出圆润粉红的大仙桃"
+      }
+    ]
+  },
+  "carrot": {
+    "vocab": [
+      {
+        "id": "W252",
+        "word": "carrot",
+        "meaning": "胡萝卜"
+      }
+    ],
+    "hanzi": []
+  },
+  "sweet-potato": {
+    "vocab": [
+      {
+        "id": "W267",
+        "word": "sweet",
+        "meaning": "甜甜的"
+      },
+      {
+        "id": "W253",
+        "word": "potato",
+        "meaning": "土豆"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C169",
+        "char": "红",
+        "pictograph": "绞丝旁染上喜庆暖暖的红丝带"
+      }
+    ]
+  },
+  "potato": {
+    "vocab": [
+      {
+        "id": "W253",
+        "word": "potato",
+        "meaning": "土豆"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C051",
+        "char": "马",
+        "pictograph": "竖着飞扬的鬃毛和四条奔跑长腿"
+      }
+    ]
+  },
+  "lotus-root": {
+    "vocab": [
+      {
+        "id": "W409",
+        "word": "lotus",
+        "meaning": "莲花"
+      },
+      {
+        "id": "W460",
+        "word": "root",
+        "meaning": "树根、根须"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C087",
+        "char": "莲",
+        "pictograph": "草字头下连着一池粉红荷花"
+      }
+    ]
+  },
+  "spinach": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C092",
+        "char": "菜",
+        "pictograph": "草字头下面用手「采」摘新鲜蔬果"
+      }
+    ]
+  },
+  "napa-cabbage": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C161",
+        "char": "大",
+        "pictograph": "一个人张开双臂双腿站得稳稳当当"
+      },
+      {
+        "id": "C173",
+        "char": "白",
+        "pictograph": "一颗洁白晶莹的大米粒顶着小亮点"
+      }
+    ]
+  },
+  "broccoli": {
+    "vocab": [
+      {
+        "id": "W255",
+        "word": "broccoli",
+        "meaning": "西兰花"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "tomato": {
+    "vocab": [
+      {
+        "id": "W251",
+        "word": "tomato",
+        "meaning": "番茄、西红柿"
+      }
+    ],
+    "hanzi": []
+  },
+  "cucumber": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C170",
+        "char": "黄",
+        "pictograph": "像秋天金灿灿的田野与暖黄小夜灯"
+      },
+      {
+        "id": "C084",
+        "char": "瓜",
+        "pictograph": "瓜藤下面吊着一个圆滚滚的大西瓜"
+      }
+    ]
+  },
+  "garden-pea": {
+    "vocab": [
+      {
+        "id": "W244",
+        "word": "garden",
+        "meaning": "花园"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C097",
+        "char": "豆",
+        "pictograph": "古代装豆子的小高脚盘上面一粒盖"
+      }
+    ]
+  },
+  "peanut": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "corn": {
+    "vocab": [
+      {
+        "id": "W254",
+        "word": "corn",
+        "meaning": "玉米"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C089",
+        "char": "米",
+        "pictograph": "四颗圆圆米粒绕着十字光芒绽开"
+      }
+    ]
+  },
+  "apple": {
+    "vocab": [
+      {
+        "id": "W101",
+        "word": "apple",
+        "meaning": "苹果"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C083",
+        "char": "果",
+        "pictograph": "树「木」顶上结出一个圆圆大果实"
+      }
+    ]
+  },
+  "banana": {
+    "vocab": [
+      {
+        "id": "W102",
+        "word": "banana",
+        "meaning": "香蕉"
+      }
+    ],
+    "hanzi": []
+  },
+  "strawberry": {
+    "vocab": [
+      {
+        "id": "W106",
+        "word": "strawberry",
+        "meaning": "草莓"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C079",
+        "char": "草",
+        "pictograph": "顶着草字头，太阳下早早长出嫩叶"
+      }
+    ]
+  },
+  "watermelon": {
+    "vocab": [
+      {
+        "id": "W258",
+        "word": "watermelon",
+        "meaning": "西瓜"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C084",
+        "char": "瓜",
+        "pictograph": "瓜藤下面吊着一个圆滚滚的大西瓜"
+      }
+    ]
+  },
+  "sweet-orange": {
+    "vocab": [
+      {
+        "id": "W057",
+        "word": "orange",
+        "meaning": "橙色/橙子"
+      },
+      {
+        "id": "W267",
+        "word": "sweet",
+        "meaning": "甜甜的"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      }
+    ]
+  },
+  "kiwifruit": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C064",
+        "char": "猴",
+        "pictograph": "左边动物旁，爱爬树翻跟头的小候"
+      },
+      {
+        "id": "C088",
+        "char": "桃",
+        "pictograph": "木字旁结出圆润粉红的大仙桃"
+      }
+    ]
+  },
+  "pitcher-plant": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C066",
+        "char": "猪",
+        "pictograph": "左边动物旁，圆滚滚爱睡懒觉"
+      },
+      {
+        "id": "C079",
+        "char": "草",
+        "pictograph": "顶着草字头，太阳下早早长出嫩叶"
+      }
+    ]
+  },
+  "venus-flytrap": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C079",
+        "char": "草",
+        "pictograph": "顶着草字头，太阳下早早长出嫩叶"
+      }
+    ]
+  },
+  "saguaro-cactus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C026",
+        "char": "人",
+        "pictograph": "两条腿稳稳迈开步子站着走"
+      }
+    ]
+  },
+  "baobab": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C064",
+        "char": "猴",
+        "pictograph": "左边动物旁，爱爬树翻跟头的小候"
+      },
+      {
+        "id": "C091",
+        "char": "面",
+        "pictograph": "碗里铺着整整齐齐软软的白面条"
+      }
+    ]
+  },
+  "mangrove": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C169",
+        "char": "红",
+        "pictograph": "绞丝旁染上喜庆暖暖的红丝带"
+      },
+      {
+        "id": "C081",
+        "char": "树",
+        "pictograph": "木字旁加上一对枝丫枝繁叶茂"
+      }
+    ]
+  },
+  "rice": {
+    "vocab": [
+      {
+        "id": "W112",
+        "word": "rice",
+        "meaning": "米饭"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C004",
+        "char": "水",
+        "pictograph": "中间一道小河，两边溅起水花"
+      }
+    ]
+  },
+  "wheat": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C162",
+        "char": "小",
+        "pictograph": "缩起肩膀、中间竖直、两边缩成两点"
+      }
+    ]
+  },
+  "cotton": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "shiitake": {
+    "vocab": [
+      {
+        "id": "W257",
+        "word": "mushroom",
+        "meaning": "蘑菇"
+      }
+    ],
+    "hanzi": []
+  },
+  "oyster-mushroom": {
+    "vocab": [
+      {
+        "id": "W257",
+        "word": "mushroom",
+        "meaning": "蘑菇"
+      }
+    ],
+    "hanzi": []
+  },
+  "wood-ear": {
+    "vocab": [
+      {
+        "id": "W005",
+        "word": "ear",
+        "meaning": "耳朵"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C174",
+        "char": "黑",
+        "pictograph": "上面烟囱冒黑烟，下面四点小炭火"
+      },
+      {
+        "id": "C076",
+        "char": "木",
+        "pictograph": "直直树干加上伸开的树枝和树根"
+      }
+    ]
+  },
+  "enoki-mushroom": {
+    "vocab": [
+      {
+        "id": "W257",
+        "word": "mushroom",
+        "meaning": "蘑菇"
+      }
+    ],
+    "hanzi": []
+  },
+  "fly-agaric": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C109",
+        "char": "伞",
+        "pictograph": "撑开的大伞面下面有四根小伞骨"
+      }
+    ]
+  },
+  "lingzhi": {
+    "vocab": [
+      {
+        "id": "W257",
+        "word": "mushroom",
+        "meaning": "蘑菇"
+      }
+    ],
+    "hanzi": []
+  },
+  "rainbow": {
+    "vocab": [
+      {
+        "id": "W208",
+        "word": "rainbow",
+        "meaning": "彩虹"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C175",
+        "char": "彩",
+        "pictograph": "左边采摘的彩光，右边三撇亮丝带"
+      }
+    ]
+  },
+  "cloud": {
+    "vocab": [
+      {
+        "id": "W204",
+        "word": "cloud",
+        "meaning": "云朵"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C009",
+        "char": "云",
+        "pictograph": "天空中两层软绵绵飘着的云朵"
+      }
+    ]
+  },
+  "rain": {
+    "vocab": [
+      {
+        "id": "W205",
+        "word": "rain",
+        "meaning": "雨、下雨"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C010",
+        "char": "雨",
+        "pictograph": "云层下面掉下来四颗滴答小雨点"
+      }
+    ]
+  },
+  "lightning-thunder": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C016",
+        "char": "电",
+        "pictograph": "天空里曲折闪过的一道亮尾巴"
+      }
+    ]
+  },
+  "snowflake": {
+    "vocab": [
+      {
+        "id": "W407",
+        "word": "snowflake",
+        "meaning": "雪花"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C012",
+        "char": "雪",
+        "pictograph": "上面是雨，下面像扫帚扫起的白雪"
+      },
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "dew-and-frost": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C004",
+        "char": "水",
+        "pictograph": "中间一道小河，两边溅起水花"
+      }
+    ]
+  },
+  "wind": {
+    "vocab": [
+      {
+        "id": "W207",
+        "word": "wind",
+        "meaning": "风"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C161",
+        "char": "大",
+        "pictograph": "一个人张开双臂双腿站得稳稳当当"
+      },
+      {
+        "id": "C011",
+        "char": "风",
+        "pictograph": "披风鼓起来呼呼往前吹的样子"
+      }
+    ]
+  },
+  "spring": {
+    "vocab": [
+      {
+        "id": "W218",
+        "word": "spring",
+        "meaning": "春天"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C019",
+        "char": "春",
+        "pictograph": "三条春草在太阳下慢慢拱出地面"
+      },
+      {
+        "id": "C013",
+        "char": "天",
+        "pictograph": "一个「大」人头顶着高高蓝天一横"
+      }
+    ]
+  },
+  "summer": {
+    "vocab": [
+      {
+        "id": "W219",
+        "word": "summer",
+        "meaning": "夏天"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C020",
+        "char": "夏",
+        "pictograph": "太阳晒得头上戴草帽、迈开大步走"
+      },
+      {
+        "id": "C013",
+        "char": "天",
+        "pictograph": "一个「大」人头顶着高高蓝天一横"
+      }
+    ]
+  },
+  "autumn": {
+    "vocab": [
+      {
+        "id": "W220",
+        "word": "autumn",
+        "meaning": "秋天"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C021",
+        "char": "秋",
+        "pictograph": "左边金黄稻禾，右边暖暖丰收火光"
+      },
+      {
+        "id": "C013",
+        "char": "天",
+        "pictograph": "一个「大」人头顶着高高蓝天一横"
+      }
+    ]
+  },
+  "winter": {
+    "vocab": [
+      {
+        "id": "W221",
+        "word": "winter",
+        "meaning": "冬天"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C022",
+        "char": "冬",
+        "pictograph": "两点小冰晶安静藏在屋檐下面"
+      },
+      {
+        "id": "C013",
+        "char": "天",
+        "pictograph": "一个「大」人头顶着高高蓝天一横"
+      }
+    ]
+  },
+  "volcano": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C005",
+        "char": "火",
+        "pictograph": "一团向上跳动的小火苗加两点火星"
+      },
+      {
+        "id": "C003",
+        "char": "山",
+        "pictograph": "中间高、两边低的三座小山峰"
+      }
+    ]
+  },
+  "ocean-tides": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      }
+    ]
+  },
+  "river-waterfall": {
+    "vocab": [
+      {
+        "id": "W213",
+        "word": "river",
+        "meaning": "河流"
+      },
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C017",
+        "char": "河",
+        "pictograph": "左边三滴水，流过一条弯弯大河"
+      }
+    ]
+  },
+  "karst-cave": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C125",
+        "char": "钟",
+        "pictograph": "金字旁敲起来叮当响的小闹钟"
+      },
+      {
+        "id": "C007",
+        "char": "石",
+        "pictograph": "山崖下面滚落的一块圆圆大石头"
+      }
+    ]
+  },
+  "desert-dune": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      },
+      {
+        "id": "W217",
+        "word": "sand",
+        "meaning": "沙子"
+      }
+    ],
+    "hanzi": []
+  },
+  "glacier": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C023",
+        "char": "冰",
+        "pictograph": "两点寒冰贴着清凉的水结成块"
+      }
+    ]
+  },
+  "soil-world": {
+    "vocab": [
+      {
+        "id": "W419",
+        "word": "secret",
+        "meaning": "秘密"
+      },
+      {
+        "id": "W353",
+        "word": "under",
+        "meaning": "在……下面"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C006",
+        "char": "土",
+        "pictograph": "地面一横上冒出一棵小苗的泥土堆"
+      },
+      {
+        "id": "C166",
+        "char": "下",
+        "pictograph": "天花板一横下面垂下一根指地箭头"
+      }
+    ]
+  },
+  "sun": {
+    "vocab": [
+      {
+        "id": "W201",
+        "word": "sun",
+        "meaning": "太阳"
+      }
+    ],
+    "hanzi": []
+  },
+  "moon-phases": {
+    "vocab": [
+      {
+        "id": "W202",
+        "word": "moon",
+        "meaning": "月亮"
+      },
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C002",
+        "char": "月",
+        "pictograph": "弯弯的月牙船挂在天边"
+      },
+      {
+        "id": "C188",
+        "char": "亮",
+        "pictograph": "高高楼阁顶上挂着发光的小灯笼"
+      }
+    ]
+  },
+  "earth": {
+    "vocab": [
+      {
+        "id": "W451",
+        "word": "earth",
+        "meaning": "地球、泥土"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C123",
+        "char": "球",
+        "pictograph": "王字旁（圆润如玉）加拍打的皮球"
+      }
+    ]
+  },
+  "mercury": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C004",
+        "char": "水",
+        "pictograph": "中间一道小河，两边溅起水花"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "venus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "mars": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C005",
+        "char": "火",
+        "pictograph": "一团向上跳动的小火苗加两点火星"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "jupiter": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C076",
+        "char": "木",
+        "pictograph": "直直树干加上伸开的树枝和树根"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "saturn": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C006",
+        "char": "土",
+        "pictograph": "地面一横上冒出一棵小苗的泥土堆"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "uranus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C013",
+        "char": "天",
+        "pictograph": "一个「大」人头顶着高高蓝天一横"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "neptune": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C018",
+        "char": "海",
+        "pictograph": "三点水加上「每」天都装满大水池"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "meteor": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "comet": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "big-dipper": {
+    "vocab": [
+      {
+        "id": "W073",
+        "word": "big",
+        "meaning": "大的"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C157",
+        "char": "七",
+        "pictograph": "弯弯拐了个小弯的神奇数字"
+      },
+      {
+        "id": "C014",
+        "char": "星",
+        "pictograph": "太阳生出好多眨眼睛的小星星"
+      }
+    ]
+  },
+  "tiangong-station": {
+    "vocab": [
+      {
+        "id": "W453",
+        "word": "space",
+        "meaning": "太空、空间"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C024",
+        "char": "空",
+        "pictograph": "洞穴上面的天空宽宽大大的"
+      }
+    ]
+  },
+  "human-eye": {
+    "vocab": [
+      {
+        "id": "W004",
+        "word": "eye",
+        "meaning": "眼睛"
+      }
+    ],
+    "hanzi": []
+  },
+  "human-ear": {
+    "vocab": [
+      {
+        "id": "W005",
+        "word": "ear",
+        "meaning": "耳朵"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C029",
+        "char": "耳",
+        "pictograph": "一只侧面弯弯绕绕的小耳朵"
+      }
+    ]
+  },
+  "nose-sneeze": {
+    "vocab": [
+      {
+        "id": "W006",
+        "word": "nose",
+        "meaning": "鼻子"
+      },
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      }
+    ]
+  },
+  "baby-teeth": {
+    "vocab": [
+      {
+        "id": "W008",
+        "word": "tooth",
+        "meaning": "牙齿"
+      },
+      {
+        "id": "W028",
+        "word": "baby",
+        "meaning": "小宝宝"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C034",
+        "char": "牙",
+        "pictograph": "上下两排咬合咔嚓嚓的小白牙"
+      }
+    ]
+  },
+  "tongue-taste": {
+    "vocab": [
+      {
+        "id": "W009",
+        "word": "tongue",
+        "meaning": "舌头"
+      },
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C035",
+        "char": "舌",
+        "pictograph": "从小嘴巴里伸出来舔酸奶的舌尖"
+      },
+      {
+        "id": "C033",
+        "char": "头",
+        "pictograph": "一个人字顶着两颗亮晶晶的小发髻"
+      }
+    ]
+  },
+  "heart-beat": {
+    "vocab": [
+      {
+        "id": "W067",
+        "word": "heart",
+        "meaning": "爱心"
+      },
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C032",
+        "char": "心",
+        "pictograph": "一颗噗通跳动的小心脏带三滴暖意"
+      },
+      {
+        "id": "C133",
+        "char": "跳",
+        "pictograph": "足字旁，双脚一蹬像小兔蹦高高"
+      }
+    ]
+  },
+  "lungs-breathing": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": []
+  },
+  "stomach-digestion": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": []
+  },
+  "brain-dreams": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C161",
+        "char": "大",
+        "pictograph": "一个人张开双臂双腿站得稳稳当当"
+      },
+      {
+        "id": "C191",
+        "char": "梦",
+        "pictograph": "林子下面天黑了，甜甜进入童话梦乡"
+      }
+    ]
+  },
+  "skeleton-joints": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C177",
+        "char": "关",
+        "pictograph": "门闩落下来，天黑把小门轻轻合上"
+      }
+    ]
+  },
+  "skin-scab": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": []
+  },
+  "nails-hair": {
+    "vocab": [
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      },
+      {
+        "id": "W002",
+        "word": "hair",
+        "meaning": "头发"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C033",
+        "char": "头",
+        "pictograph": "一个人字顶着两颗亮晶晶的小发髻"
+      }
+    ]
+  },
+  "sleep-growing": {
+    "vocab": [
+      {
+        "id": "W184",
+        "word": "sleep",
+        "meaning": "睡觉"
+      },
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C137",
+        "char": "睡",
+        "pictograph": "眼睛「目」的眼皮慢慢垂「垂」下来"
+      }
+    ]
+  },
+  "fire-engine": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C113",
+        "char": "车",
+        "pictograph": "俯视一辆带车厢和两边车轮的小车"
+      }
+    ]
+  },
+  "ambulance": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C113",
+        "char": "车",
+        "pictograph": "俯视一辆带车厢和两边车轮的小车"
+      }
+    ]
+  },
+  "police-car": {
+    "vocab": [
+      {
+        "id": "W226",
+        "word": "car",
+        "meaning": "小汽车"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C113",
+        "char": "车",
+        "pictograph": "俯视一辆带车厢和两边车轮的小车"
+      }
+    ]
+  },
+  "garbage-truck": {
+    "vocab": [
+      {
+        "id": "W232",
+        "word": "truck",
+        "meaning": "卡车"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C113",
+        "char": "车",
+        "pictograph": "俯视一辆带车厢和两边车轮的小车"
+      }
+    ]
+  },
+  "high-speed-rail": {
+    "vocab": [
+      {
+        "id": "W228",
+        "word": "train",
+        "meaning": "火车"
+      }
+    ],
+    "hanzi": []
+  },
+  "subway-train": {
+    "vocab": [
+      {
+        "id": "W228",
+        "word": "train",
+        "meaning": "火车"
+      },
+      {
+        "id": "W233",
+        "word": "subway",
+        "meaning": "地铁"
+      }
+    ],
+    "hanzi": []
+  },
+  "airliner": {
+    "vocab": [
+      {
+        "id": "W229",
+        "word": "plane",
+        "meaning": "飞机"
+      }
+    ],
+    "hanzi": []
+  },
+  "container-ship": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C114",
+        "char": "船",
+        "pictograph": "舟字旁，像一艘在水里漂的小木船"
+      }
+    ]
+  },
+  "elevator": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C016",
+        "char": "电",
+        "pictograph": "天空里曲折闪过的一道亮尾巴"
+      }
+    ]
+  },
+  "traffic-light": {
+    "vocab": [
+      {
+        "id": "W371",
+        "word": "light",
+        "meaning": "轻的/光线"
+      },
+      {
+        "id": "W577",
+        "word": "and",
+        "meaning": "和、并且"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C169",
+        "char": "红",
+        "pictograph": "绞丝旁染上喜庆暖暖的红丝带"
+      },
+      {
+        "id": "C172",
+        "char": "绿",
+        "pictograph": "绞丝旁染上春天嫩草叶的清爽颜色"
+      }
+    ]
+  },
+  "wind-turbine": {
+    "vocab": [
+      {
+        "id": "W207",
+        "word": "wind",
+        "meaning": "风"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C011",
+        "char": "风",
+        "pictograph": "披风鼓起来呼呼往前吹的样子"
+      },
+      {
+        "id": "C016",
+        "char": "电",
+        "pictograph": "天空里曲折闪过的一道亮尾巴"
+      }
+    ]
+  },
+  "snow-leopard": {
+    "vocab": [
+      {
+        "id": "W206",
+        "word": "snow",
+        "meaning": "雪、下雪"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C012",
+        "char": "雪",
+        "pictograph": "上面是雨，下面像扫帚扫起的白雪"
+      }
+    ]
+  },
+  "red-panda": {
+    "vocab": [
+      {
+        "id": "W051",
+        "word": "red",
+        "meaning": "红色"
+      },
+      {
+        "id": "W142",
+        "word": "panda",
+        "meaning": "熊猫"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C162",
+        "char": "小",
+        "pictograph": "缩起肩膀、中间竖直、两边缩成两点"
+      },
+      {
+        "id": "C060",
+        "char": "熊",
+        "pictograph": "下面四点像毛茸茸的四只大熊掌"
+      }
+    ]
+  },
+  "chinese-pangolin": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C003",
+        "char": "山",
+        "pictograph": "中间高、两边低的三座小山峰"
+      }
+    ]
+  },
+  "milu-deer": {
+    "vocab": [
+      {
+        "id": "W276",
+        "word": "deer",
+        "meaning": "小鹿"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C062",
+        "char": "鹿",
+        "pictograph": "头顶漂亮分叉鹿角、修长四条腿"
+      }
+    ]
+  },
+  "tibetan-antelope": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C053",
+        "char": "羊",
+        "pictograph": "头上一对小卷角加上三层软羊毛"
+      }
+    ]
+  },
+  "domestic-cat": {
+    "vocab": [
+      {
+        "id": "W126",
+        "word": "cat",
+        "meaning": "猫"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C047",
+        "char": "家",
+        "pictograph": "屋顶宝盖头下面住着圆滚滚小猪宝"
+      },
+      {
+        "id": "C058",
+        "char": "猫",
+        "pictograph": "左边动物旁，右边田里抓鼠的小苗苗"
+      }
+    ]
+  },
+  "little-egret": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C173",
+        "char": "白",
+        "pictograph": "一颗洁白晶莹的大米粒顶着小亮点"
+      }
+    ]
+  },
+  "swan-goose": {
+    "vocab": [
+      {
+        "id": "W294",
+        "word": "swan",
+        "meaning": "天鹅"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C161",
+        "char": "大",
+        "pictograph": "一个人张开双臂双腿站得稳稳当当"
+      }
+    ]
+  },
+  "beluga-whale": {
+    "vocab": [
+      {
+        "id": "W286",
+        "word": "whale",
+        "meaning": "鲸鱼"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C173",
+        "char": "白",
+        "pictograph": "一颗洁白晶莹的大米粒顶着小亮点"
+      }
+    ]
+  },
+  "reeves-turtle": {
+    "vocab": [
+      {
+        "id": "W290",
+        "word": "turtle",
+        "meaning": "乌龟"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C079",
+        "char": "草",
+        "pictograph": "顶着草字头，太阳下早早长出嫩叶"
+      },
+      {
+        "id": "C071",
+        "char": "龟",
+        "pictograph": "圆圆花纹龟壳加上伸出的小脑袋"
+      }
+    ]
+  },
+  "blue-tongued-skink": {
+    "vocab": [
+      {
+        "id": "W052",
+        "word": "blue",
+        "meaning": "蓝色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C171",
+        "char": "蓝",
+        "pictograph": "草字头下古人用蓝草染出的天空色"
+      },
+      {
+        "id": "C035",
+        "char": "舌",
+        "pictograph": "从小嘴巴里伸出来舔酸奶的舌尖"
+      }
+    ]
+  },
+  "chinese-edible-frog": {
+    "vocab": [
+      {
+        "id": "W140",
+        "word": "frog",
+        "meaning": "青蛙"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C063",
+        "char": "虎",
+        "pictograph": "额头「王」字纹路威风凛凛的大猫"
+      },
+      {
+        "id": "C070",
+        "char": "蛙",
+        "pictograph": "虫字旁加上两块泥土，爱住田埂边"
+      }
+    ]
+  },
+  "garden-snail": {
+    "vocab": [
+      {
+        "id": "W295",
+        "word": "snail",
+        "meaning": "蜗牛"
+      },
+      {
+        "id": "W244",
+        "word": "garden",
+        "meaning": "花园"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C052",
+        "char": "牛",
+        "pictograph": "头顶一对弯弯牛角，中间一条长背"
+      }
+    ]
+  },
+  "silkworm": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C049",
+        "char": "宝",
+        "pictograph": "屋檐下面珍藏着一块温润的小玉石"
+      }
+    ]
+  },
+  "stick-insect": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C086",
+        "char": "竹",
+        "pictograph": "两根细竹竿挂着几片尖尖竹叶"
+      },
+      {
+        "id": "C056",
+        "char": "虫",
+        "pictograph": "弯弯扭动身子的一条小毛毛虫"
+      }
+    ]
+  },
+  "rapeseed-flower": {
+    "vocab": [
+      {
+        "id": "W210",
+        "word": "flower",
+        "meaning": "花朵"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C092",
+        "char": "菜",
+        "pictograph": "草字头下面用手「采」摘新鲜蔬果"
+      },
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "gardenia": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      },
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "chinese-rose": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C002",
+        "char": "月",
+        "pictograph": "弯弯的月牙船挂在天边"
+      },
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "narcissus": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C004",
+        "char": "水",
+        "pictograph": "中间一道小河，两边溅起水花"
+      },
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "magnolia": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "wisteria": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "tree-peony": {
+    "vocab": [
+      {
+        "id": "W209",
+        "word": "tree",
+        "meaning": "树"
+      }
+    ],
+    "hanzi": []
+  },
+  "chrysanthemum": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C080",
+        "char": "花",
+        "pictograph": "草字头下面开出千变万化的花瓣"
+      }
+    ]
+  },
+  "green-foxtail": {
+    "vocab": [
+      {
+        "id": "W054",
+        "word": "green",
+        "meaning": "绿色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C059",
+        "char": "狗",
+        "pictograph": "左边动物旁，右边勾起尾巴摇啊摇"
+      },
+      {
+        "id": "C079",
+        "char": "草",
+        "pictograph": "顶着草字头，太阳下早早长出嫩叶"
+      }
+    ]
+  },
+  "white-clover": {
+    "vocab": [
+      {
+        "id": "W058",
+        "word": "white",
+        "meaning": "白色"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C173",
+        "char": "白",
+        "pictograph": "一颗洁白晶莹的大米粒顶着小亮点"
+      },
+      {
+        "id": "C113",
+        "char": "车",
+        "pictograph": "俯视一辆带车厢和两边车轮的小车"
+      }
+    ]
+  },
+  "pomegranate": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C007",
+        "char": "石",
+        "pictograph": "山崖下面滚落的一块圆圆大石头"
+      }
+    ]
+  },
+  "persimmon": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      }
+    ]
+  },
+  "grape": {
+    "vocab": [
+      {
+        "id": "W105",
+        "word": "grape",
+        "meaning": "葡萄"
+      }
+    ],
+    "hanzi": []
+  },
+  "sweet-cherry": {
+    "vocab": [
+      {
+        "id": "W259",
+        "word": "cherry",
+        "meaning": "樱桃"
+      },
+      {
+        "id": "W267",
+        "word": "sweet",
+        "meaning": "甜甜的"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C088",
+        "char": "桃",
+        "pictograph": "木字旁结出圆润粉红的大仙桃"
+      }
+    ]
+  },
+  "peach": {
+    "vocab": [
+      {
+        "id": "W104",
+        "word": "peach",
+        "meaning": "桃子"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C088",
+        "char": "桃",
+        "pictograph": "木字旁结出圆润粉红的大仙桃"
+      },
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      }
+    ]
+  },
+  "pumpkin": {
+    "vocab": [
+      {
+        "id": "W256",
+        "word": "pumpkin",
+        "meaning": "南瓜"
+      }
+    ],
+    "hanzi": [
+      {
+        "id": "C084",
+        "char": "瓜",
+        "pictograph": "瓜藤下面吊着一个圆滚滚的大西瓜"
+      }
+    ]
+  },
+  "eggplant": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C042",
+        "char": "子",
+        "pictograph": "裹着小被子张开双臂的小宝宝"
+      }
+    ]
+  },
+  "daikon-radish": {
+    "vocab": [],
+    "hanzi": [
+      {
+        "id": "C173",
+        "char": "白",
+        "pictograph": "一颗洁白晶莹的大米粒顶着小亮点"
+      }
+    ]
+  }
+}

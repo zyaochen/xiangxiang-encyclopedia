@@ -3,7 +3,7 @@
   "github_user": "zyaochen",
   "repo": "xiangxiang-encyclopedia",
   "author": "陈子瑶",
-  "description": "献给想想妈妈和想想的 3–6 岁手绘+实拍双轨自然大百科：六大主题卷 · 195 个动植物与自然万物词条 · 24 对易混好朋友 · 195 张公版高清实拍 WebP 照片 + 暖纸手绘科普 SVG 图解 · 可离线收藏到手机的「想想的自然博物馆」PWA 游乐场与 A4 无屏打印寻宝卡。",
+  "description": "献给想想妈妈和想想的 3–6 岁手绘+实拍+真实声音全能自然大百科：六大主题卷 · 240 个动植物与自然万物词条 · 240 张公版高清实拍 WebP + 27 幅暖纸手绘科普与恐龙复原 SVG + 34 段真实自然音效 · 24 对易混好朋友 · 6 套生态拼图 · 离线 PWA「想想的自然博物馆」与 A4 无屏打印。",
   "prefix": "WOND",
   "stages": [
     "共读指南与安全",
@@ -16,9 +16,10 @@
     "对比、寻宝与打印"
   ],
   "min_chars": 1500,
-  "max_chars": 80000,
+  "max_chars": 110000,
   "min_figs": 1,
-  "entry_count": 195,
+  "entry_count": 240,
   "lookalike_count": 24,
-  "scene_count": 6
+  "scene_count": 6,
+  "ecosystem_count": 6
 }

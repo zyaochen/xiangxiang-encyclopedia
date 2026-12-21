@@ -1,0 +1,82 @@
+[
+  {
+    "id": "eco-savanna",
+    "title": "🦁 草原食物链排排队",
+    "subtitle": "太阳把能量送给小草，谁吃小草？谁又追着吃草动物跑？按「能量传递顺序」从第 1 步点到第 4 步！",
+    "kind": "sequence",
+    "steps": [
+      { "entry_id": "sun", "label": "太阳（送来阳光能量）" },
+      { "entry_id": "green-foxtail", "label": "草原绿草（晒太阳造养分）" },
+      { "entry_id": "zebra", "label": "斑马（大口吃青草）" },
+      { "entry_id": "lion", "label": "非洲狮（草原顶级猎手）" }
+    ],
+    "explain": "草原上太阳照亮青草做光合作用，斑马吃草获得能量，非洲狮捕食斑马，大自然一环扣一环保持平衡！"
+  },
+  {
+    "id": "eco-ocean",
+    "title": "🐋 蓝色海洋能量链",
+    "subtitle": "从阳光照亮的浅海到酷炫的海洋大猎手，按从小到大的食物链顺序点一点！",
+    "kind": "sequence",
+    "steps": [
+      { "entry_id": "sun", "label": "海面阳光（照亮表层海水）" },
+      { "entry_id": "clownfish", "label": "珊瑚礁小鱼（吃微小浮游生物）" },
+      { "entry_id": "harbor-seal", "label": "港海豹（潜水抓鱼吃）" },
+      { "entry_id": "orca", "label": "虎鲸（海洋里的团队大猎手）" }
+    ],
+    "explain": "阳光养活海洋浮游植物和小鱼，海豹捕食鱼类，而聪明的虎鲸站在海洋食物链顶端！"
+  },
+  {
+    "id": "eco-butterfly",
+    "title": "🦋 菜粉蝶魔法变身四步走",
+    "subtitle": "毛毛虫是怎么变成翩翩起舞的蝴蝶的？帮想想按成长先后顺序排出来！",
+    "kind": "sequence",
+    "steps": [
+      { "entry_id": "napa-cabbage", "label": "① 产在菜叶背面的小米粒卵" },
+      { "entry_id": "silkworm", "label": "② 爱啃嫩叶的幼虫（毛毛虫）" },
+      { "entry_id": "bamboo", "label": "③ 挂在枝叶上安静休眠的蛹" },
+      { "entry_id": "cabbage-white-butterfly", "label": "④ 破蛹展翅吸花蜜的成虫蝴蝶" }
+    ],
+    "explain": "蝴蝶和蚕宝宝一样都要经历「卵 → 幼虫 → 蛹 → 成虫」四个阶段的完全变态发育！"
+  },
+  {
+    "id": "eco-water",
+    "title": "💧 小水珠的地球大旅行",
+    "subtitle": "想想今天喝的水，恐龙时代可能下过雨！按水循环的顺序排一排吧！",
+    "kind": "sequence",
+    "steps": [
+      { "entry_id": "ocean-tides", "label": "① 太阳晒暖大海，水蒸气升上天" },
+      { "entry_id": "cloud", "label": "② 高空遇冷凝结成白胖云朵" },
+      { "entry_id": "rain", "label": "③ 小水滴变重落下来成雨和雪" },
+      { "entry_id": "river-waterfall", "label": "④ 汇成小溪江河瀑布流回大海" }
+    ],
+    "explain": "蒸发 → 成云 → 降雨降雪 → 汇河入海，地球上的水就这样不停地循环旅行！"
+  },
+  {
+    "id": "eco-planets",
+    "title": "🪐 太阳系行星离太阳由近到远",
+    "subtitle": "先练练前 5 颗明星邻居：离太阳最近的是谁？我们的地球排第几？",
+    "kind": "sequence",
+    "steps": [
+      { "entry_id": "mercury", "label": "第 1 颗 · 水星（离太阳最近）" },
+      { "entry_id": "venus", "label": "第 2 颗 · 金星（最热最亮）" },
+      { "entry_id": "earth", "label": "第 3 颗 · 地球（蓝色生命家园）" },
+      { "entry_id": "mars", "label": "第 4 颗 · 火星（红锈沙漠星球）" },
+      { "entry_id": "jupiter", "label": "第 5 颗 · 木星（太阳系最大行星）" }
+    ],
+    "explain": "口诀记住超轻松：水、金、地、火、木、土、天、海！地球正好在温度不冷不热的宜居带第 3 位。"
+  },
+  {
+    "id": "eco-market",
+    "title": "🥦 菜市场植物从土里到枝头",
+    "subtitle": "从埋在最底下土里的根，一路向上找到茎、叶、花和果实，按植物从下到上点一点！",
+    "kind": "sequence",
+    "steps": [
+      { "entry_id": "carrot", "label": "最底下 · 根（胡萝卜）" },
+      { "entry_id": "lotus-root", "label": "地下/中段 · 茎（莲藕/土豆）" },
+      { "entry_id": "spinach", "label": "晒太阳 · 叶（菠菜）" },
+      { "entry_id": "broccoli", "label": "枝头含苞 · 花蕾（西兰花）" },
+      { "entry_id": "tomato", "label": "开花结果 · 果实（番茄）" }
+    ],
+    "explain": "根 → 茎 → 叶 → 花 → 果实！下次和妈妈逛菜市场，就能一眼认出每样菜长在植物的哪一层啦。"
+  }
+]

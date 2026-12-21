@@ -2,7 +2,7 @@
 
 > 本大百科的所有真实生态与自然照片均来自 Wikimedia Commons 的开放许可（CC0 / Public Domain / CC BY / CC BY-SA 等），经本地裁切压缩为 480×360 WebP 后静态打包，确保零外链裂图与清晰署名。手绘暖纸科普图解（`book/assets/svg/*.svg`）为本项目原创，采用 MIT 协议。
 
-共收录实拍照片 **195** 张。
+共收录实拍照片 **240** 张。
 
 | 编号 | 词条 | 本地文件 | 许可证 | 作者 / 来源 | 原图页面 |
 |---|---|---|---|---|---|
@@ -201,3 +201,89 @@
 | W193 | 电梯（Elevator） | `book/assets/photos/elevator.webp` | CC BY-SA 3.0 | Another Believer | [File:Spalding Building, Portland, Oregon (2012) - 15.JPG](https://commons.wikimedia.org/wiki/File:Spalding_Building,_Portland,_Oregon_(2012)_-_15.JPG) |
 | W194 | 红绿灯与斑马线（Traffic Light and Zebra Crossing） | `book/assets/photos/traffic-light.webp` | CC BY 3.0 | Unisouth | [File:Modern British LED Traffic Light.jpg](https://commons.wikimedia.org/wiki/File:Modern_British_LED_Traffic_Light.jpg) |
 | W195 | 风力发电机（Wind Turbine） | `book/assets/photos/wind-turbine.webp` | CC BY-SA 4.0 | Hans Hillewaert | [File:Windmills D1-D4 (Thornton Bank).jpg](https://commons.wikimedia.org/wiki/File:Windmills_D1-D4_(Thornton_Bank).jpg) |
+| W196 | 雪豹（Snow Leopard） | `book/assets/photos/snow-leopard.webp` | Public domain | Irbis1983 | [File:Irbis4.JPG](https://commons.wikimedia.org/wiki/File:Irbis4.JPG) |
+| W197 | 小熊猫（Red Panda） | `book/assets/photos/red-panda.webp` | CC0 | Mathias Appel | [File:Red Panda (24986761703).jpg](https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg) |
+| W198 | 中华穿山甲（Chinese Pangolin） | `book/assets/photos/chinese-pangolin.webp` | CC BY 2.0 | U.S. Fish and Wildlife Service Headquarters | [File:Manis pentadactyla (29054818144).jpg](https://commons.wikimedia.org/wiki/File:Manis_pentadactyla_(29054818144).jpg) |
+| W199 | 麋鹿（Père David's Deer） | `book/assets/photos/milu-deer.webp` | CC BY-SA 3.0 | Lilly M | [File:Elaphurus davidianus 001.jpg](https://commons.wikimedia.org/wiki/File:Elaphurus_davidianus_001.jpg) |
+| W200 | 藏羚羊（Tibetan Antelope） | `book/assets/photos/tibetan-antelope.webp` | CC0 | James Eaton | [File:Pantholops hodgsonii 367800821.jpg](https://commons.wikimedia.org/wiki/File:Pantholops_hodgsonii_367800821.jpg) |
+| W201 | 家猫（Domestic Cat） | `book/assets/photos/domestic-cat.webp` | CC BY-SA 3.0 | Karin Langner-Bahmann , upload von Martin Bahmann | [File:Siam lilacpoint.jpg](https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg) |
+| W202 | 朱鹮（Crested Ibis） | `book/assets/photos/crested-ibis.webp` | CC BY 4.0 | belvedere04 | [File:Nipponia nippon 77371852.jpg](https://commons.wikimedia.org/wiki/File:Nipponia_nippon_77371852.jpg) |
+| W203 | 白鹭（Little Egret） | `book/assets/photos/little-egret.webp` | CC BY-SA 4.0 | Shantanu Kuveskar | [File:Little egret (Egretta garzetta) Photograph by Shantanu Kuveskar.jpg](https://commons.wikimedia.org/wiki/File:Little_egret_(Egretta_garzetta)_Photograph_by_Shantanu_Kuveskar.jpg) |
+| W204 | 喜鹊（Eurasian Magpie） | `book/assets/photos/eurasian-magpie.webp` | CC BY 4.0 | Alexis Lours | [File:Eurasian magpie 2024 03 03 02.jpg](https://commons.wikimedia.org/wiki/File:Eurasian_magpie_2024_03_03_02.jpg) |
+| W205 | 大雁（Swan Goose） | `book/assets/photos/swan-goose.webp` | CC BY 4.0 | grihahasanov | [File:Anser cygnoides, Ozero Stepnoye, Ivolginskiy, Buryatia Republic, Russia 1 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Anser_cygnoides,_Ozero_Stepnoye,_Ivolginskiy,_Buryatia_Republic,_Russia_1_(cropped).jpg) |
+| W206 | 杜鹃（Common Cuckoo） | `book/assets/photos/common-cuckoo.webp` | CC BY 2.0 | Andy Morffew from Itchen Abbas, Hampshire, UK | [File:Cuckoo (51169010335).jpg](https://commons.wikimedia.org/wiki/File:Cuckoo_(51169010335).jpg) |
+| W207 | 长江江豚（Yangtze Finless Porpoise） | `book/assets/photos/yangtze-finless-porpoise.webp` | CC BY 3.0 | Huangdan2060 | [File:Yangtze finless porpoise, 10 November 2006.jpg](https://commons.wikimedia.org/wiki/File:Yangtze_finless_porpoise,_10_November_2006.jpg) |
+| W208 | 中华鲟（Chinese Sturgeon） | `book/assets/photos/chinese-sturgeon.webp` | CC BY-SA 3.0 | Shizhao | [File:Acipenser sinensis.JPG](https://commons.wikimedia.org/wiki/File:Acipenser_sinensis.JPG) |
+| W209 | 白鲸（Beluga Whale） | `book/assets/photos/beluga-whale.webp` | CC BY 2.0 | Javier Yaya Tur / CIUDAD DE LAS ARTES Y LAS CIENCIAS from Valencia, España | [File:Oceanogràfic 29102004.jpg](https://commons.wikimedia.org/wiki/File:Oceanogr%C3%A0fic_29102004.jpg) |
+| W210 | 珊瑚（Coral） | `book/assets/photos/coral.webp` | CC BY-SA 3.0 | Toby Hudson | [File:Coral Outcrop Flynn Reef.jpg](https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg) |
+| W211 | 中华草龟（Reeves's Pond Turtle） | `book/assets/photos/reeves-turtle.webp` | CC BY 3.0 | Mark O’Shea | [File:Mauremys reevesii.jpg](https://commons.wikimedia.org/wiki/File:Mauremys_reevesii.jpg) |
+| W212 | 蓝舌石龙子（Blue-tongued Skink） | `book/assets/photos/blue-tongued-skink.webp` | CC BY-SA 3.0 | JJ Harrison ( https://www.jjharrison.com.au/ ) | [File:Tiliqua scincoides scincoides.jpg](https://commons.wikimedia.org/wiki/File:Tiliqua_scincoides_scincoides.jpg) |
+| W213 | 虎纹蛙（Chinese Edible Frog） | `book/assets/photos/chinese-edible-frog.webp` | Public domain | Arvin Diesmos, National Museum of the Philippines , nationalmuseum.gov.ph | [File:Hoplobatrachus rugulosus 2.jpg](https://commons.wikimedia.org/wiki/File:Hoplobatrachus_rugulosus_2.jpg) |
+| W214 | 蝉（Cicada） | `book/assets/photos/cicada.webp` | CC BY 2.0 | Judy Gallagher | [File:Cicada - Neotibicen linnei, Woodbridge, Virginia.jpg](https://commons.wikimedia.org/wiki/File:Cicada_-_Neotibicen_linnei,_Woodbridge,_Virginia.jpg) |
+| W215 | 蜗牛（Garden Snail） | `book/assets/photos/garden-snail.webp` | Public domain | Wikimedia Commons contributor | [File:Snail1web.jpg](https://commons.wikimedia.org/wiki/File:Snail1web.jpg) |
+| W216 | 蚯蚓（Earthworm） | `book/assets/photos/earthworm.webp` | CC BY-SA 3.0 | Rob Hille | [File:Eisenia foetida R.H. (8).JPG](https://commons.wikimedia.org/wiki/File:Eisenia_foetida_R.H._(8).JPG) |
+| W217 | 蟋蟀（Cricket） | `book/assets/photos/cricket.webp` | CC BY-SA 3.0 | Roberto Zanon | [File:Gryllus campestris.jpg](https://commons.wikimedia.org/wiki/File:Gryllus_campestris.jpg) |
+| W218 | 蚕宝宝（Silkworm） | `book/assets/photos/silkworm.webp` | CC BY-SA 3.0 | Fastily ( talk ) | [File:Silkworms3000px.jpg](https://commons.wikimedia.org/wiki/File:Silkworms3000px.jpg) |
+| W219 | 竹节虫（Stick Insect） | `book/assets/photos/stick-insect.webp` | CC BY-SA 2.5 | Fritz Geller-Grimm and Felix Grimm | [File:Le Caylar fg01.JPG](https://commons.wikimedia.org/wiki/File:Le_Caylar_fg01.JPG) |
+| W220 | 屎壳郎（Dung Beetle） | `book/assets/photos/dung-beetle.webp` | CC BY-SA 3.0 | Axel Strauß | [File:Scarabaeus viettei 01.jpg](https://commons.wikimedia.org/wiki/File:Scarabaeus_viettei_01.jpg) |
+| W221 | 油菜花（Rapeseed Flower） | `book/assets/photos/rapeseed-flower.webp` | CC BY-SA 4.0 | Myrabella | [File:Champ de colza Côte-d'Or Bourgogne avril 2014.jpg](https://commons.wikimedia.org/wiki/File:Champ_de_colza_C%C3%B4te-d%27Or_Bourgogne_avril_2014.jpg) |
+| W222 | 栀子花（Gardenia） | `book/assets/photos/gardenia.webp` | CC BY-SA 4.0 | Adriel anv00 | [File:Gardenia jasminoides flower Argentina.jpg](https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_flower_Argentina.jpg) |
+| W223 | 月季花（China Rose） | `book/assets/photos/chinese-rose.webp` | CC BY-SA 3.0 | Sakurai Midori | [File:Rosa chinensis.jpg](https://commons.wikimedia.org/wiki/File:Rosa_chinensis.jpg) |
+| W224 | 水仙花（Narcissus） | `book/assets/photos/narcissus.webp` | CC BY-SA 3.0 | Wikimedia Commons contributor | [File:Narcissus poeticus subsp. radiiflorus.1658.jpg](https://commons.wikimedia.org/wiki/File:Narcissus_poeticus_subsp._radiiflorus.1658.jpg) |
+| W225 | 玉兰花（Yulan Magnolia） | `book/assets/photos/magnolia.webp` | CC BY-SA 3.0 | The original uploader was Yongxinge at English Wikipedia . | [File:Yulan 1.JPG](https://commons.wikimedia.org/wiki/File:Yulan_1.JPG) |
+| W226 | 紫藤花（Wisteria） | `book/assets/photos/wisteria.webp` | CC BY-SA 3.0 | 3268zauber | [File:Chinese Wisteria Blütentrauben.JPG](https://commons.wikimedia.org/wiki/File:Chinese_Wisteria_Bl%C3%BCtentrauben.JPG) |
+| W227 | 牡丹（Tree Peony） | `book/assets/photos/tree-peony.webp` | Public domain | Aberlin | [File:洛阳牡丹.jpg](https://commons.wikimedia.org/wiki/File:%E6%B4%9B%E9%98%B3%E7%89%A1%E4%B8%B9.jpg) |
+| W228 | 菊花（Chrysanthemum） | `book/assets/photos/chrysanthemum.webp` | CC BY-SA 4.0 | WXchaser | [File:Chrysanthemumclose.jpg](https://commons.wikimedia.org/wiki/File:Chrysanthemumclose.jpg) |
+| W229 | 狗尾草（Green Foxtail） | `book/assets/photos/green-foxtail.webp` | CC BY-SA 3.0 | Rasbak | [File:Groene naaldaar aarpluim (Setaria viridis).jpg](https://commons.wikimedia.org/wiki/File:Groene_naaldaar_aarpluim_(Setaria_viridis).jpg) |
+| W230 | 白车轴草（White Clover） | `book/assets/photos/white-clover.webp` | CC BY-SA 4.0 | Vinayaraj | [File:Trifolium repens - white clover on way from Govindghat to Gangria at Valley of Flowers National Park - during LGFC - VOF 2019 (1).jpg](https://commons.wikimedia.org/wiki/File:Trifolium_repens_-_white_clover_on_way_from_Govindghat_to_Gangria_at_Valley_of_Flowers_National_Park_-_during_LGFC_-_VOF_2019_(1).jpg) |
+| W231 | 石榴（Pomegranate） | `book/assets/photos/pomegranate.webp` | CC BY-SA 3.0 | Augustus Binu : flickr | [File:Pomegranate Juice (2019).jpg](https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg) |
+| W232 | 板栗（Chinese Chestnut） | `book/assets/photos/chinese-chestnut.webp` | Public domain | Unknown 1936 | [File:Avignon marchand de marrons chauds à la Porte Saint-Michel Foire Saint-André.jpg](https://commons.wikimedia.org/wiki/File:Avignon_marchand_de_marrons_chauds_%C3%A0_la_Porte_Saint-Michel_Foire_Saint-Andr%C3%A9.jpg) |
+| W233 | 柿子（Persimmon） | `book/assets/photos/persimmon.webp` | CC BY-SA 4.0 | Frank Schulenburg | [File:Fuyu persimmon fruits, one cut open.jpg](https://commons.wikimedia.org/wiki/File:Fuyu_persimmon_fruits,_one_cut_open.jpg) |
+| W234 | 葡萄（Grape） | `book/assets/photos/grape.webp` | CC BY 4.0 | Vyacheslav Argenberg | [File:Grapes, Rostov-on-Don, Russia.jpg](https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg) |
+| W235 | 樱桃（Sweet Cherry） | `book/assets/photos/sweet-cherry.webp` | CC BY 2.5 | MPF | [File:Prunus avium fruit.jpg](https://commons.wikimedia.org/wiki/File:Prunus_avium_fruit.jpg) |
+| W236 | 桃子（Peach） | `book/assets/photos/peach.webp` | Public domain | Jack Dykinga, USDA | [File:Autumn Red peaches.jpg](https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg) |
+| W237 | 南瓜（Pumpkin） | `book/assets/photos/pumpkin.webp` | CC BY-SA 3.0 | Infrogmation of New Orleans | [File:FrenchMarketPumpkinsB.jpg](https://commons.wikimedia.org/wiki/File:FrenchMarketPumpkinsB.jpg) |
+| W238 | 茄子（Eggplant） | `book/assets/photos/eggplant.webp` | CC BY-SA 3.0 | Joydeep | [File:Solanum melongena 24 08 2012 (1).JPG](https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG) |
+| W239 | 白萝卜（Daikon Radish） | `book/assets/photos/daikon-radish.webp` | CC BY-SA 4.0 | KimYunmi | [File:Different kinds of White Radish.png](https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png) |
+| W240 | 洋葱（Onion） | `book/assets/photos/onion.webp` | CC BY-SA 3.0 | Colin | [File:Mixed onions.jpg](https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg) |
+
+## 真实动物与自然界声音署名清单（Audio）
+
+共收录开放许可短音效 **34** 段（48 kbps 单声道 MP3，均裁切至 5 秒以内）。
+
+| 编号 | 词条 | 本地音频 | 时长 | 许可证 | 作者 / 来源 | 原音频页面 |
+|---|---|---|---:|---|---|---|
+| W002 | 亚洲象（Asian Elephant） | `book/assets/audio/asian-elephant.mp3` | 1.44s | CC0 | தகவலுழவன் | [File:Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) |
+| W004 | 非洲狮（Lion） | `book/assets/audio/lion.mp3` | 5.0s | CC BY 4.0 | Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons | [File:Lionroar.wav](https://commons.wikimedia.org/wiki/File:Lionroar.wav) |
+| W014 | 狼（Gray Wolf） | `book/assets/audio/gray-wolf.mp3` | 5.0s | Public domain | Wikimedia Commons contributor | [File:Wolf howls.ogg](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) |
+| W015 | 赤狐（Red Fox） | `book/assets/audio/red-fox.mp3` | 4.81s | CC BY-SA 4.0 | Alexander Kurthy | [File:Vulpes vulpes, at Henclová, Slovakia XC108315.mp3](https://commons.wikimedia.org/wiki/File:Vulpes_vulpes,_at_Henclov%C3%A1,_Slovakia_XC108315.mp3) |
+| W019 | 黑猩猩（Chimpanzee） | `book/assets/audio/chimpanzee.mp3` | 1.08s | CC BY 2.5 | Schel A, Townsend S, Machanda Z, Zuberbuhler K, Slocombe K | [File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s004.oga](https://commons.wikimedia.org/wiki/File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s004.oga) |
+| W201 | 家猫（Domestic Cat） | `book/assets/audio/domestic-cat.mp3` | 5.0s | CC BY-SA 4.0 | Pangea1962 | [File:Jupey purring.wav](https://commons.wikimedia.org/wiki/File:Jupey_purring.wav) |
+| W011 | 河马（Hippopotamus） | `book/assets/audio/hippopotamus.mp3` | 0.9s | CC0 | Danjuma Anthony | [File:Kcg-jem (hippopotamus).ogg](https://commons.wikimedia.org/wiki/File:Kcg-jem_(hippopotamus).ogg) |
+| W025 | 帝企鹅（Emperor Penguin） | `book/assets/audio/emperor-penguin.mp3` | 5.0s | CC BY-SA 3.0 | Hullwarren | [File:King Penguin Rookery Audio.oga](https://commons.wikimedia.org/wiki/File:King_Penguin_Rookery_Audio.oga) |
+| W029 | 猫头鹰（Owl） | `book/assets/audio/owl.mp3` | 5.0s | CC BY-SA 4.0 | عثمان | [File:Maghreb owl hooting.wav](https://commons.wikimedia.org/wiki/File:Maghreb_owl_hooting.wav) |
+| W030 | 啄木鸟（Woodpecker） | `book/assets/audio/woodpecker.mp3` | 5.0s | CC BY-SA 4.0 | Wikimedia Commons contributor | [File:Great Spotted Woodpecker (Picoides major) (W1CDR0001405 BD15).ogg](https://commons.wikimedia.org/wiki/File:Great_Spotted_Woodpecker_(Picoides_major)_(W1CDR0001405_BD15).ogg) |
+| W031 | 家燕（Barn Swallow） | `book/assets/audio/barn-swallow.mp3` | 5.0s | CC BY-SA 3.0 | Jonathon Jongsma | [File:Hirundo rustica - Barn Swallow - XC83449.ogg](https://commons.wikimedia.org/wiki/File:Hirundo_rustica_-_Barn_Swallow_-_XC83449.ogg) |
+| W032 | 麻雀（Eurasian Tree Sparrow） | `book/assets/audio/tree-sparrow.mp3` | 5.0s | CC BY-SA 3.0 | Vladimir Yu. Arkhipov, Arkhivov | [File:Passer montanus.ogg](https://commons.wikimedia.org/wiki/File:Passer_montanus.ogg) |
+| W034 | 天鹅（Mute Swan） | `book/assets/audio/mute-swan.mp3` | 5.0s | CC BY-SA 4.0 | Joost van Bruggen | [File:Cygnus olor - Mute Swan XC434964.mp3](https://commons.wikimedia.org/wiki/File:Cygnus_olor_-_Mute_Swan_XC434964.mp3) |
+| W027 | 蓝孔雀（Indian Peafowl） | `book/assets/audio/indian-peafowl.mp3` | 5.0s | CC BY-SA 4.0 | SanoAK: Alexander Kürthy | [File:DM550170 Pavo cristatus call in farm Slovakia.oga](https://commons.wikimedia.org/wiki/File:DM550170_Pavo_cristatus_call_in_farm_Slovakia.oga) |
+| W206 | 杜鹃（Common Cuckoo） | `book/assets/audio/common-cuckoo.mp3` | 5.0s | CC BY-SA 3.0 | Vladimir Yu. Arkhipov, Arkhivov | [File:Cuculus canorus.ogg](https://commons.wikimedia.org/wiki/File:Cuculus_canorus.ogg) |
+| W204 | 喜鹊（Eurasian Magpie） | `book/assets/audio/eurasian-magpie.mp3` | 5.0s | CC BY-SA 4.0 | Joost van Bruggen | [File:Pica pica - Eurasian Magpie XC432921.mp3](https://commons.wikimedia.org/wiki/File:Pica_pica_-_Eurasian_Magpie_XC432921.mp3) |
+| W205 | 大雁（Swan Goose） | `book/assets/audio/swan-goose.mp3` | 5.0s | Public domain | U.S. Fish and Wildlife Service | [File:Geese Honking (loud).ogg](https://commons.wikimedia.org/wiki/File:Geese_Honking_(loud).ogg) |
+| W047 | 蓝鲸（Blue Whale） | `book/assets/audio/blue-whale.mp3` | 5.0s | Public domain | Wikimedia Commons contributor | [File:Blue Whale NE Pacific.ogg](https://commons.wikimedia.org/wiki/File:Blue_Whale_NE_Pacific.ogg) |
+| W049 | 虎鲸（Orca） | `book/assets/audio/orca.mp3` | 5.0s | Public domain | Wikimedia Commons contributor | [File:Killer whale simple.ogg](https://commons.wikimedia.org/wiki/File:Killer_whale_simple.ogg) |
+| W209 | 白鲸（Beluga Whale） | `book/assets/audio/beluga-whale.mp3` | 5.0s | Public domain | Recorded by Fisheries Research Agency, Japan, with contract support from NOAA to Hubbs-SeaWorld Research Institute | [File:Beluga vocalizations.ogg](https://commons.wikimedia.org/wiki/File:Beluga_vocalizations.ogg) |
+| W065 | 绿树蛙（Tree Frog） | `book/assets/audio/tree-frog.mp3` | 5.0s | CC BY-SA 3.0 | llap | [File:Gray Tree Frog (Hyla versicolor), Peoria, Illinois XC135285.mp3](https://commons.wikimedia.org/wiki/File:Gray_Tree_Frog_(Hyla_versicolor),_Peoria,_Illinois_XC135285.mp3) |
+| W066 | 蟾蜍（Toad） | `book/assets/audio/toad.mp3` | 5.0s | CC BY 3.0 | Ljud: Jonn Leffmann | [File:Grodsång - Bufo bufo.ogg](https://commons.wikimedia.org/wiki/File:Grods%C3%A5ng_-_Bufo_bufo.ogg) |
+| W072 | 蜜蜂（Honey Bee） | `book/assets/audio/honey-bee.mp3` | 1.1s | Public domain | Man vyi | [File:Jer-Moûque à myi.ogg](https://commons.wikimedia.org/wiki/File:Jer-Mo%C3%BBque_%C3%A0_myi.ogg) |
+| W214 | 蝉（Cicada） | `book/assets/audio/cicada.mp3` | 5.0s | Public domain | Channel R | [File:Cicadas in Greece.ogg](https://commons.wikimedia.org/wiki/File:Cicadas_in_Greece.ogg) |
+| W217 | 蟋蟀（Cricket） | `book/assets/audio/cricket.mp3` | 5.0s | CC BY-SA 4.0 | Baudewijn Odé | [File:Gryllus campestris - sound.ogg](https://commons.wikimedia.org/wiki/File:Gryllus_campestris_-_sound.ogg) |
+| W133 | 雨滴（Rain） | `book/assets/audio/rain.mp3` | 5.0s | CC BY-SA 3.0 | Sage Ross | [File:Heavy rain in Glenshaw, PA.ogg](https://commons.wikimedia.org/wiki/File:Heavy_rain_in_Glenshaw,_PA.ogg) |
+| W134 | 雷电（Lightning and Thunder） | `book/assets/audio/lightning-thunder.mp3` | 5.0s | CC BY-SA 4.0 | Amuzujoe | [File:Thunder 01.ogg](https://commons.wikimedia.org/wiki/File:Thunder_01.ogg) |
+| W137 | 大风（Wind） | `book/assets/audio/wind.mp3` | 5.0s | CC BY-SA 4.0 | W.carter | [File:Wind in Swedish pine forest at 25 mps.ogg](https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg) |
+| W145 | 潮汐与海浪（Ocean Tides and Waves） | `book/assets/audio/ocean-tides.mp3` | 5.0s | CC BY-SA 4.0 | Ganesh Mohan T | [File:Sea waves.wav](https://commons.wikimedia.org/wiki/File:Sea_waves.wav) |
+| W146 | 河流与瀑布（River and Waterfall） | `book/assets/audio/river-waterfall.mp3` | 5.0s | CC BY-SA 3.0 | Benzband | [File:Water fall.ogg](https://commons.wikimedia.org/wiki/File:Water_fall.ogg) |
+| W181 | 消防车（Fire Engine） | `book/assets/audio/fire-engine.mp3` | 5.0s | Public domain | Nallchen | [File:Motorsirene - Feuerwehralarm.ogg](https://commons.wikimedia.org/wiki/File:Motorsirene_-_Feuerwehralarm.ogg) |
+| W182 | 救护车（Ambulance） | `book/assets/audio/ambulance.mp3` | 5.0s | CC BY-SA 4.0 | Demircimehmed | [File:Ambulance Sounds2.wav](https://commons.wikimedia.org/wiki/File:Ambulance_Sounds2.wav) |
+| W187 | 高铁（High-Speed Rail） | `book/assets/audio/high-speed-rail.mp3` | 5.0s | Public domain | VulcanSphere | [File:Digital Sonata of the Speed God (Lyria 3).opus](https://commons.wikimedia.org/wiki/File:Digital_Sonata_of_the_Speed_God_(Lyria_3).opus) |
+| W190 | 直升机（Helicopter） | `book/assets/audio/helicopter.mp3` | 5.0s | Public domain | NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-Supaéro | [File:Sounds-of-Mars -Helicopter Flying on Mars.ogg](https://commons.wikimedia.org/wiki/File:Sounds-of-Mars_-Helicopter_Flying_on_Mars.ogg) |

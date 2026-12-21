@@ -388,13 +388,13 @@ def fig_00_overview() -> SketchCanvas:
         860,
         490,
         "想想的 3–6 岁自然万物大百科 · 六大主题全景图",
-        "195 个实拍 + 手绘双轨词条 · 24 对易混好朋友 · 6 大实地探险场景",
+        "240 个实拍 + 手绘双轨词条 · 34 段真实自然音效 · 24 对易混好朋友 · 6 大实地探险场景",
     )
     vols = [
-        ("一 · 动物王国", "80 种", "哺乳 / 飞鸟 / 海洋 / 爬行 / 昆虫 / 恐龙", "coral"),
+        ("一 · 动物王国", "105 种", "哺乳 / 飞鸟 / 海洋 / 爬行 / 昆虫 / 恐龙", "coral"),
         (
             "二 · 植物与菌类",
-            "50 种",
+            "70 种",
             "小区树花 / 菜场根茎叶 / 奇异植物 / 菌藓",
             "green",
         ),
@@ -1351,6 +1351,201 @@ def fig_18_field_trip() -> SketchCanvas:
     return c
 
 
+# ---------- 8 Hand-Drawn Color Dinosaur Restoration Cards ----------
+
+DINO_SPECS = [
+    (
+        "tyrannosaurus-rex",
+        "霸王龙 · 活着长啥样（彩色复原）",
+        "白垩纪晚期 · 体长约 12 米 · 吃肉的超级大头猎手",
+        "red",
+        "巨型大脑袋配香蕉般粗牙齿，两只迷你小前爪只有 2 根手指，靠强壮后腿和大尾巴保持平衡！",
+        [
+            "大嘴咬合力惊人，能咬碎骨头",
+            "小短手虽短却有强健肌肉",
+            "平直长尾巴像平衡木助它奔跑",
+        ],
+        # Custom SVG dino illustration inside left art stage (x: 42..420, y: 104..344)
+        (
+            '<path d="M90,275 Q175,245 250,248 Q305,245 340,210 Q365,180 390,185 Q405,195 395,215 L360,222 Q348,238 330,255 Q295,288 235,286 L232,332 L212,332 L215,288 L195,332 L176,332 L182,286 Q130,285 78,266 Z" fill="#E07A5F" stroke="#7C2D12" stroke-width="2.4" stroke-linejoin="round" />'
+            '<circle cx="372" cy="196" r="4" fill="#2B2D42" /><path d="M366,214 L394,212" stroke="#7C2D12" stroke-width="2" />'
+            '<path d="M320,252 L338,262 L332,268" fill="none" stroke="#7C2D12" stroke-width="2.5" stroke-linecap="round" />'
+        ),
+        0.30,
+    ),
+    (
+        "triceratops",
+        "三角龙 · 活着长啥样（彩色复原）",
+        "白垩纪晚期 · 体长约 9 米 · 头戴三根角和大骨盾的吃草勇士",
+        "amber",
+        "脑门后撑着一把华丽的扇形骨头盾牌，脸上三根尖角像护身法宝，连霸王龙都得敬它三分！",
+        [
+            "额头 2 根长角 + 鼻尖 1 根短角",
+            "坚固大头盾护住脆弱脖子",
+            "四条粗壮象柱腿低头啃植物",
+        ],
+        (
+            '<path d="M96,282 Q150,244 252,246 Q292,248 315,232 Q318,190 342,196 Q358,218 355,252 Q382,258 386,274 Q360,286 322,284 L318,332 L296,332 L296,290 L215,290 L212,332 L190,332 L190,288 L112,294 Z" fill="#F59E0B" stroke="#78350F" stroke-width="2.4" stroke-linejoin="round" />'
+            '<line x1="348" y1="230" x2="398" y2="210" stroke="#FEF3C7" stroke-width="5" stroke-linecap="round" /><line x1="348" y1="230" x2="398" y2="210" stroke="#78350F" stroke-width="2" />'
+            '<line x1="372" y1="258" x2="396" y2="246" stroke="#78350F" stroke-width="3" stroke-linecap="round" /><circle cx="352" cy="248" r="3.6" fill="#2B2D42" />'
+        ),
+        0.38,
+    ),
+    (
+        "stegosaurus",
+        "剑龙 · 活着长啥样（彩色复原）",
+        "侏罗纪晚期 · 体长约 9 米 · 背插两排骨板、尾带四根大刺",
+        "blue",
+        "背上像立着一排彩色小风帆用来散热和炫耀，尾巴尖长着四根长尾刺，摇起来是最厉害的防身武器！",
+        [
+            "背上两排交错排列的菱形骨板",
+            "尾巴末端 4 根坚硬防身尾刺",
+            "小脑袋贴近地面吃低矮蕨类",
+        ],
+        (
+            '<path d="M98,284 Q165,240 245,236 Q315,244 358,274 Q378,282 374,292 Q346,296 312,286 L305,332 L284,332 L284,290 L206,290 L202,332 L180,332 L180,290 L98,296 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="2.4" />'
+            '<polygon points="175,246 192,202 212,238" fill="#FEF3C7" stroke="#1E3A8A" stroke-width="2" />'
+            '<polygon points="215,236 238,186 260,236" fill="#FEF3C7" stroke="#1E3A8A" stroke-width="2" />'
+            '<polygon points="262,240 284,200 302,248" fill="#FEF3C7" stroke="#1E3A8A" stroke-width="2" />'
+            '<line x1="106" y1="286" x2="78" y2="264" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round" /><line x1="118" y1="286" x2="90" y2="260" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round" /><circle cx="364" cy="283" r="3" fill="#2B2D42" />'
+        ),
+        0.38,
+    ),
+    (
+        "brachiosaurus",
+        "腕龙 · 活着长啥样（彩色复原）",
+        "侏罗纪晚期 · 体长约 22 米 · 前腿比后腿高的远古树冠长颈巨人",
+        "green",
+        "像一座会走路的绿色高塔！前腿天生比后腿长，不用踮脚就能把长脖子伸进四层楼高的树冠吃嫩叶！",
+        [
+            "前腿长、后腿短，背部向后斜",
+            "长脖子直冲树冠，鼻孔在头顶隆起",
+            "温和的植食巨人，吞石头帮磨碎树叶",
+        ],
+        (
+            '<path d="M84,306 Q142,272 204,254 Q264,234 294,204 L344,126 Q358,114 374,124 Q376,138 358,144 L318,248 L314,332 L290,332 L288,266 L208,284 L204,332 L182,332 L182,292 Q125,308 78,318 Z" fill="#4ADE80" stroke="#14532D" stroke-width="2.4" stroke-linejoin="round" />'
+            '<circle cx="362" cy="127" r="3.4" fill="#2B2D42" />'
+        ),
+        0.22,
+    ),
+    (
+        "ankylosaurus",
+        "甲龙 · 活着长啥样（彩色复原）",
+        "白垩纪晚期 · 体长约 7 米 · 全身重装骨甲的远古小坦克",
+        "teal",
+        "背上盖满厚厚的骨质铠甲，连眼皮都有小骨片保护！尾巴尖甩着一把大骨锤，谁靠近就一锤挥开！",
+        [
+            "宽宽扁扁的身子铺满硬骨甲与侧刺",
+            "尾巴末端的实心大骨锤威力惊人",
+            "贴着地面慢慢走，专吃低矮嫩草",
+        ],
+        (
+            '<path d="M128,286 Q190,236 286,242 Q346,246 376,274 Q378,296 346,296 L336,332 L314,332 L312,298 L222,298 L218,332 L196,332 L194,296 L112,296 Z" fill="#2DD4BF" stroke="#134E4A" stroke-width="2.4" />'
+            '<ellipse cx="94" cy="290" rx="22" ry="14" fill="#0F766E" stroke="#134E4A" stroke-width="2.2" />'
+            '<circle cx="215" cy="264" r="7" fill="#CCFBF1" stroke="#134E4A" stroke-width="1.6" /><circle cx="255" cy="260" r="8" fill="#CCFBF1" stroke="#134E4A" stroke-width="1.6" /><circle cx="295" cy="264" r="7" fill="#CCFBF1" stroke="#134E4A" stroke-width="1.6" /><circle cx="358" cy="274" r="3.2" fill="#2B2D42" />'
+        ),
+        0.48,
+    ),
+    (
+        "parasaurolophus",
+        "副栉龙 · 活着长啥样（彩色复原）",
+        "白垩纪晚期 · 体长约 9.5 米 · 头顶自带天然小号的音乐家恐龙",
+        "purple",
+        "脑后拖着一根长长的中空管状头冠，和鼻腔相通，一吹气就能发出低沉洪亮的喇叭声呼唤同伴！",
+        [
+            "向后伸出的长管头冠是共鸣号角",
+            "扁扁鸭嘴能一口咬下大量树叶",
+            "平时四脚吃草，遇危险可两脚快跑",
+        ],
+        (
+            '<path d="M90,288 Q166,246 250,250 Q296,252 324,220 L342,204 Q366,204 374,220 Q364,232 342,232 L322,262 L318,332 L296,332 L294,288 L220,290 L216,332 L194,332 L194,290 L94,300 Z" fill="#A78BFA" stroke="#4C1D95" stroke-width="2.4" />'
+            '<path d="M342,204 Q310,180 282,172 Q284,184 328,214" fill="#EDE9FE" stroke="#4C1D95" stroke-width="2.2" /><circle cx="350" cy="214" r="3.4" fill="#2B2D42" />'
+        ),
+        0.36,
+    ),
+    (
+        "velociraptor",
+        "迅猛龙 · 活着长啥样（彩色复原）",
+        "白垩纪晚期 · 体长约 2 米（像火鸡般高） · 长满漂亮羽毛的敏捷猎手",
+        "coral",
+        "电影里把它画太大且光溜溜啦！真实化石手臂上有羽茎瘤，证明它其实只有火鸡高、全身长满鲜艳羽毛！",
+        [
+            "真实身高只到想想的腰部左右",
+            "前肢和尾巴长满防寒炫耀羽毛",
+            "后脚第 2 趾长着弯曲镰刀状利爪",
+        ],
+        (
+            '<path d="M96,258 Q166,256 238,266 Q284,258 318,224 Q346,216 364,226 Q358,238 334,240 L306,274 L288,330 L270,330 L276,286 L252,330 L236,330 L248,284 Q176,278 96,270 Z" fill="#FB923C" stroke="#7C2D12" stroke-width="2.4" />'
+            '<path d="M262,262 Q282,292 316,284 Q296,270 282,258 Z" fill="#FEF3C7" stroke="#C85A32" stroke-width="1.8" />'
+            '<path d="M96,258 Q128,244 156,258 Q130,276 96,270 Z" fill="#FDE68A" stroke="#C85A32" stroke-width="1.8" /><circle cx="344" cy="226" r="3.4" fill="#2B2D42" />'
+        ),
+        0.95,
+    ),
+    (
+        "pteranodon",
+        "无齿翼龙 · 活着长啥样（彩色复原）",
+        "白垩纪晚期 · 翼展约 6 米 · 注意：它是会飞的爬行动物，不是恐龙！",
+        "rose",
+        "张开皮膜大翅膀像滑翔机掠过海面，长长的无牙尖嘴专门从海里叼小鱼，头后还有醒目的骨质头冠！",
+        [
+            "翅膀靠超长第 4 根手指撑起皮膜",
+            "嘴巴又长又尖，里面一颗牙也没有",
+            "属于翼龙目飞行爬行动物，并非恐龙",
+        ],
+        (
+            '<path d="M72,188 Q168,142 238,208 Q304,136 398,176 Q336,222 264,234 Q236,246 206,232 Q132,226 72,188 Z" fill="#F472B6" stroke="#831843" stroke-width="2.3" stroke-linejoin="round" />'
+            '<path d="M236,210 L186,184 L230,224 L318,228 L254,234 Z" fill="#FDE68A" stroke="#831843" stroke-width="2" />'
+            '<circle cx="246" cy="218" r="3.4" fill="#2B2D42" />'
+        ),
+        0.55,
+    ),
+]
+
+
+def _make_dino_card(spec: tuple) -> SketchCanvas:
+    slug, title, subtitle, tone, intro, bullets, art_svg, kid_scale = spec
+    c = SketchCanvas(f"dino-{slug}", 860, 440, title, subtitle)
+    t = TONES[tone]
+    # Left warm prehistoric illustration stage
+    c.card(34, 96, 404, 296, tone=tone, fill_override="#FFFDF7")
+    c.raw(
+        '<path d="M44,334 Q180,322 428,334 L428,382 L44,382 Z" fill="#DCFCE7" opacity="0.85" />'
+        '<line x1="44" y1="334" x2="428" y2="334" stroke="#1F6E4A" stroke-width="1.6" stroke-dasharray="5,3" />'
+    )
+    c.raw(art_svg)
+    # Little Xiangxiang 1m scale silhouette standing at bottom-left of stage
+    kh = round(56 * kid_scale)
+    ky = 334 - kh
+    c.raw(
+        f'<g transform="translate(64,{ky})">'
+        f'<circle cx="0" cy="{round(kh * 0.22)}" r="{max(5, round(kh * 0.18))}" fill="#FFF3E0" stroke="#BE185D" stroke-width="1.5" />'
+        f'<path d="M-{max(5, round(kh * 0.18))},{round(kh * 0.42)} L{max(5, round(kh * 0.18))},{round(kh * 0.42)} L{max(7, round(kh * 0.24))},{kh} L-{max(7, round(kh * 0.24))},{kh} Z" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.5" />'
+        f"</g>"
+    )
+    c.text(64, 356, "想想(1m)", size=11, weight="700", fill="#BE185D", anchor="middle")
+    c.pill(352, 118, "科学复原示意", tone=tone, size=11, pad_x=10)
+
+    # Right knowledge panel
+    c.card(456, 96, 370, 296, tone=tone, fill_override="#FFFFFF")
+    c.pill(562, 122, "活着时最酷的 3 个特点", tone=tone, size=12.5, pad_x=12)
+    y = c.wrapped_text(476, 158, intro, max_w=330, size=12.8, line_h=21, fill=INK)
+    y += 14
+    for idx, b in enumerate(bullets, 1):
+        c.raw(
+            f'<circle cx="486" cy="{y - 4:.1f}" r="9" fill="{t["fill"]}" stroke="{t["stroke"]}" stroke-width="1.4" />'
+        )
+        c.text(486, y, str(idx), size=11, weight="700", fill=t["text"], anchor="middle")
+        y = c.wrapped_text(504, y, b, max_w=304, size=12.5, line_h=20, fill=INK) + 8
+    c.footer(
+        "在「想想的自然博物馆」详情卡里，可随时在「博物馆化石真拍」与「彩色科学复原图」之间一键切换！"
+    )
+    return c
+
+
+def _dino_builders():
+    return [(lambda s=spec: _make_dino_card(s)) for spec in DINO_SPECS]
+
+
 BUILDERS = [
     fig_00_overview,
     fig_01_how_to_read,
@@ -1371,6 +1566,7 @@ BUILDERS = [
     fig_16_machines_helpers,
     fig_17_lookalikes,
     fig_18_field_trip,
+    *_dino_builders(),
 ]
 
 

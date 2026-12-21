@@ -1,4 +1,4 @@
-/* 想想的自然博物馆 · 零广告离线 PWA 交互引擎 */
+/* 想想的自然博物馆 v2.0 · 零广告离线 PWA 交互引擎 */
 (function () {
   "use strict";
 
@@ -8,12 +8,30 @@
   const ENTRIES = DATA.entries;
   const LOOKALIKES = DATA.lookalikes || [];
   const SCENES = DATA.scenes || [];
+  const ECOSYSTEMS = DATA.ecosystems || [];
   const SCENE_LABELS = DATA.sceneLabels || {};
+  const SVG_ASSETS = DATA.svgAssets || [];
   const BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 
+  const CACHE_NAME = "xiangxiang-encyclopedia-v2";
   const STORAGE_KEY = "xiangxiang_encyclopedia_profile_v1";
   const IDB_NAME = "xiangxiang_encyclopedia_photos_v1";
   const IDB_STORE = "kid_photos";
+
+  const SEASON_META = {
+    spring: { label: "🌸 春季", desc: "赏樱花玉兰油菜花、看燕子菜粉蝶与蚕宝宝" },
+    summer: { label: "☀️ 夏季", desc: "听蝉鸣蛙叫、赏荷花栀子、看雷雨彩虹与萤火虫" },
+    autumn: { label: "🍂 秋季", desc: "捡银杏枫叶、闻桂花、逛菜场吃板栗石榴与红薯" },
+    winter: { label: "❄️ 冬季", desc: "赏梅花水仙、认识雪花冰川、看企鹅雪豹与北极熊" },
+  };
+
+  function detectCurrentSeason() {
+    const m = new Date().getMonth() + 1;
+    if (m >= 3 && m <= 5) return "spring";
+    if (m >= 6 && m <= 8) return "summer";
+    if (m >= 9 && m <= 11) return "autumn";
+    return "winter";
+  }
 
   const defaultProfile = () => ({
     child_name: "想想",
@@ -21,7 +39,9 @@
     age_band: "age3",
     spotted_entries: {},
     quiz_done: [],
+    eco_done: [],
     night_mode: false,
+    sfx_enabled: true,
   });
 
   function loadProfile() {
@@ -39,11 +59,54 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
     } catch {
-      // Ignore quota errors on restricted private browsing modes
+      // Ignore quota errors on restricted browsing modes
     }
   }
 
-  // ---------- IndexedDB for Xiangxiang's own zoo/park photos (100% local) ----------
+  // ---------- Zero-Asset Web Audio Chimes ----------
+  let audioCtx = null;
+  function playChime(kind) {
+    if (!profile.sfx_enabled) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const notes =
+        kind === "win"
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : kind === "stamp"
+            ? [587.33, 880]
+            : kind === "err"
+              ? [260, 220]
+              : [660];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = kind === "err" ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + idx * 0.08 + 0.24);
+      });
+    } catch {
+      // Ignore Web Audio policy errors
+    }
+  }
+
+  // ---------- Real MP3 Nature Sound Player ----------
+  const realAudio = new Audio();
+  function stopRealAudio() {
+    realAudio.pause();
+    realAudio.currentTime = 0;
+  }
+
+  // ---------- IndexedDB for Xiangxiang's Own Photos (100% Local) ----------
   function openPhotoDB() {
     return new Promise((resolve, reject) => {
       if (!window.indexedDB) {
@@ -73,6 +136,30 @@
       });
     } catch {
       return null;
+    }
+  }
+
+  async function getAllKidPhotos() {
+    try {
+      const db = await openPhotoDB();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const store = tx.objectStore(IDB_STORE);
+        const out = {};
+        const req = store.openCursor();
+        req.onsuccess = () => {
+          const cursor = req.result;
+          if (cursor) {
+            out[String(cursor.key)] = cursor.value;
+            cursor.continue();
+          } else {
+            resolve(out);
+          }
+        };
+        req.onerror = () => resolve(out);
+      });
+    } catch {
+      return {};
     }
   }
 
@@ -127,18 +214,27 @@
       .replaceAll('"', "&quot;");
   }
 
-  function speakZh(text) {
-    if (!("speechSynthesis" in window)) return;
+  function speakText(text, lang = "zh-CN", rate = 0.9, onEnd = null) {
+    if (!("speechSynthesis" in window)) {
+      if (onEnd) onEnd();
+      return;
+    }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "zh-CN";
-    u.rate = 0.9;
-    u.pitch = 1.05;
+    u.lang = lang;
+    u.rate = rate;
+    u.pitch = 1.04;
+    if (onEnd) {
+      u.onend = onEnd;
+      u.onerror = onEnd;
+    }
     window.speechSynthesis.speak(u);
   }
 
-  function stopSpeak() {
+  function stopAllAudio() {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopRealAudio();
+    radioRunning = false;
   }
 
   function dynamicRatioText(entry) {
@@ -160,29 +256,133 @@
     return `${entry.size_label} · ${ratioLabel} ${entry.xiangxiang_compare}`;
   }
 
+  // ---------- 1-Click Full Offline Zoo Cache Pack ----------
+  const btnOffline = document.getElementById("btn-offline-pack");
+  let offlineBusy = false;
+  btnOffline.addEventListener("click", async () => {
+    if (offlineBusy) return;
+    if (!("caches" in window)) {
+      btnOffline.textContent = "⚠️ 当前环境不支持离线缓存";
+      return;
+    }
+    offlineBusy = true;
+    const urls = [
+      "./",
+      "./index.html",
+      "./style.css",
+      "./data.js",
+      "./app.js",
+      "./manifest.json",
+      ...ENTRIES.map((e) => e.photo),
+      ...ENTRIES.filter((e) => e.audio).map((e) => e.audio),
+      ...SVG_ASSETS,
+    ];
+    const unique = [...new Set(urls)];
+    let done = 0;
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const batchSize = 8;
+      for (let i = 0; i < unique.length; i += batchSize) {
+        const batch = unique.slice(i, i + batchSize);
+        await Promise.all(
+          batch.map(async (u) => {
+            try {
+              const hit = await cache.match(u);
+              if (!hit) {
+                const res = await fetch(u);
+                if (res.ok) await cache.put(u, res);
+              }
+            } catch {
+              // Skip transient network error for single asset
+            } finally {
+              done += 1;
+            }
+          })
+        );
+        btnOffline.textContent = `📥 缓存中 ${done}/${unique.length}`;
+      }
+      playChime("win");
+      btnOffline.textContent = `✓ 全馆离线就绪（${unique.length}项）`;
+    } catch {
+      btnOffline.textContent = "📥 重试下载离线包";
+    } finally {
+      offlineBusy = false;
+    }
+  });
+
+  // ---------- Bedtime Screen-Free Radio ----------
+  const radioBar = document.getElementById("radio-bar");
+  const radioStatus = document.getElementById("radio-status");
+  let radioRunning = false;
+
+  document.getElementById("btn-radio-toggle").addEventListener("click", () => {
+    radioBar.classList.toggle("open");
+  });
+
+  document.getElementById("btn-radio-stop").addEventListener("click", () => {
+    stopAllAudio();
+    radioStatus.textContent = "电台已暂停，祝小想想好梦 🌙";
+  });
+
+  document.getElementById("btn-radio-start").addEventListener("click", () => {
+    stopAllAudio();
+    const topic = document.getElementById("radio-topic").value;
+    const count = Number(document.getElementById("radio-count").value) || 3;
+    const pool = topic === "all" ? [...ENTRIES] : ENTRIES.filter((e) => e.volume === topic);
+    const playlist = pool.sort(() => Math.random() - 0.5).slice(0, count);
+    if (!playlist.length) return;
+    radioRunning = true;
+
+    let idx = 0;
+    function playNext() {
+      if (!radioRunning) return;
+      if (idx >= playlist.length) {
+        radioRunning = false;
+        radioStatus.textContent = "✨ 今晚的自然电台播完啦，晚安小想想！";
+        speakText("今晚的自然小电台播完啦，祝可爱的小想想做个甜甜的梦，晚安。", "zh-CN", 0.85);
+        return;
+      }
+      const e = playlist[idx];
+      radioStatus.textContent = `📻 正在播第 ${idx + 1}/${playlist.length} 条：${e.name}（${e.en}）`;
+      const script = `第 ${idx + 1} 位自然好朋友：${e.name}。${e[profile.age_band] || e.age3}。哇，原来如此：${e.fact_wow}。`;
+      idx += 1;
+      speakText(script, "zh-CN", 0.86, () => {
+        if (radioRunning) setTimeout(playNext, 700);
+      });
+    }
+    playNext();
+  });
+
   // ---------- UI State ----------
+  const currentSeason = detectCurrentSeason();
   const state = {
     tab: "explore",
+    season: "all",
     scene: "all",
     volume: "all",
     trait: "all",
+    audioOnly: false,
     query: "",
     lkCategory: "all",
     rulerIds: ["giraffe", "asian-elephant", "giant-panda", "emperor-penguin"],
+    ecoIdx: 0,
+    ecoProgress: [],
+    ecoShuffled: [],
     printMode: "bingo",
     printScene: SCENES[0]?.id || "zoo",
     printFlashVolume: "动物王国",
     printFlashSeed: 0,
     currentModalId: null,
+    modalMediaMode: "photo",
     quizCurrent: null,
     quizStreak: 0,
   };
 
-  // ---------- Theme & Kid Profile Controls ----------
+  // ---------- Theme, SFX & Kid Controls ----------
   const btnNight = document.getElementById("btn-night");
   function applyNight() {
     document.body.classList.toggle("night", Boolean(profile.night_mode));
-    btnNight.textContent = profile.night_mode ? "☀️ 暖纸白天" : "🌙 夜间护眼";
+    btnNight.textContent = profile.night_mode ? "☀️ 白天" : "🌙 夜间";
   }
   btnNight.addEventListener("click", () => {
     profile.night_mode = !profile.night_mode;
@@ -190,6 +390,18 @@
     applyNight();
   });
   applyNight();
+
+  const btnSfx = document.getElementById("btn-sfx");
+  function applySfx() {
+    btnSfx.textContent = profile.sfx_enabled ? "🔔 音效：开" : "🔕 音效：关";
+  }
+  btnSfx.addEventListener("click", () => {
+    profile.sfx_enabled = !profile.sfx_enabled;
+    saveProfile();
+    applySfx();
+    if (profile.sfx_enabled) playChime("tap");
+  });
+  applySfx();
 
   const ageBtns = [...document.querySelectorAll(".age-pill")];
   function applyAgeUI() {
@@ -200,6 +412,7 @@
       profile.age_band = b.dataset.age;
       saveProfile();
       applyAgeUI();
+      playChime("tap");
       renderExplore();
       if (state.currentModalId) openDetailModal(state.currentModalId);
     });
@@ -223,6 +436,7 @@
     explore: document.getElementById("panel-explore"),
     ruler: document.getElementById("panel-ruler"),
     lookalikes: document.getElementById("panel-lookalikes"),
+    ecosystem: document.getElementById("panel-ecosystem"),
     quiz: document.getElementById("panel-quiz"),
     passport: document.getElementById("panel-passport"),
     print: document.getElementById("panel-print"),
@@ -235,16 +449,44 @@
     Object.entries(panels).forEach(([k, el]) => el.classList.toggle("active", k === tab));
     if (tab === "ruler") renderRuler();
     if (tab === "lookalikes") renderLookalikes();
+    if (tab === "ecosystem") renderEcosystem();
     if (tab === "quiz" && !state.quizCurrent) nextQuizQuestion();
     if (tab === "passport") renderPassport();
     if (tab === "print") renderPrintPreview();
   }
   tabBtns.forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
-  // ---------- TAB 1: Explore ----------
+  // ---------- TAB 1: Explore + Season Radar ----------
   const ALL_VOLUMES = [...new Set(ENTRIES.map((e) => e.volume))];
   const ALL_TRAITS = [...new Set(ENTRIES.flatMap((e) => e.traits))];
   const ALL_SCENE_KEYS = ["zoo", "park", "market", "aquarium", "dino", "sky", "home"];
+
+  function renderSeasonRadar() {
+    const meta = SEASON_META[currentSeason];
+    document.getElementById("season-radar-title").textContent = `🌿 当季自然雷达（现在是${meta.label}）`;
+    document.getElementById("season-radar-desc").textContent = meta.desc;
+    const wrap = document.getElementById("season-chips");
+    const opts = [
+      ["all", "四季全看"],
+      ["spring", "🌸 春季精选"],
+      ["summer", "☀️ 夏季精选"],
+      ["autumn", "🍂 秋季精选"],
+      ["winter", "❄️ 冬季精选"],
+    ];
+    wrap.innerHTML = opts
+      .map(
+        ([k, lbl]) =>
+          `<button class="chip ${state.season === k ? "active" : ""}" data-season="${k}" type="button">${lbl}</button>`
+      )
+      .join("");
+    wrap.querySelectorAll("[data-season]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.season = btn.dataset.season;
+        renderSeasonRadar();
+        renderExplore();
+      })
+    );
+  }
 
   function buildFilterChips() {
     const scWrap = document.getElementById("scene-chips");
@@ -296,26 +538,43 @@
     );
   }
 
+  const btnAudioOnly = document.getElementById("btn-audio-only");
+  btnAudioOnly.addEventListener("click", () => {
+    state.audioOnly = !state.audioOnly;
+    btnAudioOnly.classList.toggle("active", state.audioOnly);
+    renderExplore();
+  });
+
   const searchInput = document.getElementById("search-input");
   searchInput.addEventListener("input", () => {
     state.query = searchInput.value.trim().toLowerCase();
     renderExplore();
   });
   document.getElementById("btn-reset-filter").addEventListener("click", () => {
+    state.season = "all";
     state.scene = "all";
     state.volume = "all";
     state.trait = "all";
+    state.audioOnly = false;
     state.query = "";
     searchInput.value = "";
+    btnAudioOnly.classList.remove("active");
+    renderSeasonRadar();
     buildFilterChips();
     renderExplore();
   });
 
   function filteredEntries() {
     return ENTRIES.filter((e) => {
+      if (state.season !== "all") {
+        // Show seasonal highlights (strictly matched season AND not generic 4-season unless matching)
+        const ss = e.seasons || [];
+        if (!ss.includes(state.season) || ss.length === 4) return false;
+      }
       if (state.scene !== "all" && !e.scenes.includes(state.scene)) return false;
       if (state.volume !== "all" && e.volume !== state.volume) return false;
       if (state.trait !== "all" && !e.traits.includes(state.trait)) return false;
+      if (state.audioOnly && !e.audio) return false;
       if (state.query) {
         const hay = `${e.code} ${e.name} ${e.pinyin} ${e.en} ${e.category} ${e.age3} ${e.age4} ${e.fact_wow} ${e.traits.join(" ")}`.toLowerCase();
         if (!hay.includes(state.query)) return false;
@@ -332,7 +591,7 @@
 
     const grid = document.getElementById("entry-grid");
     if (!list.length) {
-      grid.innerHTML = `<div class="filter-box" style="grid-column:1/-1;text-align:center;">没有找到匹配的词条，点「重置筛选」看看全部 195 个自然好朋友吧！</div>`;
+      grid.innerHTML = `<div class="filter-box" style="grid-column:1/-1;text-align:center;">没有找到匹配的词条，点「重置筛选」看看全部 ${ENTRIES.length} 个自然好朋友吧！</div>`;
       return;
     }
 
@@ -346,6 +605,8 @@
               <img class="entry-thumb" src="${esc(e.photo)}" alt="${esc(e.name)}" loading="lazy" width="480" height="360">
               <span class="code-badge">${esc(e.code)}</span>
               ${spotted ? '<span class="stamp-badge">✓ 见过啦</span>' : ""}
+              ${e.audio ? '<span class="audio-badge">🔊 真声音</span>' : ""}
+              ${e.restoration_svg ? '<span class="dino-badge">🎨 双图复原</span>' : ""}
             </div>
             <div class="entry-body">
               <div class="entry-title-row">
@@ -372,9 +633,10 @@
   const modalTitle = document.getElementById("modal-title");
   const modalSub = document.getElementById("modal-sub");
   const modalBody = document.getElementById("modal-body");
+  const btnPlayRealAudio = document.getElementById("btn-play-real-audio");
 
   function closeModal() {
-    stopSpeak();
+    stopAllAudio();
     modal.classList.remove("open");
     state.currentModalId = null;
   }
@@ -386,30 +648,79 @@
     if (ev.key === "Escape" && modal.classList.contains("open")) closeModal();
   });
 
-  document.getElementById("btn-stop-speak").addEventListener("click", stopSpeak);
+  document.getElementById("btn-stop-speak").addEventListener("click", stopAllAudio);
   document.getElementById("btn-speak-card").addEventListener("click", () => {
     const e = BY_ID[state.currentModalId];
     if (!e) return;
-    const text = `${e.name}，英文叫 ${e.en}。${e[profile.age_band] || e.age3}。哇，原来如此：${e.fact_wow}。安全小提醒：${e.safety}`;
-    speakZh(text);
+    stopRealAudio();
+    const text = `${e.name}。${e[profile.age_band] || e.age3}。哇，原来如此：${e.fact_wow}。安全小提醒：${e.safety}`;
+    speakText(text, "zh-CN", 0.9);
+  });
+  document.getElementById("btn-speak-en").addEventListener("click", () => {
+    const e = BY_ID[state.currentModalId];
+    if (!e) return;
+    stopRealAudio();
+    speakText(`${e.en}. ${e.en}.`, "en-US", 0.8);
+  });
+  btnPlayRealAudio.addEventListener("click", () => {
+    const e = BY_ID[state.currentModalId];
+    if (!e || !e.audio) return;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    realAudio.src = e.audio;
+    realAudio.currentTime = 0;
+    realAudio.play().catch(() => {});
   });
 
-  async function openDetailModal(entryId) {
+  async function openDetailModal(entryId, keepMediaMode = false) {
     const e = BY_ID[entryId];
     if (!e) return;
     state.currentModalId = entryId;
+    if (!keepMediaMode) state.modalMediaMode = "photo";
+
     modalTitle.textContent = `${e.code} · ${e.name}（${e.pinyin}）`;
     modalSub.textContent = `${e.en} ｜ ${e.volume} · ${e.category}`;
+    btnPlayRealAudio.style.display = e.audio ? "inline-flex" : "none";
 
     const spot = profile.spotted_entries[entryId] || null;
     const kidPhoto = await getKidPhoto(entryId);
     const today = new Date().toISOString().slice(0, 10);
 
+    const showingSvg = state.modalMediaMode === "svg" && e.restoration_svg;
+    const mediaToggleHtml = e.restoration_svg
+      ? `<div class="media-toggle">
+          <button class="chip ${!showingSvg ? "active" : ""}" id="btn-mode-photo" type="button">🦴 博物馆化石实拍</button>
+          <button class="chip ${showingSvg ? "active" : ""}" id="btn-mode-svg" type="button">🎨 活着长啥样（彩色复原）</button>
+        </div>`
+      : "";
+
+    const cl = e.cross_links;
+    let crossHtml = "";
+    if (cl && ((cl.vocab && cl.vocab.length) || (cl.hanzi && cl.hanzi.length))) {
+      const badges = [
+        ...(cl.vocab || []).map(
+          (v) => `<span class="mini-tag" style="background:#fff;">🔤 英语 ${esc(v.id)} · ${esc(v.word)}（${esc(v.meaning)}）</span>`
+        ),
+        ...(cl.hanzi || []).map(
+          (h) => `<span class="mini-tag" style="background:#fff;">🀄 象形字 ${esc(h.id)}「${esc(h.char)}」（${esc(h.pictograph)}）</span>`
+        ),
+      ].join(" ");
+      crossHtml = `
+        <div class="cross-box">
+          <strong>📚 姐妹馆《想想的 3–6 岁成长手账》联动：</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.4rem 0;">${badges}</div>
+          <a href="https://zyaochen.github.io/xiangxiang-3to6/playground/" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue);">去姐妹馆游乐场练英语词卡与象形字 →</a>
+        </div>`;
+    }
+
     modalBody.innerHTML = `
       <div class="modal-hero">
         <div>
-          <img class="modal-photo" src="${esc(e.photo)}" alt="${esc(e.name)}">
-          <div class="credit-line">实拍图源：${esc(e.credit)}（<a href="${esc(e.source_url)}" target="_blank" rel="noopener">原图页面</a>）</div>
+          ${mediaToggleHtml}
+          <img class="modal-photo" src="${esc(showingSvg ? e.restoration_svg : e.photo)}" alt="${esc(e.name)}" style="${showingSvg ? "aspect-ratio:auto;object-fit:contain;background:#fcfbf7;" : ""}">
+          <div class="credit-line">
+            ${showingSvg ? "暖纸手绘彩色科学复原图（MIT 原创）" : `实拍图源：${esc(e.credit)}（<a href="${esc(e.source_url)}" target="_blank" rel="noopener">原图页面</a>）`}
+            ${e.audio ? `<br>🔊 实录音频：${esc(e.audio_credit)}` : ""}
+          </div>
         </div>
         <div>
           <div class="age-box ${profile.age_band === "age3" ? "highlight" : ""}">
@@ -452,6 +763,8 @@
         </div>
       </div>
 
+      ${crossHtml}
+
       <div class="safety-box">
         <strong>🛡️ 安全红线与文明观察：</strong>${esc(e.safety)}
       </div>
@@ -488,7 +801,22 @@
       </div>
     `;
 
-    // Quiz bindings inside modal
+    // Dino dual-view toggle
+    const bPhoto = document.getElementById("btn-mode-photo");
+    const bSvg = document.getElementById("btn-mode-svg");
+    if (bPhoto && bSvg) {
+      bPhoto.addEventListener("click", () => {
+        state.modalMediaMode = "photo";
+        openDetailModal(entryId, true);
+      });
+      bSvg.addEventListener("click", () => {
+        state.modalMediaMode = "svg";
+        playChime("tap");
+        openDetailModal(entryId, true);
+      });
+    }
+
+    // Quiz bindings
     modalBody.querySelectorAll(".quiz-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
         const picked = Number(btn.dataset.qidx);
@@ -498,6 +826,7 @@
           if (i === e.quiz.answer) b.classList.add("correct");
           else if (i === picked) b.classList.add("wrong");
         });
+        playChime(ok ? "win" : "err");
         const expEl = document.getElementById("modal-quiz-explain");
         expEl.textContent = (ok ? "🎉 答对啦！" : "💡 差一点点，记住啦：") + e.quiz.explain;
         if (ok && !profile.quiz_done.includes(e.id)) {
@@ -512,6 +841,7 @@
       if (profile.spotted_entries[entryId]) {
         delete profile.spotted_entries[entryId];
       } else {
+        playChime("stamp");
         profile.spotted_entries[entryId] = {
           date: document.getElementById("spot-date").value || today,
           place: document.getElementById("spot-place").value.trim() || "实地探索",
@@ -521,10 +851,11 @@
       saveProfile();
       renderExplore();
       if (state.tab === "passport") renderPassport();
-      openDetailModal(entryId);
+      openDetailModal(entryId, true);
     });
 
     document.getElementById("btn-save-spot-note").addEventListener("click", () => {
+      playChime("stamp");
       profile.spotted_entries[entryId] = {
         date: document.getElementById("spot-date").value || today,
         place: document.getElementById("spot-place").value.trim() || "实地探索",
@@ -533,7 +864,7 @@
       saveProfile();
       renderExplore();
       if (state.tab === "passport") renderPassport();
-      openDetailModal(entryId);
+      openDetailModal(entryId, true);
     });
 
     document.getElementById("input-kid-photo").addEventListener("change", async (ev) => {
@@ -542,6 +873,7 @@
       try {
         const dataUrl = await resizeFileToDataUrl(file);
         await saveKidPhoto(entryId, dataUrl);
+        playChime("win");
         if (!profile.spotted_entries[entryId]) {
           profile.spotted_entries[entryId] = {
             date: document.getElementById("spot-date").value || today,
@@ -551,9 +883,9 @@
           saveProfile();
         }
         renderExplore();
-        openDetailModal(entryId);
+        openDetailModal(entryId, true);
       } catch {
-        // Ignore broken image uploads cleanly
+        // Ignore broken image uploads
       }
     });
 
@@ -561,15 +893,15 @@
     if (delPhotoBtn) {
       delPhotoBtn.addEventListener("click", async () => {
         await deleteKidPhoto(entryId);
-        openDetailModal(entryId);
+        openDetailModal(entryId, true);
       });
     }
 
     modal.classList.add("open");
   }
 
-  // Random bedtime card
   document.getElementById("btn-random").addEventListener("click", () => {
+    playChime("tap");
     const pick = ENTRIES[Math.floor(Math.random() * ENTRIES.length)];
     openDetailModal(pick.id);
   });
@@ -577,10 +909,10 @@
   // ---------- TAB 2: Height Ruler ----------
   const RULER_PRESETS = [
     { label: "🦒 动物园大明星", ids: ["giraffe", "asian-elephant", "giant-panda", "emperor-penguin"] },
+    { label: "🐼 中国国宝队", ids: ["giant-panda", "snow-leopard", "milu-deer", "red-panda"] },
     { label: "🦕 恐龙巨无霸", ids: ["brachiosaurus", "tyrannosaurus-rex", "triceratops", "velociraptor"] },
-    { label: "🐋 海洋朋友", ids: ["blue-whale", "orca", "bottlenose-dolphin", "green-sea-turtle"] },
-    { label: "🐿️ 小巧萌物", ids: ["rabbit", "hedgehog", "red-squirrel", "seven-spot-ladybug"] },
-    { label: "🌻 公园与菜场", ids: ["sunflower", "watermelon", "carrot", "shiitake"] },
+    { label: "🐋 江河与海洋", ids: ["blue-whale", "orca", "yangtze-finless-porpoise", "green-sea-turtle"] },
+    { label: "🐿️ 小巧萌物", ids: ["domestic-cat", "hedgehog", "red-squirrel", "garden-snail"] },
     { label: "🚒 酷炫大机械", ids: ["high-speed-rail", "fire-engine", "excavator", "elevator"] },
   ];
 
@@ -595,6 +927,7 @@
     if (!id) return;
     if (!state.rulerIds.includes(id)) {
       state.rulerIds = [...state.rulerIds.slice(-3), id];
+      playChime("tap");
       renderRuler();
     }
   });
@@ -607,6 +940,7 @@
     presetWrap.querySelectorAll("[data-rpreset]").forEach((btn) =>
       btn.addEventListener("click", () => {
         state.rulerIds = [...RULER_PRESETS[Number(btn.dataset.rpreset)].ids];
+        playChime("tap");
         renderRuler();
       })
     );
@@ -717,13 +1051,129 @@
         const lk = LOOKALIKES.find((x) => x.id === btn.dataset.lk);
         const fb = grid.querySelector(`[data-lkfb="${lk.id}"]`);
         const ok = btn.dataset.pick === lk.quiz_answer;
+        playChime(ok ? "win" : "err");
         fb.textContent = (ok ? "🎉 慧眼如炬！" : "💡 再看一眼口诀哦：") + lk.quiz_explain;
         fb.style.color = ok ? "var(--accent)" : "var(--coral)";
       })
     );
   }
 
-  // ---------- TAB 4: Quiz Game ----------
+  // ---------- TAB 4: Ecosystem Sequence Puzzle ----------
+  function initEcoLevel(idx) {
+    state.ecoIdx = idx;
+    const eco = ECOSYSTEMS[idx];
+    state.ecoProgress = [];
+    state.ecoShuffled = eco.steps
+      .map((s, i) => ({ ...s, origIdx: i }))
+      .sort(() => Math.random() - 0.5);
+    renderEcosystem();
+  }
+
+  function renderEcosystem() {
+    if (!ECOSYSTEMS.length) return;
+    if (!state.ecoShuffled.length) {
+      initEcoLevel(0);
+      return;
+    }
+    const chips = document.getElementById("eco-level-chips");
+    chips.innerHTML = ECOSYSTEMS.map((eco, i) => {
+      const done = (profile.eco_done || []).includes(eco.id);
+      return `<button class="chip ${state.ecoIdx === i ? "active" : ""}" data-eco="${i}" type="button">${esc(eco.title)}${done ? " ✓" : ""}</button>`;
+    }).join("");
+    chips.querySelectorAll("[data-eco]").forEach((b) =>
+      b.addEventListener("click", () => initEcoLevel(Number(b.dataset.eco)))
+    );
+
+    const eco = ECOSYSTEMS[state.ecoIdx];
+    const done = state.ecoProgress.length === eco.steps.length;
+    const stage = document.getElementById("eco-stage");
+    stage.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">${esc(eco.title)}</h2>
+          <p style="margin:0.25rem 0 0;font-size:0.86rem;color:var(--muted);">${esc(eco.subtitle)}</p>
+        </div>
+        <button id="btn-eco-reset" class="pill-btn" type="button">🔄 重新排</button>
+      </div>
+
+      <div class="eco-slots">
+        ${eco.steps
+          .map((st, idx) => {
+            const filled = idx < state.ecoProgress.length;
+            const ent = BY_ID[st.entry_id];
+            return `
+              <div class="eco-slot ${filled ? "filled" : ""}">
+                <strong>第 ${idx + 1} 步</strong>
+                ${
+                  filled
+                    ? `<img src="${esc(ent.photo)}" alt="${esc(ent.name)}"><span>${esc(st.label)}</span>`
+                    : `<span style="color:var(--muted);">点下面选出第 ${idx + 1} 步</span>`
+                }
+              </div>`;
+          })
+          .join("")}
+      </div>
+
+      ${
+        done
+          ? `<div class="quiz-box" style="text-align:center;">
+              <strong style="font-size:1rem;">🎉 闯关成功！自然小科学家真厉害！</strong>
+              <p style="margin:0.4rem 0 0.7rem;">${esc(eco.explain)}</p>
+              <button id="btn-eco-next" class="primary-btn" type="button">玩下一关 →</button>
+            </div>`
+          : `<div class="eco-choices">
+              ${state.ecoShuffled
+                .map((ch) => {
+                  const used = state.ecoProgress.includes(ch.origIdx);
+                  const ent = BY_ID[ch.entry_id];
+                  return `
+                    <button class="eco-choice ${used ? "used" : ""}" data-pick-orig="${ch.origIdx}" type="button">
+                      <img src="${esc(ent.photo)}" alt="${esc(ent.name)}">
+                      <strong>${esc(ent.name)}</strong>
+                      <span style="color:var(--muted);font-size:0.76rem;">${esc(ch.label.replace(/^[①②③④⑤第\d颗\s·]+/, ""))}</span>
+                    </button>`;
+                })
+                .join("")}
+            </div>
+            <div id="eco-hint" style="margin-top:0.65rem;font-size:0.86rem;font-weight:700;color:var(--coral);"></div>`
+      }
+    `;
+
+    document.getElementById("btn-eco-reset").addEventListener("click", () => initEcoLevel(state.ecoIdx));
+    const nextBtn = document.getElementById("btn-eco-next");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => initEcoLevel((state.ecoIdx + 1) % ECOSYSTEMS.length));
+    }
+
+    stage.querySelectorAll("[data-pick-orig]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const picked = Number(btn.dataset.pickOrig);
+        const expected = state.ecoProgress.length;
+        if (picked === expected) {
+          state.ecoProgress.push(picked);
+          const finished = state.ecoProgress.length === eco.steps.length;
+          playChime(finished ? "win" : "stamp");
+          if (finished) {
+            if (!profile.eco_done) profile.eco_done = [];
+            if (!profile.eco_done.includes(eco.id)) {
+              profile.eco_done.push(eco.id);
+              saveProfile();
+            }
+            speakText(`太棒啦！${eco.explain}`, "zh-CN", 0.9);
+          }
+          renderEcosystem();
+        } else {
+          playChime("err");
+          btn.classList.add("shake");
+          const hint = document.getElementById("eco-hint");
+          if (hint) hint.textContent = `💡 再想想哦：第 ${expected + 1} 步应该是「${eco.steps[expected].label.split("（")[0]}」相关的那一位！`;
+          setTimeout(() => btn.classList.remove("shake"), 500);
+        }
+      })
+    );
+  }
+
+  // ---------- TAB 5: Quiz Game ----------
   const quizScope = document.getElementById("quiz-scope");
   function nextQuizQuestion() {
     const scope = quizScope.value;
@@ -770,6 +1220,7 @@
           if (b.dataset.qid === target.id) b.classList.add("correct");
           else if (b.dataset.qid === picked) b.classList.add("wrong");
         });
+        playChime(ok ? "win" : "err");
         if (ok) {
           state.quizStreak += 1;
           if (!profile.quiz_done.includes(target.id)) {
@@ -778,7 +1229,7 @@
           }
           const msg = `🎉 太棒啦，就是 ${target.name}！${target.fact_wow}`;
           document.getElementById("quiz-feedback").textContent = msg;
-          speakZh(msg);
+          speakText(msg, "zh-CN", 0.9);
         } else {
           state.quizStreak = 0;
           document.getElementById("quiz-feedback").textContent = `💡 这是 ${target.name}（${target.en}）哦！${target.fact_wow}`;
@@ -792,10 +1243,10 @@
   document.getElementById("btn-quiz-speak").addEventListener("click", () => {
     if (!state.quizCurrent) return;
     const t = state.quizCurrent.target;
-    speakZh(`猜猜我是谁？第一条线索：${t.clues[0]}。第二条线索：${t.clues[1]}。声音和动作提示：${t.sound_mimic}`);
+    speakText(`猜猜我是谁？第一条线索：${t.clues[0]}。第二条线索：${t.clues[1]}。声音和动作提示：${t.sound_mimic}`, "zh-CN", 0.88);
   });
 
-  // ---------- TAB 5: Explorer Passport ----------
+  // ---------- TAB 6: Explorer Passport (with Full Photo Backup) ----------
   async function renderPassport() {
     const progEl = document.getElementById("passport-scene-progress");
     progEl.innerHTML = SCENES.map((sc) => {
@@ -845,26 +1296,39 @@
     );
   }
 
-  document.getElementById("btn-export-passport").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(profile, null, 2)], { type: "application/json" });
+  document.getElementById("btn-export-passport").addEventListener("click", async () => {
+    const kidPhotos = await getAllKidPhotos();
+    const bundle = { version: "2.0", profile, kid_photos: kidPhotos };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `xiangxiang-passport-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `xiangxiang-passport-full-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+    playChime("stamp");
   });
 
   document.getElementById("input-import-passport").addEventListener("change", (ev) => {
     const file = ev.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const imported = JSON.parse(String(reader.result));
         if (imported && typeof imported === "object") {
-          profile = { ...defaultProfile(), ...imported };
+          const profData = imported.profile && typeof imported.profile === "object" ? imported.profile : imported;
+          profile = { ...defaultProfile(), ...profData };
           saveProfile();
+          if (imported.kid_photos && typeof imported.kid_photos === "object") {
+            for (const [k, dataUrl] of Object.entries(imported.kid_photos)) {
+              if (typeof dataUrl === "string" && dataUrl.startsWith("data:image/")) {
+                await saveKidPhoto(k, dataUrl);
+              }
+            }
+          }
+          playChime("win");
           applyNight();
+          applySfx();
           applyAgeUI();
           heightInput.value = profile.height_cm;
           renderExplore();
@@ -877,7 +1341,7 @@
     reader.readAsText(file);
   });
 
-  // ---------- TAB 6: A4 Print Center ----------
+  // ---------- TAB 7: A4 Print Center (4 Modes) ----------
   const printModeBtns = [...document.querySelectorAll("[data-print-mode]")];
   const printSceneSel = document.getElementById("print-scene-select");
   const printFlashSel = document.getElementById("print-flash-volume");
@@ -891,6 +1355,8 @@
       printModeBtns.forEach((x) => x.classList.toggle("active", x.dataset.printMode === state.printMode));
       document.getElementById("print-bingo-controls").style.display = state.printMode === "bingo" ? "flex" : "none";
       document.getElementById("print-flash-controls").style.display = state.printMode === "flash" ? "flex" : "none";
+      document.getElementById("print-extra-controls").style.display =
+        state.printMode === "wall" || state.printMode === "leaf" ? "flex" : "none";
       renderPrintPreview();
     })
   );
@@ -909,8 +1375,9 @@
   });
   document.getElementById("btn-do-print").addEventListener("click", () => window.print());
   document.getElementById("btn-do-print-2").addEventListener("click", () => window.print());
+  document.getElementById("btn-do-print-3").addEventListener("click", () => window.print());
 
-  function renderPrintPreview() {
+  async function renderPrintPreview() {
     const el = document.getElementById("print-preview");
     if (state.printMode === "bingo") {
       const sc = SCENES.find((s) => s.id === state.printScene) || SCENES[0];
@@ -938,7 +1405,7 @@
         </div>
         <p style="font-size:0.8rem;color:#475569;margin:0.65rem 0 0;">💬 爸妈启发金句：${esc(sc.parent_prompt)}</p>
       `;
-    } else {
+    } else if (state.printMode === "flash") {
       const pool = ENTRIES.filter((e) => e.volume === state.printFlashVolume);
       const offset = (state.printFlashSeed * 9) % Math.max(1, pool.length);
       const picked = [];
@@ -964,10 +1431,60 @@
             .join("")}
         </div>
       `;
+    } else if (state.printMode === "wall") {
+      const spottedIds = Object.keys(profile.spotted_entries);
+      const kidPhotos = await getAllKidPhotos();
+      const showIds = spottedIds.length ? spottedIds.slice(0, 6) : ["giant-panda", "giraffe", "ginkgo", "sunflower"];
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #94a3b8;padding-bottom:0.55rem;">
+          <h2 style="margin:0;font-size:1.3rem;">🖼️ 想想的自然探险纪念照片墙</h2>
+          <span style="font-size:0.82rem;">${spottedIds.length ? `已收录 ${spottedIds.length} 枚真实足迹` : "示例预览：在探险护照盖章贴照后会自动替换成想想的真照片！"}</span>
+        </div>
+        <div class="polaroid-grid">
+          ${showIds
+            .map((id) => {
+              const e = BY_ID[id];
+              if (!e) return "";
+              const rec = profile.spotted_entries[id] || { date: "____-__-__", place: "等你出门打卡！", quote: e.age3 };
+              const imgSrc = kidPhotos[id] || e.photo;
+              return `
+                <div class="polaroid-card">
+                  <img src="${imgSrc}" alt="${esc(e.name)}">
+                  <div style="font-weight:800;font-size:1rem;margin-top:0.45rem;">${esc(e.name)} · ${esc(e.en)}</div>
+                  <div style="font-size:0.78rem;color:#1f6e4a;font-weight:700;">📅 ${esc(rec.date)} ｜ 📍 ${esc(rec.place)}</div>
+                  <div style="font-size:0.82rem;color:#334155;margin-top:0.25rem;">「${esc(rec.quote || "今天亲眼见到它真开心！")}」</div>
+                </div>`;
+            })
+            .join("")}
+        </div>
+      `;
+    } else {
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #94a3b8;padding-bottom:0.55rem;">
+          <h2 style="margin:0;font-size:1.3rem;">🍂 想想的小区树叶拓印收集页</h2>
+          <span style="font-size:0.82rem;">日期：____ 年 __ 月 __ 日 · 地点：____________</span>
+        </div>
+        <p style="font-size:0.84rem;margin:0.5rem 0 0.8rem;"><strong>无屏玩法：</strong>只捡掉在地上的落叶（不采活枝、不碰夹竹桃！），把叶子叶脉朝上垫在这张纸背面，用蜡笔侧面轻轻来回涂抹，叶脉花纹就会神奇浮现！</p>
+        <div class="leaf-grid">
+          ${[1, 2, 3, 4]
+            .map(
+              (n) => `
+              <div class="leaf-box">
+                <div style="font-weight:800;color:#1f6e4a;">第 ${n} 片落叶拓印区</div>
+                <div style="font-size:0.78rem;color:#64748b;">
+                  形状：□ 小扇子(银杏) □ 小手掌(枫/梧桐) □ 细长条(柳) □ 针状(松) □ 其他<br>
+                  颜色：________ ｜ 猜猜它是谁的叶子：____________
+                </div>
+              </div>`
+            )
+            .join("")}
+        </div>
+      `;
     }
   }
 
   // ---------- Boot ----------
+  renderSeasonRadar();
   buildFilterChips();
   renderExplore();
   if (window.location.hash === "#print") {
@@ -976,6 +1493,8 @@
     switchTab("lookalikes");
   } else if (window.location.hash === "#ruler") {
     switchTab("ruler");
+  } else if (window.location.hash === "#ecosystem") {
+    switchTab("ecosystem");
   } else if (window.location.hash === "#passport") {
     switchTab("passport");
   }

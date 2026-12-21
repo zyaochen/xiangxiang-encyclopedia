@@ -47,7 +47,7 @@ class TestLicenseFilter(unittest.TestCase):
 
 class TestFigures(unittest.TestCase):
     def test_all_svgs_lint_clean_and_valid_xml(self):
-        self.assertEqual(len(build_figures.BUILDERS), 19)
+        self.assertEqual(len(build_figures.BUILDERS), 27)
         for fn in build_figures.BUILDERS:
             canvas = fn()
             self.assertEqual(canvas.validate(), [], f"{canvas.fig_id} lint failed")
@@ -71,11 +71,14 @@ class TestBookAndData(unittest.TestCase):
                 (ROOT / "data" / "entries.json").read_text(encoding="utf-8")
             )
         }
+        self.assertEqual(len(entries), 240)
         self.assertIn("毒", entries["fly-agaric"]["safety"])
         self.assertIn("毒", entries["oleander"]["safety"])
+        self.assertIn("毒", entries["narcissus"]["safety"])
         self.assertIn("太阳", entries["sun"]["safety"])
         self.assertIn("电梯", entries["earthquake"]["safety"])
         self.assertNotIn("能吃", entries["oleander"]["traits"])
+        self.assertNotIn("能吃", entries["narcissus"]["traits"])
         self.assertNotIn("能吃", entries["fly-agaric"]["traits"])
 
 
