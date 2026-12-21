@@ -405,6 +405,31 @@ def write_credits(entries: list[dict], manifest: dict[str, dict]) -> None:
                 f"| {ent['code']} | {ent['name']}（{ent['en']}） | `{arec['file']}` | {arec['duration_s']}s | {lic} | {author} | [{title}]({arec['source_url']}) |"
             )
         lines.append("")
+    rest_manifest_path = ROOT / "data" / "restoration_manifest.json"
+    if rest_manifest_path.exists():
+        rest_manifest = json.loads(rest_manifest_path.read_text(encoding="utf-8"))
+        by_id = {e["id"]: e for e in entries}
+        lines.extend(
+            [
+                "## 古生物博物馆级彩色科学复原画署名清单（Paleoart Restorations）",
+                "",
+                f"共收录开放许可古生物彩色科学复原画 **{len(rest_manifest)}** 幅（640×400 高清 WebP，在「想想的自然博物馆」恐龙词条可与化石实拍一键切换）。",
+                "",
+                "| 编号 | 词条 | 本地复原画 | 许可证 | 作者 / 来源 | 原图页面 |",
+                "|---|---|---|---|---|---|",
+            ]
+        )
+        for eid, rrec in rest_manifest.items():
+            ent = by_id.get(eid)
+            if not ent:
+                continue
+            author = rrec["author"].replace("|", "／")
+            lic = rrec["license"].replace("|", "／")
+            title = rrec["commons_title"].replace("|", "／")
+            lines.append(
+                f"| {ent['code']} | {ent['name']}（{ent['en']}） | `book/{rrec['file']}` | {lic} | {author} | [{title}]({rrec['source_url']}) |"
+            )
+        lines.append("")
     CREDITS_PATH.write_text("\n".join(lines), encoding="utf-8")
 
 

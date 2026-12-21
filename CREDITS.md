@@ -287,3 +287,18 @@
 | W182 | 救护车（Ambulance） | `book/assets/audio/ambulance.mp3` | 5.0s | CC BY-SA 4.0 | Demircimehmed | [File:Ambulance Sounds2.wav](https://commons.wikimedia.org/wiki/File:Ambulance_Sounds2.wav) |
 | W187 | 高铁（High-Speed Rail） | `book/assets/audio/high-speed-rail.mp3` | 5.0s | Public domain | VulcanSphere | [File:Digital Sonata of the Speed God (Lyria 3).opus](https://commons.wikimedia.org/wiki/File:Digital_Sonata_of_the_Speed_God_(Lyria_3).opus) |
 | W190 | 直升机（Helicopter） | `book/assets/audio/helicopter.mp3` | 5.0s | Public domain | NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-Supaéro | [File:Sounds-of-Mars -Helicopter Flying on Mars.ogg](https://commons.wikimedia.org/wiki/File:Sounds-of-Mars_-Helicopter_Flying_on_Mars.ogg) |
+
+## 古生物博物馆级彩色科学复原画署名清单（Paleoart Restorations）
+
+共收录开放许可古生物彩色科学复原画 **8** 幅（640×400 高清 WebP，在「想想的自然博物馆」恐龙词条可与化石实拍一键切换）。
+
+| 编号 | 词条 | 本地复原画 | 许可证 | 作者 / 来源 | 原图页面 |
+|---|---|---|---|---|---|
+| W039 | 霸王龙（Tyrannosaurus rex） | `book/assets/restorations/tyrannosaurus-rex.webp` | CC BY-SA 4.0 | RJPalmerArt | [File:Rjpalmer tyrannosaurusrex (white background).jpg](https://commons.wikimedia.org/wiki/File:Rjpalmer_tyrannosaurusrex_(white_background).jpg) |
+| W040 | 三角龙（Triceratops） | `book/assets/restorations/triceratops.webp` | CC BY 3.0 | Creator: Dmitry Bogdanov | [File:Triceratops liveDB.jpg](https://commons.wikimedia.org/wiki/File:Triceratops_liveDB.jpg) |
+| W041 | 剑龙（Stegosaurus） | `book/assets/restorations/stegosaurus.webp` | CC0 | Plegadis | [File:Stegosaurus 2026.jpg](https://commons.wikimedia.org/wiki/File:Stegosaurus_2026.jpg) |
+| W042 | 腕龙（Brachiosaurus） | `book/assets/restorations/brachiosaurus.webp` | Public domain | Богданов dmitrchel@mail.ru | [File:Brachiosaurus DB flipped.jpg](https://commons.wikimedia.org/wiki/File:Brachiosaurus_DB_flipped.jpg) |
+| W043 | 甲龙（Ankylosaurus） | `book/assets/restorations/ankylosaurus.webp` | CC0 | Plegadis | [File:Ankylosaurus 2026.jpg](https://commons.wikimedia.org/wiki/File:Ankylosaurus_2026.jpg) |
+| W044 | 副栉龙（Parasaurolophus） | `book/assets/restorations/parasaurolophus.webp` | CC BY-SA 4.0 | Connor Ashbridge | [File:Life reconstruction of Parasaurolophus walkeri.png](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Parasaurolophus_walkeri.png) |
+| W045 | 迅猛龙（Velociraptor） | `book/assets/restorations/velociraptor.webp` | CC BY-SA 4.0 | Fred Wierum | [File:Fred Wierum Velociraptor.png](https://commons.wikimedia.org/wiki/File:Fred_Wierum_Velociraptor.png) |
+| W046 | 无齿翼龙（Pteranodon） | `book/assets/restorations/pteranodon.webp` | CC BY 2.5 | No machine-readable author provided. ArthurWeasley~commonswiki assumed (based on copyright claims). | [File:Pteranodon BW.jpg](https://commons.wikimedia.org/wiki/File:Pteranodon_BW.jpg) |
