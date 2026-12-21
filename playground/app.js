@@ -14,7 +14,7 @@
   const RESTORATION_ASSETS = DATA.restorationAssets || [];
   const BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 
-  const CACHE_NAME = "xiangxiang-encyclopedia-v4";
+  const CACHE_NAME = "xiangxiang-encyclopedia-v5";
   const STORAGE_KEY = "xiangxiang_encyclopedia_profile_v1";
   const IDB_NAME = "xiangxiang_encyclopedia_photos_v1";
   const IDB_STORE = "kid_photos";
@@ -383,18 +383,86 @@
     quizStreak: 0,
   };
 
-  // ---------- Theme, SFX & Kid Controls ----------
+  // ---------- Eye-Care Theme (Day / Sepia / Night), Font Size & SFX ----------
   const btnNight = document.getElementById("btn-night");
-  function applyNight() {
-    document.body.classList.toggle("night", Boolean(profile.night_mode));
-    btnNight.textContent = profile.night_mode ? "☀️ 白天" : "🌙 夜间";
+  const THEMES = ["day", "sepia", "night"];
+  const THEME_LABELS = { day: "☀️ 暖纸", sepia: "📜 暖杏护眼", night: "🌙 柔和暗夜" };
+  function currentTheme() {
+    if (profile.theme_mode && THEMES.includes(profile.theme_mode)) return profile.theme_mode;
+    return profile.night_mode ? "night" : "day";
+  }
+  function applyTheme() {
+    const mode = currentTheme();
+    document.body.classList.toggle("sepia", mode === "sepia");
+    document.body.classList.toggle("night", mode === "night");
+    btnNight.textContent = THEME_LABELS[mode];
   }
   btnNight.addEventListener("click", () => {
-    profile.night_mode = !profile.night_mode;
+    const idx = THEMES.indexOf(currentTheme());
+    const next = THEMES[(idx + 1) % THEMES.length];
+    profile.theme_mode = next;
+    profile.night_mode = next === "night";
     saveProfile();
-    applyNight();
+    applyTheme();
   });
-  applyNight();
+  applyTheme();
+
+  const btnFont = document.getElementById("btn-font-size");
+  const FONTS = ["md", "lg", "xl"];
+  const FONT_LABELS = { md: "A 标准字", lg: "A+ 大字", xl: "A++ 特大字" };
+  function applyFont() {
+    const sz = FONTS.includes(profile.font_size) ? profile.font_size : "md";
+    document.body.classList.toggle("font-lg", sz === "lg");
+    document.body.classList.toggle("font-xl", sz === "xl");
+    if (btnFont) btnFont.textContent = FONT_LABELS[sz];
+  }
+  if (btnFont) {
+    btnFont.addEventListener("click", () => {
+      const idx = FONTS.indexOf(FONTS.includes(profile.font_size) ? profile.font_size : "md");
+      profile.font_size = FONTS[(idx + 1) % FONTS.length];
+      saveProfile();
+      applyFont();
+    });
+  }
+  applyFont();
+
+  // Tonight 3-min quick pick strip (zero decision fatigue)
+  (function renderTonightPick() {
+    const box = document.getElementById("tonight-strip");
+    if (!box || !ENTRIES.length) return;
+    const seasonal = ENTRIES.filter((e) => e.seasons && e.seasons.includes(currentSeason));
+    const pool = seasonal.length ? seasonal : ENTRIES;
+    const daySeed = Math.floor(Date.now() / 86400000);
+    const pick = pool[daySeed % pool.length];
+    box.innerHTML = `
+      <span>✨ <strong>今晚 3 分钟轻松看</strong>：${esc(pick.name)}（${esc(pick.en)}）${pick.audio ? " · 含真实声音" : ""}</span>
+      <span style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button id="btn-tonight-open" class="primary-btn" type="button" style="padding:0.34rem 0.78rem;font-size:0.8rem;">立刻打开看 →</button>
+        <button id="btn-tonight-quiz" class="pill-btn" type="button" style="padding:0.34rem 0.72rem;font-size:0.8rem;">🐾 听声音猜一题</button>
+      </span>`;
+    document.getElementById("btn-tonight-open").addEventListener("click", () => openDetailModal(pick.id));
+    document.getElementById("btn-tonight-quiz").addEventListener("click", () => {
+      switchTab("quiz");
+      setQuizMode("audio");
+    });
+  })();
+
+  // Gentle 15-min 20-20-20 eye-rest reminder
+  (function scheduleEyeRest() {
+    window.setTimeout(function showRest() {
+      if (document.querySelector(".xx-eye-banner")) return;
+      const el = document.createElement("div");
+      el.className = "xx-eye-banner";
+      el.innerHTML =
+        '<span>🌿 <strong>护眼小提醒</strong>：已经逛博物馆 15 分钟啦！抱想想看看窗外远处 20 秒，或切到「📻 睡前熄屏电台」用耳朵听吧。</span>' +
+        '<button type="button" class="pill-btn">休息好了，继续</button>';
+      el.querySelector("button").addEventListener("click", () => {
+        el.remove();
+        scheduleEyeRest();
+      });
+      document.body.appendChild(el);
+    }, 15 * 60 * 1000);
+  })();
 
   const btnSfx = document.getElementById("btn-sfx");
   function applySfx() {
@@ -620,9 +688,6 @@
               </div>
               <div class="entry-en">${esc(e.en)} · ${esc(e.size_label)}</div>
               <div class="entry-snippet">${esc(snippet)}</div>
-              <div class="entry-tags">
-                ${e.traits.slice(0, 3).map((t) => `<span class="mini-tag">${esc(t)}</span>`).join("")}
-              </div>
             </div>
           </button>`;
       })
@@ -728,15 +793,27 @@
           </div>
         </div>
         <div>
-          <div class="age-box ${profile.age_band === "age3" ? "highlight" : ""}">
-            <strong>👶 3 岁 · 指着看 + 学动作：</strong>${esc(e.age3)}
-          </div>
-          <div class="age-box ${profile.age_band === "age4" ? "highlight" : ""}">
-            <strong>🤔 4 岁 · 神奇为什么：</strong>${esc(e.age4)}
-          </div>
-          <div class="age-box ${profile.age_band === "age5" ? "highlight" : ""}">
-            <strong>🔬 5–6 岁 · 小小科学家：</strong>${esc(e.age5)}
-          </div>
+          ${(() => {
+            const bands = [
+              { key: "age3", label: "👶 3 岁 · 指着看 + 学动作", text: e.age3 },
+              { key: "age4", label: "🤔 4 岁 · 神奇为什么", text: e.age4 },
+              { key: "age5", label: "🔬 5–6 岁 · 小小科学家", text: e.age5 },
+            ];
+            const activeBand = bands.find((b) => b.key === profile.age_band) || bands[0];
+            const others = bands.filter((b) => b.key !== activeBand.key);
+            return `
+              <div class="age-box highlight" style="font-size:1.02rem;line-height:1.88;padding:0.95rem 1.05rem;">
+                <strong>${activeBand.label}（当前朗读版）：</strong><br>${esc(activeBand.text)}
+              </div>
+              <details class="other-ages">
+                <summary>👀 展开另外两个年龄段怎么讲 ▾</summary>
+                ${others
+                  .map(
+                    (b) => `<div class="age-box" style="margin-bottom:0.45rem;"><strong>${b.label}：</strong>${esc(b.text)}</div>`
+                  )
+                  .join("")}
+              </details>`;
+          })()}
         </div>
       </div>
 

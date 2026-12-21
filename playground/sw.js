@@ -1,5 +1,5 @@
-/* Offline-first Service Worker v4 for 想想的自然博物馆 */
-const CACHE_NAME = "xiangxiang-encyclopedia-v4";
+/* Offline-first Service Worker v5 for 想想的自然博物馆 */
+const CACHE_NAME = "xiangxiang-encyclopedia-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",

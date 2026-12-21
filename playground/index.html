@@ -27,11 +27,12 @@
         <p class="subtitle">240 个实拍+手绘词条 · 60 段真实自然声音 · 恐龙彩色复原 · 零广告纯本机隐私存储</p>
       </div>
       <div class="topbar-actions">
-        <button id="btn-offline-pack" class="primary-btn" type="button">📥 下载离线包（9MB）</button>
+        <button id="btn-offline-pack" class="primary-btn" type="button">📥 离线包（9MB）</button>
         <button id="btn-radio-toggle" class="pill-btn" type="button">📻 睡前电台</button>
-        <button id="btn-random" class="coral-btn" type="button">🎲 随机抽 1 张</button>
-        <button id="btn-sfx" class="pill-btn" type="button">🔔 音效：开</button>
-        <button id="btn-night" class="pill-btn" type="button">🌙 夜间</button>
+        <button id="btn-random" class="coral-btn" type="button">🎲 抽 1 张</button>
+        <button id="btn-font-size" class="pill-btn" type="button" title="切换字号大小">A 字号</button>
+        <button id="btn-night" class="pill-btn" type="button" title="切换暖纸/暖杏护眼/暗夜">📜 护眼色</button>
+        <button id="btn-sfx" class="pill-btn" type="button">🔔 音效</button>
       </div>
     </header>
 
@@ -58,59 +59,62 @@
       <div id="radio-status" style="font-size:0.84rem;font-weight:700;color:var(--purple);">关掉屏幕放枕边，用当前年龄段温柔连播科普，播完自动说晚安。</div>
     </section>
 
-    <section class="kid-bar" aria-label="想想的专属设置">
-      <div class="kid-bar-group">
-        <strong>当前讲解年龄：</strong>
-        <button class="age-pill active" data-age="age3" type="button">3 岁 · 指着看</button>
-        <button class="age-pill" data-age="age4" type="button">4 岁 · 为什么</button>
-        <button class="age-pill" data-age="age5" type="button">5–6 岁 · 小科学家</button>
-      </div>
-      <div class="kid-bar-group">
-        <label for="height-cm"><strong>想想现在身高：</strong></label>
-        <input id="height-cm" class="height-input" type="number" min="70" max="140" value="100">
-        <span>cm</span>
-        <span style="color:var(--muted);font-size:0.78rem;">（仅存本机，绝不上传）</span>
-      </div>
-    </section>
-
     <nav class="tab-bar" role="tablist" aria-label="博物馆功能切换">
-      <button class="tab-btn active" data-tab="explore" type="button">🔍 图鉴大厅（240）</button>
-      <button class="tab-btn" data-tab="ruler" type="button">📏 和想想比身高</button>
-      <button class="tab-btn" data-tab="lookalikes" type="button">👀 易混翻翻卡（24）</button>
-      <button class="tab-btn" data-tab="ecosystem" type="button">🧩 生态拼图（6）</button>
-      <button class="tab-btn" data-tab="quiz" type="button">🎯 猜猜我是谁</button>
-      <button class="tab-btn" data-tab="passport" type="button">🏅 探险家护照</button>
-      <button class="tab-btn" data-tab="print" type="button">🖨️ A4 无屏打印</button>
+      <button class="tab-btn active" data-tab="explore" type="button">🔍 图鉴（240）</button>
+      <button class="tab-btn" data-tab="ruler" type="button">📏 比身高</button>
+      <button class="tab-btn" data-tab="lookalikes" type="button">👀 易混（24）</button>
+      <button class="tab-btn" data-tab="ecosystem" type="button">🧩 拼图（6）</button>
+      <button class="tab-btn" data-tab="quiz" type="button">🎯 猜声音</button>
+      <button class="tab-btn" data-tab="passport" type="button">🏅 护照</button>
+      <button class="tab-btn" data-tab="print" type="button">🖨️ A4 打印</button>
     </nav>
 
     <!-- TAB 1: EXPLORE -->
     <section id="panel-explore" class="panel active">
-      <div class="season-radar" id="season-radar">
-        <div>
-          <strong id="season-radar-title">🌿 当季自然雷达</strong>
-          <span id="season-radar-desc" style="font-size:0.82rem;color:var(--muted);margin-left:0.4rem;"></span>
-        </div>
-        <div id="season-chips" style="display:flex;flex-wrap:wrap;gap:0.35rem;"></div>
-      </div>
+      <div id="tonight-strip" class="tonight-strip"></div>
 
       <div class="filter-box">
         <div class="filter-row">
-          <span class="filter-label">去哪逛：</span>
-          <div id="scene-chips" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
+          <input id="search-input" class="search-input" type="search" placeholder="搜名称、拼音、英文或关键词（如：熊猫、雪豹、恐龙、月亮…）">
+          <button id="btn-audio-only" class="pill-btn" type="button">🔊 真声音（60）</button>
+          <button id="btn-reset-filter" class="pill-btn" type="button">重置</button>
         </div>
-        <div class="filter-row">
-          <span class="filter-label">按分卷：</span>
-          <div id="volume-chips" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
+        <div class="filter-row" style="margin-bottom:0;">
+          <div id="scene-chips" class="h-chips"></div>
         </div>
-        <div class="filter-row">
-          <span class="filter-label">按特征：</span>
-          <div id="trait-chips" style="display:flex;flex-wrap:wrap;gap:0.38rem;"></div>
-        </div>
-        <div class="filter-row">
-          <input id="search-input" class="search-input" type="search" placeholder="搜名称、拼音、英文或关键词（比如：熊猫、雪豹、吃根、恐龙、有毒、月亮…）">
-          <button id="btn-audio-only" class="pill-btn" type="button">🔊 只看有真声音（60）</button>
-          <button id="btn-reset-filter" class="pill-btn" type="button">重置筛选</button>
-        </div>
+
+        <details class="more-filters">
+          <summary>🎛️ 更多筛选与想想设置（年龄段 · 身高 · 四季雷达 · 分卷与特征） ▾</summary>
+          <div class="kid-bar" aria-label="想想的专属设置">
+            <div class="kid-bar-group">
+              <strong>讲解年龄：</strong>
+              <button class="age-pill active" data-age="age3" type="button">3 岁 · 指着看</button>
+              <button class="age-pill" data-age="age4" type="button">4 岁 · 为什么</button>
+              <button class="age-pill" data-age="age5" type="button">5–6 岁 · 小科学家</button>
+            </div>
+            <div class="kid-bar-group">
+              <label for="height-cm"><strong>想想身高：</strong></label>
+              <input id="height-cm" class="height-input" type="number" min="70" max="140" value="100">
+              <span>cm</span>
+              <span style="color:var(--muted);font-size:0.78rem;">（纯本机）</span>
+            </div>
+          </div>
+          <div class="season-radar" id="season-radar" style="margin-bottom:0.65rem;">
+            <div>
+              <strong id="season-radar-title">🌿 当季自然雷达</strong>
+              <span id="season-radar-desc" style="font-size:0.82rem;color:var(--muted);margin-left:0.4rem;"></span>
+            </div>
+            <div id="season-chips" style="display:flex;flex-wrap:wrap;gap:0.35rem;"></div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">按分卷：</span>
+            <div id="volume-chips" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">按特征：</span>
+            <div id="trait-chips" style="display:flex;flex-wrap:wrap;gap:0.38rem;"></div>
+          </div>
+        </details>
       </div>
       <div class="stats-bar">
         <span id="explore-count"></span>
