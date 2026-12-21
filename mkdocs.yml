@@ -2,7 +2,7 @@
 # Local preview: pip install -r docs-site/requirements.txt && mkdocs serve
 site_name: 想想的 3–6 岁自然万物大百科
 site_url: https://zyaochen.github.io/xiangxiang-encyclopedia/
-site_description: 献给想想妈妈和想想的 3–6 岁手绘+实拍双轨自然大百科：195 个动植物与自然万物词条 · 24 对易混好朋友 · 195 张公版实拍 WebP + 手绘科普图解 · 离线「想想的自然博物馆」PWA 游乐场与 A4 寻宝打印卡。
+site_description: 献给想想妈妈和想想的 3–6 岁手绘+实拍+真实声音自然大百科：240 个动植物与自然万物词条 · 34 段真实自然音效 · 27 幅手绘科普与恐龙复原图 · 24 对易混好朋友 · 离线「想想的自然博物馆」PWA 游乐场与 A4 寻宝打印。
 repo_url: https://github.com/zyaochen/xiangxiang-encyclopedia
 repo_name: zyaochen/xiangxiang-encyclopedia
 edit_uri: blob/main/book/
@@ -67,8 +67,8 @@ extra:
   repo_prefix: "book"
   nav_stages:
     共读指南与安全: 零、爸妈共读指南与安全红线（WOND-01 ~ 02）
-    动物王国: 一、动物王国（WOND-03 ~ 08 · 80 种）
-    植物与菌类花园: 二、植物与菌类花园（WOND-09 ~ 12 · 50 种）
+    动物王国: 一、动物王国（WOND-03 ~ 08 · 105 种）
+    植物与菌类花园: 二、植物与菌类花园（WOND-09 ~ 12 · 70 种）
     天气、四季与地球: 三、天气、四季与地球（WOND-13 · 20 词）
     星空与宇宙: 四、星空与宇宙（WOND-14 · 15 词）
     人体小工厂: 五、人体小工厂（WOND-15 · 15 词）

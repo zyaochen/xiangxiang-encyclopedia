@@ -35,58 +35,58 @@ CHAPTER_META = {
     "03-animals-mammals.md": (
         "WOND-03",
         "动物王国",
-        "陆地哺乳动物（24 种）",
+        "陆地哺乳动物（30 种）",
         "03-mammals-size-ruler.svg",
-        "从黑眼圈大熊猫到 5 米高的长颈鹿，再到唯一真正会飞的哺乳动物蝙蝠——先用「想想身高尺」感受它们有多大，再挑一只模仿叫声和走路动作吧！",
+        "从黑眼圈大熊猫、高原雪豹、红毛小熊猫到 5 米高的长颈鹿，再到唯一真正会飞的哺乳动物蝙蝠——先用「想想身高尺」感受它们有多大，再挑一只模仿叫声和走路动作吧！",
     ),
     "04-animals-birds.md": (
         "WOND-04",
         "动物王国",
-        "飞鸟与企鹅（14 种）",
+        "飞鸟与企鹅（19 种）",
         "04-birds-beaks-wings.svg",
-        "有的鸟飞得像直升机（蜂鸟），有的鸟把翅膀变成船桨潜入南极冰海（帝企鹅），还有的鸟羽毛自带消音器（猫头鹰）。看嘴巴和翅膀，就能猜出它们住在哪、爱吃啥！",
+        "有的鸟飞得像直升机（蜂鸟），有的鸟把翅膀变成船桨潜入南极冰海（帝企鹅），小区池塘边还有优雅的白鹭、爱报喜的喜鹊和东方宝石朱鹮！",
     ),
     "05-animals-ocean.md": (
         "WOND-05",
         "动物王国",
-        "海洋大冒险（14 种）",
+        "海洋与江河大冒险（18 种）",
         "05-ocean-zones.svg",
-        "蓝色大海里藏着地球上最大的动物（蓝鲸）、有 3 颗心脏和蓝血的伪装大师（章鱼），以及由爸爸挺着育儿袋生宝宝的海马！",
+        "蓝色大海与奔腾长江里，藏着地球最大动物蓝鲸、微笑天使长江江豚、活化石中华鲟、有 3 颗心脏的章鱼，还有由爸爸挺着育儿袋生宝宝的海马！",
     ),
     "06-animals-reptiles-amphibians.md": (
         "WOND-06",
         "动物王国",
-        "爬行与两栖（10 种）",
+        "爬行与两栖（13 种）",
         "06-reptile-vs-amphibian.svg",
-        "穿干燥鳞甲衣的是爬行动物，穿湿润滑溜衣的是两栖动物。本卷带想想安全认识变色龙、陆龟、树蛙、大鲵，也把野外遇蛇与蟾蜍的安全红线刻进心里。",
+        "穿干燥鳞甲衣的是爬行动物，穿湿润滑溜衣的是两栖动物。本卷带想想安全认识扬子鳄、中华草龟、蓝舌石龙子、变色龙、树蛙与大鲵，也把野外遇蛇与蟾蜍的安全红线刻进心里。",
     ),
     "07-animals-insects.md": (
         "WOND-07",
         "动物王国",
-        "昆虫与小虫子（10 种）",
+        "昆虫与泥土小邻居（17 种）",
         "07-butterfly-lifecycle.svg",
-        "蹲在小区花坛边就能看到的大自然剧场：看菜粉蝶从毛毛虫变蝴蝶、数清昆虫 6 条腿与蜘蛛 8 条腿的差别，也学会远离胡蜂窝。",
+        "蹲在小区花坛边就能看到的大自然剧场：看菜粉蝶与蚕宝宝完全变态、听夏夜蝉鸣蟋蟀唱、数清昆虫 6 条腿与蜘蛛 8 条腿、蜗牛软体、蚯蚓环节的差别！",
     ),
     "08-animals-dinosaurs.md": (
         "WOND-08",
         "动物王国",
         "恐龙与古生物（8 种）",
         "08-dinosaur-scale-and-ptero.svg",
-        "每个 3–6 岁孩子几乎都会爱上恐龙！除了霸王龙、三角龙、剑龙和甲龙，别忘了告诉想想两个前沿真相：迅猛龙其实长羽毛、像火鸡那么大，而无齿翼龙是会飞的爬行动物，并不是恐龙。",
+        "每个 3–6 岁孩子几乎都会爱上恐龙！全卷 8 位远古大明星都配齐了「博物馆化石实拍 + 暖纸手绘彩色科学复原图」，还能记住迅猛龙长羽毛、无齿翼龙不是恐龙。",
     ),
     "09-plants-trees-flowers.md": (
         "WOND-09",
         "植物与菌类花园",
-        "小区大树与常见花（16 种）",
+        "小区大树与四季常见花（26 种）",
         "09-tree-leaf-shapes.svg",
-        "每天下楼散步就能遇见的绿色邻居：捡一片金黄扇子银杏叶、吹散一朵蒲公英降落伞、轻轻逗一下含羞草，同时牢记「夹竹桃全株剧毒，只看不碰」。",
+        "一年四季下楼散步就能遇见的绿色邻居：春赏玉兰樱花油菜花，夏闻荷花栀子花，秋捡金黄银杏与红枫叶，冬看梅花与水仙（同时牢记夹竹桃、水仙与紫藤豆荚有毒只看不碰）。",
     ),
     "10-plants-veggies-fruits.md": (
         "WOND-10",
         "植物与菌类花园",
-        "菜市场根茎叶花果（18 种）",
+        "菜市场根茎叶花果（28 种）",
         "10-market-plant-parts.svg",
-        "菜市场是最好的免费植物学课堂！逛一圈就能亲手摸到植物的根（胡萝卜）、地下茎（土豆与莲藕）、叶（菠菜）、花蕾（西兰花）、果实（番茄）和种子（豌豆花生）。",
+        "菜市场是最好的免费植物学课堂！逛一圈就能亲手摸到植物的根（胡萝卜/白萝卜）、地下茎（土豆/莲藕）、鳞叶（洋葱）、叶（菠菜）、花蕾（西兰花）、果实与种子！",
     ),
     "11-plants-weird-and-crops.md": (
         "WOND-11",
@@ -140,12 +140,47 @@ def load_data():
     manifest = json.loads(
         (DATA_DIR / "media_manifest.json").read_text(encoding="utf-8")
     )
-    return entries, lookalikes, scenes, manifest
+    audio_path = DATA_DIR / "audio_manifest.json"
+    audio_manifest = (
+        json.loads(audio_path.read_text(encoding="utf-8"))
+        if audio_path.exists()
+        else {}
+    )
+    cross_path = DATA_DIR / "cross_links.json"
+    cross_links = (
+        json.loads(cross_path.read_text(encoding="utf-8"))
+        if cross_path.exists()
+        else {}
+    )
+    eco_path = DATA_DIR / "ecosystems.json"
+    ecosystems = (
+        json.loads(eco_path.read_text(encoding="utf-8")) if eco_path.exists() else []
+    )
+    return (
+        entries,
+        lookalikes,
+        scenes,
+        manifest,
+        audio_manifest,
+        cross_links,
+        ecosystems,
+    )
 
 
-def render_entry_block(e: dict, rec: dict) -> str:
+SEASON_CN = {
+    "spring": "🌸春",
+    "summer": "☀️夏",
+    "autumn": "🍂秋",
+    "winter": "❄️冬",
+}
+
+
+def render_entry_block(
+    e: dict, rec: dict, audio_rec: dict | None, cross: dict | None
+) -> str:
     scene_tags = " · ".join(SCENE_LABELS.get(s, s) for s in e["scenes"])
     trait_tags = " / ".join(e["traits"])
+    season_tags = " ".join(SEASON_CN.get(s, s) for s in e.get("seasons", []))
     clues_md = "\n".join(f"  - {c}" for c in e["clues"])
     q = e["quiz"]
     opts_md = " ｜ ".join(f"{'ABC'[i]}. {opt}" for i, opt in enumerate(q["options"]))
@@ -153,12 +188,29 @@ def render_entry_block(e: dict, rec: dict) -> str:
     photo_rel = f"assets/photos/{e['id']}.webp"
     credit = f"实拍图源：{rec['license']} · {rec['author']}"
 
+    extra_media = ""
+    dino_svg = ROOT / "book" / "assets" / "svg" / f"dino-{e['id']}.svg"
+    if dino_svg.exists():
+        extra_media += (
+            f"\n![{e['name']}彩色科学复原图解](assets/svg/dino-{e['id']}.svg)\n"
+        )
+    if audio_rec:
+        extra_media += f"\n- **真实自然声音**：已收录 {audio_rec['duration_s']} 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）\n"
+    if cross:
+        parts = []
+        for v in cross.get("vocab", []):
+            parts.append(f"英语核心词 `{v['id']} {v['word']}`（{v['meaning']}）")
+        for h in cross.get("hanzi", []):
+            parts.append(f"象形汉字 `{h['id']}「{h['char']}」`（{h['pictograph']}）")
+        if parts:
+            extra_media += f"- **姐妹馆成长手账联动**：{' ｜ '.join(parts)} → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)\n"
+
     return f"""## {e["code"]} · {e["name"]}（{e["pinyin"]}）· {e["en"]}
 
 ![{e["name"]}实拍照片（{e["en"]}）]({photo_rel})
-
+{extra_media}
 > **体型与尺度**：{e["size_label"]} — {e["xiangxiang_compare"]}
-> **去哪遇见**：{scene_tags} ｜ **特征标签**：{trait_tags} ｜ *{credit}*
+> **去哪遇见**：{scene_tags} ｜ **推荐季节**：{season_tags} ｜ **特征标签**：{trait_tags} ｜ *{credit}*
 
 - **3 岁「指着看 + 学动作」**：{e["age3"]}
 - **4 岁「神奇为什么」**：{e["age4"]}
@@ -205,16 +257,16 @@ def build_readme(
 
     return f"""# WOND-00｜想想的 3–6 岁自然万物大百科
 
-> 献给**想想妈妈**和**想想**的 3–6 岁实拍 + 手绘双轨自然大百科：全书收录 **{len(entries)} 个动植物与自然万物词条**、**{len(lookalikes)} 对高频易混好朋友**、**{len(scenes)} 大实地寻宝场景**，配齐 **{len(entries)} 张本地精选开放许可高清实拍 WebP 照片**与 **19 幅暖纸手绘科普 SVG 图解**，以及可添加到手机 / iPad 主屏幕离线翻阅的 **[想想的自然博物馆 PWA 游乐场](playground/)**。
+> 献给**想想妈妈**和**想想**的 3–6 岁实拍 + 手绘 + 真实声音自然大百科：全书收录 **{len(entries)} 个动植物与自然万物词条**、**{len(lookalikes)} 对高频易混好朋友**、**{len(scenes)} 大实地寻宝场景**与 **6 套生态食物链拼图**，配齐 **{len(entries)} 张本地精选开放许可高清实拍 WebP 照片**、**27 幅暖纸手绘科普与恐龙复原 SVG** 与 **34 段真实动物/自然界 MP3 音效**，以及可添加到手机 / iPad 主屏幕并一键离线下载的 **[想想的自然博物馆 PWA 游乐场](playground/)**。
 
 ![想想的 3–6 岁自然万物大百科全景图](assets/svg/00-overview-map.svg)
 
 ## 怎么用这套大百科最省心
 
-1. **出门带手机/iPad 逛「[想想的自然博物馆](playground/)」**：点一下 `🦁 动物园`、`🌳 小区公园` 或 `🥦 菜市场`，立刻只看眼前能遇见的动植物；支持一键语音朗读、拖动「和想想比身高」尺子、在探险护照里点亮印章并贴上想想自己拍的照片（纯本机存储，绝不上传）。
-2. **在家无屏玩「[A4 寻宝打印中心](playground/#print)」**：出门前花 10 秒打印一张 3×3 动物园寻宝 Bingo 卡或科普闪卡，让孩子盯着真实的树叶和长颈鹿，而不是一直盯屏幕。
-3. **睡前 1 分钟翻电子书**：每天抽 1 个词条，按想想当前年龄念对应的 3 岁 / 4 岁 / 5–6 岁口播稿，再玩一题 3 选 1 亲子小问答，轻松收尾。
-4. **和姐妹馆打通陪伴**：需要按月龄规划英语 600 词、新加坡 CPA 数学、200 象形字与 82 个双图睡前故事，随时切回姐妹馆 [《想想的 3–6 岁成长手账》](https://zyaochen.github.io/xiangxiang-3to6/)。
+1. **出门带手机/iPad 逛「[想想的自然博物馆](playground/)」**：出门前在家里 Wi-Fi 点一下顶部「📥 一键缓存离线包」，240 张实拍图 + 34 段真声音全部存进本机，进了地下海洋馆或信号弱的动物园也能秒开！按「当季自然雷达」「动物园 / 公园 / 菜市场」一键逛，亲眼见到就盖章并贴上想想自己拍的照片。
+2. **晚上护眼听「睡前熄屏电台」**：选一个主题自动温和慢速连播 3–5 个词条，关掉屏幕放枕边就能安心听科普。
+3. **在家无屏玩「[A4 寻宝与纪念墙打印中心](playground/#print)」**：10 秒打出 3×3 寻宝 Bingo 卡、9 宫格实拍闪卡、树叶拓印收集页，或者把想想自己拍的动物园照片排成 A4 拍立得纪念墙贴在卧室墙上！
+4. **和姐妹馆打通陪伴**：203 个词条已自动关联姐妹馆 [《想想的 3–6 岁成长手账》](https://zyaochen.github.io/xiangxiang-3to6/) 的英语 600 词与 200 象形汉字；还需要手机拍照转分龄故事时，直接复制 [`ai/`](../ai/README.md) 里的 4 套妈妈自然伴读提示词。
 
 ## 全书目录（18 篇 · {len(entries)} 词条 · {len(lookalikes)} 对易混）
 
@@ -222,7 +274,7 @@ def build_readme(
 
 ## 科学严谨与隐私承诺
 
-- **图片版权清白**：全部 {len(entries)} 张实拍照片均取自 Wikimedia Commons 的开放许可（CC0 / Public Domain / CC BY / CC BY-SA 等），经本地裁切压为 480×360 WebP 静态打包（总大小不足 6 MB，无外链裂图），逐张作者与许可证清单见根目录 [`CREDITS.md`](../CREDITS.md)。
+- **图片与音效版权清白**：全部 {len(entries)} 张实拍照片与 34 段动物/自然音效均取自 Wikimedia Commons 的开放许可（CC0 / Public Domain / CC BY / CC BY-SA 等），经本地裁切压缩后静态打包（总大小约 8 MB，无外链裂图），逐条作者与许可证清单见根目录 [`CREDITS.md`](../CREDITS.md)。
 - **零广告零追踪**：所有交互与探险家护照记录（包括想想自己拍的动物园照片）仅保存在家里本机浏览器的 `localStorage` 与 `IndexedDB`，支持随时导出 JSON 留作纪念，绝不上传任何公开仓库。
 - **温和科普边界**：本书用于家庭自然启蒙与亲子共读，不替代儿保、医疗急救或专业植物毒理鉴定；所有涉及野生蘑菇、有毒植物、雷雨地震与交通乘梯的词条均标明明确儿童安全红线。
 """
@@ -281,10 +333,13 @@ def build_ch02(entries: list[dict]) -> str:
     risk_ids = [
         "fly-agaric",
         "oleander",
+        "narcissus",
+        "wisteria",
         "ginkgo",
         "wood-ear",
         "potato",
         "peanut",
+        "grape",
         "king-cobra",
         "hornet",
         "moon-jellyfish",
@@ -322,7 +377,7 @@ def build_ch02(entries: list[dict]) -> str:
 3. **抬头与天气红线**：任何时候**绝不直视太阳**（肉眼、墨镜、望远镜都不行）；听见雷声立刻进室内，绝不躲孤立大树下；地震牢记**「伏地、遮挡、手抓牢」**，绝不坐电梯。
 4. **马路、电梯与厨房红线**：斑马线牵大人手「左—右—左」看车，远离工程车与大车盲区；乘电梯不伸手脚挡门；发芽变绿土豆绝不吃；花生坚果和脆水果坐稳细嚼防呛噎。
 
-## 二、全书 18 项高危词条安全红线速查表
+## 二、全书 {len(risk_ids)} 项高危词条安全红线速查表
 
 {table}
 
@@ -334,7 +389,13 @@ def build_ch02(entries: list[dict]) -> str:
 """
 
 
-def build_volume_chapter(ch: str, ch_entries: list[dict], manifest: dict) -> str:
+def build_volume_chapter(
+    ch: str,
+    ch_entries: list[dict],
+    manifest: dict,
+    audio_manifest: dict,
+    cross_links: dict,
+) -> str:
     code, stage, title, svg_name, intro = CHAPTER_META[ch]
     toc_rows = [
         "| 编号 | 词条 | 英文 | 尺度 | 出现场景 |",
@@ -348,7 +409,10 @@ def build_volume_chapter(ch: str, ch_entries: list[dict], manifest: dict) -> str
     toc_md = "\n".join(toc_rows)
 
     blocks = "\n\n---\n\n".join(
-        render_entry_block(e, manifest[e["id"]]) for e in ch_entries
+        render_entry_block(
+            e, manifest[e["id"]], audio_manifest.get(e["id"]), cross_links.get(e["id"])
+        )
+        for e in ch_entries
     )
     return f"""# {code}｜{stage}｜{title}
 
@@ -446,24 +510,47 @@ def build_ch18(scenes: list[dict], entries: list[dict]) -> str:
 
 
 def build_playground_data_js(
-    entries: list[dict], lookalikes: list[dict], scenes: list[dict], manifest: dict
+    entries: list[dict],
+    lookalikes: list[dict],
+    scenes: list[dict],
+    manifest: dict,
+    audio_manifest: dict,
+    cross_links: dict,
+    ecosystems: list[dict],
 ) -> str:
     slim_entries = []
+    svg_files = sorted(
+        f"../assets/svg/{p.name}"
+        for p in (ROOT / "book" / "assets" / "svg").glob("*.svg")
+    )
     for e in entries:
         rec = manifest[e["id"]]
+        arec = audio_manifest.get(e["id"])
+        dino_svg = ROOT / "book" / "assets" / "svg" / f"dino-{e['id']}.svg"
         slim_entries.append(
             {
                 **e,
                 "photo": f"../assets/photos/{e['id']}.webp",
                 "credit": f"{rec['license']} · {rec['author']}",
                 "source_url": rec["source_url"],
+                "audio": f"../assets/audio/{e['id']}.mp3" if arec else None,
+                "audio_credit": f"{arec['license']} · {arec['author']}"
+                if arec
+                else None,
+                "restoration_svg": f"../assets/svg/dino-{e['id']}.svg"
+                if dino_svg.exists()
+                else None,
+                "cross_links": cross_links.get(e["id"], None),
             }
         )
     payload = {
         "entries": slim_entries,
         "lookalikes": lookalikes,
         "scenes": scenes,
+        "ecosystems": ecosystems,
         "sceneLabels": SCENE_LABELS,
+        "svgAssets": svg_files,
+        "audioCount": len(audio_manifest),
     }
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     return (
@@ -481,7 +568,15 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    entries, lookalikes, scenes, manifest = load_data()
+    (
+        entries,
+        lookalikes,
+        scenes,
+        manifest,
+        audio_manifest,
+        cross_links,
+        ecosystems,
+    ) = load_data()
     by_ch: dict[str, list[dict]] = {}
     for e in entries:
         by_ch.setdefault(e["chapter"], []).append(e)
@@ -493,11 +588,19 @@ def main() -> int:
         BOOK_DIR / "17-lookalikes-24-pairs.md": build_ch17(lookalikes, entries),
         BOOK_DIR / "18-field-trips-and-print-kit.md": build_ch18(scenes, entries),
         PLAYGROUND_DATA_JS: build_playground_data_js(
-            entries, lookalikes, scenes, manifest
+            entries,
+            lookalikes,
+            scenes,
+            manifest,
+            audio_manifest,
+            cross_links,
+            ecosystems,
         ),
     }
     for ch in CHAPTER_META:
-        targets[BOOK_DIR / ch] = build_volume_chapter(ch, by_ch.get(ch, []), manifest)
+        targets[BOOK_DIR / ch] = build_volume_chapter(
+            ch, by_ch.get(ch, []), manifest, audio_manifest, cross_links
+        )
 
     drift: list[str] = []
     for path, content in targets.items():

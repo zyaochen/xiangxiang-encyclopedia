@@ -116,6 +116,22 @@ def check_data() -> list[str]:
         if len(sc.get("bingo_items", [])) != 9:
             errs.append(f"scene {sc.get('id')} must have 9 bingo_items")
 
+    eco_path = DATA_DIR / "ecosystems.json"
+    if not eco_path.exists():
+        errs.append("data/ecosystems.json missing")
+    else:
+        ecos = json.loads(eco_path.read_text(encoding="utf-8"))
+        if len(ecos) != cfg.get("ecosystem_count", 6):
+            errs.append(
+                f"ecosystems.json count {len(ecos)} != {cfg.get('ecosystem_count', 6)}"
+            )
+        for eco in ecos:
+            for st in eco.get("steps", []):
+                if st.get("entry_id") not in seen_ids:
+                    errs.append(
+                        f"ecosystem {eco.get('id')} references missing entry {st.get('entry_id')}"
+                    )
+
     return errs
 
 
@@ -185,7 +201,7 @@ def main() -> int:
         return 1
 
     print(
-        "OK: all 19 chapters, 195 entries, 24 lookalikes, 6 scenes, images, and privacy checks passed."
+        "OK: all 19 chapters, 240 entries, 24 lookalikes, 6 scenes, 6 ecosystems, images, and privacy checks passed."
     )
     return 0
 

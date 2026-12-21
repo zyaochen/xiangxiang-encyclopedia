@@ -95,6 +95,12 @@ CURATED_COMMONS_OVERRIDES: dict[str, str] = {
     "brain-dreams": "File:Center of the Milky Way Galaxy IV – Composite.jpg",
     "nails-hair": "File:Braid_final_rot.jpg",
     "high-speed-rail": "File:CR400AF Fuxing EMU.jpg",
+    "tibetan-antelope": "File:Pantholops hodgsonii 367800821.jpg",
+    "cricket": "File:Gryllus campestris.jpg",
+    "silkworm": "File:Silkworms3000px.jpg",
+    "rapeseed-flower": "File:Champ de colza Côte-d'Or Bourgogne avril 2014.jpg",
+    "chinese-chestnut": "File:Avignon marchand de marrons chauds à la Porte Saint-Michel Foire Saint-André.jpg",
+    "peach": "File:Autumn Red peaches.jpg",
 }
 
 
@@ -374,6 +380,31 @@ def write_credits(entries: list[dict], manifest: dict[str, dict]) -> None:
             f"| {e['code']} | {e['name']}（{e['en']}） | `{rec['file']}` | {lic} | {author} | [{title}]({rec['source_url']}) |"
         )
     lines.append("")
+    audio_manifest_path = ROOT / "data" / "audio_manifest.json"
+    if audio_manifest_path.exists():
+        audio_manifest = json.loads(audio_manifest_path.read_text(encoding="utf-8"))
+        by_id = {e["id"]: e for e in entries}
+        lines.extend(
+            [
+                "## 真实动物与自然界声音署名清单（Audio）",
+                "",
+                f"共收录开放许可短音效 **{len(audio_manifest)}** 段（48 kbps 单声道 MP3，均裁切至 5 秒以内）。",
+                "",
+                "| 编号 | 词条 | 本地音频 | 时长 | 许可证 | 作者 / 来源 | 原音频页面 |",
+                "|---|---|---|---:|---|---|---|",
+            ]
+        )
+        for eid, arec in audio_manifest.items():
+            ent = by_id.get(eid)
+            if not ent:
+                continue
+            author = arec["author"].replace("|", "／")
+            lic = arec["license"].replace("|", "／")
+            title = arec["commons_file"].replace("|", "／")
+            lines.append(
+                f"| {ent['code']} | {ent['name']}（{ent['en']}） | `{arec['file']}` | {arec['duration_s']}s | {lic} | {author} | [{title}]({arec['source_url']}) |"
+            )
+        lines.append("")
     CREDITS_PATH.write_text("\n".join(lines), encoding="utf-8")
 
 

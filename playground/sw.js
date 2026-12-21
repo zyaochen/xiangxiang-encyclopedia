@@ -1,5 +1,5 @@
-/* Offline-first Service Worker for 想想的自然博物馆 */
-const CACHE_NAME = "xiangxiang-encyclopedia-v1";
+/* Offline-first Service Worker v2 for 想想的自然博物馆 */
+const CACHE_NAME = "xiangxiang-encyclopedia-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -29,8 +29,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for photos & SVGs; network-first fallback to cache for HTML/JS/CSS
-  const isMedia = url.pathname.includes("/assets/photos/") || url.pathname.includes("/assets/svg/");
+  const isMedia =
+    url.pathname.includes("/assets/photos/") ||
+    url.pathname.includes("/assets/svg/") ||
+    url.pathname.includes("/assets/audio/");
+
   if (isMedia) {
     event.respondWith(
       caches.match(req).then((cached) => {

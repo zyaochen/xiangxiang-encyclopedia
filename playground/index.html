@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>想想的自然博物馆 · 3–6 岁实拍+手绘大百科游乐场</title>
-  <meta name="description" content="献给想想妈妈和想想的零广告离线自然博物馆：195 个实拍动植物与万物词条 · 想想比身高尺 · 24 对易混翻翻卡 · 语音朗读 · 探险护照 · A4 无屏寻宝打印。">
+  <title>想想的自然博物馆 · 3–6 岁实拍+手绘+有声大百科</title>
+  <meta name="description" content="献给想想妈妈和想想的零广告离线自然博物馆：240 个实拍+手绘动植物与万物词条 · 34 段真实自然音效 · 恐龙彩色复原 · 睡前熄屏电台 · 生态拼图 · 探险家护照 · A4 纪念墙打印。">
   <meta name="theme-color" content="#1F6E4A">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./style.css">
@@ -18,13 +18,39 @@
           <a class="back-link" href="https://zyaochen.github.io/xiangxiang-3to6/">📚 姐妹馆：想想的 3–6 岁成长手账</a>
         </div>
         <h1>🌿 想想的自然博物馆</h1>
-        <p class="subtitle">195 个实拍+手绘万物词条 · 24 对易混对照 · 离线语音朗读 · 零广告纯本机隐私存储</p>
+        <p class="subtitle">240 个实拍+手绘词条 · 34 段真实自然声音 · 恐龙彩色复原 · 零广告纯本机隐私存储</p>
       </div>
       <div class="topbar-actions">
-        <button id="btn-random" class="coral-btn" type="button">🎲 睡前随机抽 1 张</button>
-        <button id="btn-night" class="pill-btn" type="button">🌙 夜间护眼</button>
+        <button id="btn-offline-pack" class="primary-btn" type="button">📥 下载离线包（8MB）</button>
+        <button id="btn-radio-toggle" class="pill-btn" type="button">📻 睡前电台</button>
+        <button id="btn-random" class="coral-btn" type="button">🎲 随机抽 1 张</button>
+        <button id="btn-sfx" class="pill-btn" type="button">🔔 音效：开</button>
+        <button id="btn-night" class="pill-btn" type="button">🌙 夜间</button>
       </div>
     </header>
+
+    <!-- Bedtime Screen-Free Radio Bar -->
+    <section id="radio-bar" class="radio-bar" aria-label="睡前 1 分钟熄屏电台">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
+        <strong>📻 睡前熄屏听百科：</strong>
+        <select id="radio-topic" class="pill-btn">
+          <option value="all">全部随机</option>
+          <option value="动物王国">动物王国</option>
+          <option value="植物与菌类花园">植物与菌类</option>
+          <option value="天气、四季与地球">天气与地球</option>
+          <option value="星空与宇宙">星空与宇宙</option>
+          <option value="人体小工厂">人体小工厂</option>
+          <option value="身边的交通与机械">交通与机械</option>
+        </select>
+        <select id="radio-count" class="pill-btn">
+          <option value="3">连播 3 条（约 2 分钟）</option>
+          <option value="5">连播 5 条（约 3 分钟）</option>
+        </select>
+        <button id="btn-radio-start" class="primary-btn" type="button">▶ 开始温柔连播</button>
+        <button id="btn-radio-stop" class="pill-btn" type="button">⏹ 停止</button>
+      </div>
+      <div id="radio-status" style="font-size:0.84rem;font-weight:700;color:var(--purple);">关掉屏幕放枕边，用当前年龄段温柔连播科普，播完自动说晚安。</div>
+    </section>
 
     <section class="kid-bar" aria-label="想想的专属设置">
       <div class="kid-bar-group">
@@ -42,9 +68,10 @@
     </section>
 
     <nav class="tab-bar" role="tablist" aria-label="博物馆功能切换">
-      <button class="tab-btn active" data-tab="explore" type="button">🔍 图鉴大厅（195）</button>
+      <button class="tab-btn active" data-tab="explore" type="button">🔍 图鉴大厅（240）</button>
       <button class="tab-btn" data-tab="ruler" type="button">📏 和想想比身高</button>
       <button class="tab-btn" data-tab="lookalikes" type="button">👀 易混翻翻卡（24）</button>
+      <button class="tab-btn" data-tab="ecosystem" type="button">🧩 生态拼图（6）</button>
       <button class="tab-btn" data-tab="quiz" type="button">🎯 猜猜我是谁</button>
       <button class="tab-btn" data-tab="passport" type="button">🏅 探险家护照</button>
       <button class="tab-btn" data-tab="print" type="button">🖨️ A4 无屏打印</button>
@@ -52,6 +79,14 @@
 
     <!-- TAB 1: EXPLORE -->
     <section id="panel-explore" class="panel active">
+      <div class="season-radar" id="season-radar">
+        <div>
+          <strong id="season-radar-title">🌿 当季自然雷达</strong>
+          <span id="season-radar-desc" style="font-size:0.82rem;color:var(--muted);margin-left:0.4rem;"></span>
+        </div>
+        <div id="season-chips" style="display:flex;flex-wrap:wrap;gap:0.35rem;"></div>
+      </div>
+
       <div class="filter-box">
         <div class="filter-row">
           <span class="filter-label">去哪逛：</span>
@@ -66,7 +101,8 @@
           <div id="trait-chips" style="display:flex;flex-wrap:wrap;gap:0.38rem;"></div>
         </div>
         <div class="filter-row">
-          <input id="search-input" class="search-input" type="search" placeholder="搜名称、拼音、英文或关键词（比如：熊猫、吃根、恐龙、有毒、月亮…）">
+          <input id="search-input" class="search-input" type="search" placeholder="搜名称、拼音、英文或关键词（比如：熊猫、雪豹、吃根、恐龙、有毒、月亮…）">
+          <button id="btn-audio-only" class="pill-btn" type="button">🔊 只看有真声音（34）</button>
           <button id="btn-reset-filter" class="pill-btn" type="button">重置筛选</button>
         </div>
       </div>
@@ -109,14 +145,25 @@
       <div id="lk-grid" class="lk-grid"></div>
     </section>
 
-    <!-- TAB 4: QUIZ -->
+    <!-- TAB 4: ECOSYSTEM PUZZLE -->
+    <section id="panel-ecosystem" class="panel">
+      <div class="filter-box">
+        <div class="filter-row">
+          <span class="filter-label">选一关玩：</span>
+          <div id="eco-level-chips" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+        </div>
+      </div>
+      <div class="game-card" style="max-width:860px;" id="eco-stage"></div>
+    </section>
+
+    <!-- TAB 5: QUIZ -->
     <section id="panel-quiz" class="panel">
       <div class="game-card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
           <h2 style="margin:0;font-size:1.2rem;">🎯 听线索 · 猜猜我是谁</h2>
           <div style="display:flex;gap:0.45rem;align-items:center;">
             <select id="quiz-scope" class="pill-btn">
-              <option value="all">全部 195 万物</option>
+              <option value="all">全部 240 万物</option>
               <option value="动物王国">动物王国</option>
               <option value="植物与菌类花园">植物与菌类花园</option>
               <option value="天气、四季与地球">天气与地球</option>
@@ -135,18 +182,18 @@
       </div>
     </section>
 
-    <!-- TAB 5: PASSPORT -->
+    <!-- TAB 6: PASSPORT -->
     <section id="panel-passport" class="panel">
       <div class="filter-box">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.7rem;">
           <div>
             <h2 style="margin:0;font-size:1.2rem;">🏅 想想的自然探险家护照</h2>
-            <p style="margin:0.25rem 0 0;font-size:0.84rem;color:var(--muted);">出门在动物园、公园、菜市场亲眼见到就盖章，还能贴上想想拍的照片（全存本机，绝不上传）。</p>
+            <p style="margin:0.25rem 0 0;font-size:0.84rem;color:var(--muted);">出门亲眼见到就盖章，还能贴上想想拍的照片（全存本机，绝不上传；支持连同照片打包导出纪念 JSON）。</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-            <button id="btn-export-passport" class="pill-btn" type="button">💾 导出纪念 JSON</button>
+            <button id="btn-export-passport" class="primary-btn" type="button">💾 导出含照片完整备份</button>
             <label class="pill-btn" style="display:inline-flex;align-items:center;gap:0.25rem;">
-              📂 导入备份
+              📂 导入恢复备份
               <input id="input-import-passport" type="file" accept="application/json" style="display:none;">
             </label>
           </div>
@@ -156,13 +203,15 @@
       <div id="passport-list" class="card-grid"></div>
     </section>
 
-    <!-- TAB 6: A4 PRINT CENTER -->
+    <!-- TAB 7: A4 PRINT CENTER -->
     <section id="panel-print" class="panel">
       <div class="filter-box no-print">
         <div class="filter-row">
           <span class="filter-label">打印样式：</span>
-          <button class="pill-btn active" data-print-mode="bingo" type="button">🗺️ 3×3 实地寻宝 Bingo 卡</button>
-          <button class="pill-btn" data-print-mode="flash" type="button">🃏 9 宫格实拍科普闪卡</button>
+          <button class="pill-btn active" data-print-mode="bingo" type="button">🗺️ 3×3 寻宝 Bingo</button>
+          <button class="pill-btn" data-print-mode="flash" type="button">🃏 9 宫格实拍闪卡</button>
+          <button class="pill-btn" data-print-mode="wall" type="button">🖼️ 想想照片纪念墙</button>
+          <button class="pill-btn" data-print-mode="leaf" type="button">🍂 树叶拓印收集页</button>
         </div>
         <div class="filter-row" id="print-bingo-controls">
           <span class="filter-label">选择场景：</span>
@@ -174,6 +223,9 @@
           <select id="print-flash-volume" class="pill-btn"></select>
           <button id="btn-shuffle-flash" class="pill-btn" type="button">🎲 换一组 9 张</button>
           <button id="btn-do-print-2" class="primary-btn" type="button">🖨️ 一键打印 A4 闪卡</button>
+        </div>
+        <div class="filter-row" id="print-extra-controls" style="display:none;">
+          <button id="btn-do-print-3" class="primary-btn" type="button">🖨️ 一键打印 A4 纪念/拓印页</button>
         </div>
       </div>
       <div id="print-preview" class="print-sheet"></div>
@@ -188,10 +240,12 @@
           <h2 id="modal-title" style="margin:0;font-size:1.35rem;"></h2>
           <div id="modal-sub" style="font-size:0.84rem;color:var(--muted);margin-top:0.15rem;"></div>
         </div>
-        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-          <button id="btn-speak-card" class="primary-btn" type="button">🔊 语音朗读</button>
-          <button id="btn-stop-speak" class="pill-btn" type="button">⏹ 停止</button>
-          <button id="btn-close-modal" class="pill-btn" type="button">✕ 关闭</button>
+        <div style="display:flex;gap:0.42rem;flex-wrap:wrap;">
+          <button id="btn-speak-card" class="primary-btn" type="button">🔊 中文口播</button>
+          <button id="btn-speak-en" class="pill-btn" type="button">🔤 英文慢读</button>
+          <button id="btn-play-real-audio" class="coral-btn" type="button" style="display:none;">🐾 听真实声音</button>
+          <button id="btn-stop-speak" class="pill-btn" type="button">⏹ 停</button>
+          <button id="btn-close-modal" class="pill-btn" type="button">✕</button>
         </div>
       </div>
       <div id="modal-body"></div>

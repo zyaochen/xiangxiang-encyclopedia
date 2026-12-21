@@ -24,5 +24,6 @@ jobs:
       - run: node --check playground/data.js && node --check playground/app.js && node --check playground/sw.js
       - run: python tools/build_figures.py --check
       - run: python tools/fetch_media.py --check
+      - run: python tools/fetch_audio.py --check
       - run: python tools/sync_data.py --check
       - run: python tools/check_book.py --all
