@@ -104,28 +104,28 @@ CHAPTER_META = {
     ),
     "13-earth-weather-seasons.md": (
         "WOND-13",
-        "天气、四季与地球",
+        "地球、星空与身边科学",
         "天气、四季与地球（20 词）",
         "13-water-cycle-weather.svg",
         "为什么雨后会有七色彩虹？露水是从天上掉下来的吗？闪电和雷声谁先发生？地震来了怎么保护自己？20 个自然奇观，把抬头低头看见的地球讲透。",
     ),
     "14-space-universe.md": (
         "WOND-14",
-        "星空与宇宙",
+        "地球、星空与身边科学",
         "星空与宇宙（15 词）",
         "14-solar-system-parade.svg",
         "从发光发热的太阳、借光变胖瘦的月亮，到太阳系八大行星、流星彗星，再到正在地球上方约 400 公里绕飞的中国空间站与宇航员。",
     ),
     "15-body-little-factory.md": (
         "WOND-15",
-        "人体小工厂",
+        "地球、星空与身边科学",
         "身体小工厂（15 词）",
         "15-body-little-factory.svg",
         "每天陪想想跑跳、看世界、吃香喷喷饭菜的身体里，藏着一座 24 小时开工的奇迹工厂。读懂眼睛、20 颗乳牙、心跳、便便之旅和睡眠长高，好习惯自然水到渠成。",
     ),
     "16-machines-transport.md": (
         "WOND-16",
-        "身边的交通与机械",
+        "地球、星空与身边科学",
         "交通与机械（15 词）",
         "16-machines-helpers.svg",
         "消防车、挖掘机、复兴号高铁、大客机、潜艇与风力发电机——把孩子对酷炫大机械的热爱，顺理成章转化为结构观察力与日常出行安全习惯。",
@@ -180,6 +180,22 @@ SEASON_CN = {
 }
 
 
+HIGH_RISK_SAFETY_KEYS = (
+    "有毒",
+    "剧毒",
+    "毒蘑菇",
+    "绝不采",
+    "绝不吃",
+    "绝不直视",
+    "坐电梯",
+    "窒息",
+    "呛噎",
+    "毒蛇",
+    "胡蜂",
+    "水母",
+)
+
+
 def render_entry_block(
     e: dict,
     rec: dict,
@@ -190,49 +206,62 @@ def render_entry_block(
     scene_tags = " · ".join(SCENE_LABELS.get(s, s) for s in e["scenes"])
     trait_tags = " / ".join(e["traits"])
     season_tags = " ".join(SEASON_CN.get(s, s) for s in e.get("seasons", []))
-    clues_md = "\n".join(f"  - {c}" for c in e["clues"])
     q = e["quiz"]
     opts_md = " ｜ ".join(f"{'ABC'[i]}. {opt}" for i, opt in enumerate(q["options"]))
     ans_letter = "ABC"[q["answer"]]
     photo_rel = f"assets/photos/{e['id']}.webp"
     credit = f"实拍图源：{rec['license']} · {rec['author']}"
 
-    extra_media = ""
+    rest_md = ""
     if rest_rec:
-        extra_media += (
+        rest_md = (
             f"\n![{e['name']}博物馆级彩色科学复原画]({rest_rec['file']})\n"
             f"\n*彩色复原画署名：{rest_rec['license']} · {rest_rec['author']}*\n"
         )
-    if audio_rec:
-        extra_media += f"\n- **真实自然声音**：已收录 {audio_rec['duration_s']} 秒开放许可实录音频（在「想想的自然博物馆」详情卡可一键点击播放！）\n"
+
+    sound_note = (
+        f"（🔊 游乐场收录 {audio_rec['duration_s']} 秒实录真声音）" if audio_rec else ""
+    )
+    high_risk = any(k in e["safety"] for k in HIGH_RISK_SAFETY_KEYS)
+    safety_callout = f"\n> ⚠️ **安全红线**：{e['safety']}\n" if high_risk else ""
+
+    ext_lines = [
+        f"- **哇！原来如此**：{e['fact_wow']}",
+        "- **放大镜 3 个特征**：",
+        *[f"    - {c}" for c in e["clues"]],
+        f"- **容易认混的好朋友**：{e['lookalike_hint']}",
+        f"- **出门真能找到吗**：{e['where_to_find']}",
+    ]
+    if not high_risk:
+        ext_lines.append(f"- **安全小提醒**：{e['safety']}")
     if cross:
         parts = []
         for v in cross.get("vocab", []):
-            parts.append(f"英语核心词 `{v['id']} {v['word']}`（{v['meaning']}）")
+            parts.append(f"英语 `{v['id']} {v['word']}`（{v['meaning']}）")
         for h in cross.get("hanzi", []):
-            parts.append(f"象形汉字 `{h['id']}「{h['char']}」`（{h['pictograph']}）")
+            parts.append(f"象形字 `{h['id']}「{h['char']}」`（{h['pictograph']}）")
         if parts:
-            extra_media += f"- **姐妹馆成长手账联动**：{' ｜ '.join(parts)} → [去成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)\n"
+            ext_lines.append(
+                f"- **姐妹馆联动**：{' ｜ '.join(parts)} → [成长手账游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/)"
+            )
+    ext_lines.append(f"- **标签与署名**：{season_tags} ｜ {trait_tags} ｜ *{credit}*")
+    ext_body = "\n".join(f"    {line}" for line in ext_lines)
 
     return f"""## {e["code"]} · {e["name"]}（{e["pinyin"]}）· {e["en"]}
 
 ![{e["name"]}实拍照片（{e["en"]}）]({photo_rel})
-{extra_media}
-> **体型与尺度**：{e["size_label"]} — {e["xiangxiang_compare"]}
-> **去哪遇见**：{scene_tags} ｜ **推荐季节**：{season_tags} ｜ **特征标签**：{trait_tags} ｜ *{credit}*
+{rest_md}
+> **体型尺度**：{e["size_label"]} — {e["xiangxiang_compare"]} ｜ **去哪遇见**：{scene_tags}
+{safety_callout}
+- **3 岁指着看**：{e["age3"]}
+- **4 岁为什么**：{e["age4"]}
+- **5–6 岁小科学家**：{e["age5"]}
+- **声音与模仿**：{e["sound_mimic"]}{sound_note}
 
-- **3 岁「指着看 + 学动作」**：{e["age3"]}
-- **4 岁「神奇为什么」**：{e["age4"]}
-- **5–6 岁「小小科学家」**：{e["age5"]}
-- **声音与模仿**：{e["sound_mimic"]}
-- **放大镜 3 个特征**：
-{clues_md}
-- **哇！原来如此**：{e["fact_wow"]}
-- **容易认混的好朋友**：{e["lookalike_hint"]}
-- **出门真能找到吗**：{e["where_to_find"]}
-- **安全小提醒**：{e["safety"]}
+??? note "📖 给妈妈的延伸 · 特征、易混与安全"
+{ext_body}
 
-??? tip "亲子小问答：{q["q"]}"
+??? tip "🎯 亲子小问答：{q["q"]}"
     选项：{opts_md}
 
     **答案**：**{ans_letter}. {q["options"][q["answer"]]}** — {q["explain"]}
@@ -416,7 +445,7 @@ def build_volume_chapter(
         toc_rows.append(
             f"| {e['code']} | **{e['name']}**（{e['pinyin']}） | {e['en']} | {e['size_label']} | {sc} |"
         )
-    toc_md = "\n".join(toc_rows)
+    toc_md = "\n".join(f"    {row}" for row in toc_rows)
 
     blocks = "\n\n---\n\n".join(
         render_entry_block(
@@ -434,7 +463,7 @@ def build_volume_chapter(
 
 ![{title}手绘科普图解](assets/svg/{svg_name})
 
-## 本卷词条速查表（共 {len(ch_entries)} 词）
+??? info "📋 本卷词条速查表（共 {len(ch_entries)} 词，点此展开）"
 
 {toc_md}
 
