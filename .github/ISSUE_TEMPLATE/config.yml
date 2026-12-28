@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "💡 统一在主仓提内容建议或反馈问题（推荐）"
+    url: https://github.com/zyaochen/xiangxiang/issues/new/choose
+    about: 家长 / 幼师反馈或跨场馆想法建议统一提在主仓 xiangxiang
+  - name: "💬 家长与共建者交流区（GitHub Discussions）"
+    url: https://github.com/zyaochen/xiangxiang/discussions
+    about: 交流陪玩经验、讨论新想法
+  - name: "📖 阅读全系列共建指南（CONTRIBUTING.md）"
+    url: https://github.com/zyaochen/xiangxiang/blob/main/CONTRIBUTING.md
+    about: 查看 7 个仓库分工、SSOT 生成规范与素材版权红线
