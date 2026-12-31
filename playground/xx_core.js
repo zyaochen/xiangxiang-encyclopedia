@@ -1,0 +1,805 @@
+/* ==========================================================================
+   xx_core.js — Shared Family Foundation for Xiangxiang Hub & 6 Museums
+   Byte-identical across xiangxiang/shared/ and all 6 playground/ directories.
+   Features:
+     1. Same-origin shared preferences bus (theme, font, stage, dob, voice, kidFocus)
+     2. Cross-museum cumulative eye-care timer (15-min gentle rest + daily total)
+     3. Kid Focus Mode + Parent Lock (2s long-press or quick math gate)
+     4. Unified Deep Link parser (?tab=&id=&q=&radio=&mode= + #hash)
+     5. Dual-cache Offline Pack downloader (shell + persistent media cache)
+     6. Media Session API helper for lock-screen bedtime audio control
+     7. Cross-museum Family Passport reader & 1-click full backup/restore (LS + 4 IDBs)
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const SHARED_KEY = "xiangxiang_shared_v1";
+  const EYE_KEY = "xiangxiang_eye_v1";
+
+  const DEFAULT_SHARED = {
+    theme: "day", // "day" | "sepia" | "night"
+    font: "md", // "md" | "lg" | "xl"
+    stage: "k1", // "k1" | "k2" | "k3"
+    dob: "2024-06",
+    voiceOn: true,
+    kidFocus: false,
+  };
+
+  const MUSEUM_LS_KEYS = [
+    SHARED_KEY,
+    EYE_KEY,
+    "xiangxiang_hub_pref_v2",
+    "xiangxiang_3to6_profile_v4",
+    "xiangxiang_3to6_comfort_v1",
+    "xiangxiang_encyclopedia_profile_v1",
+    "xiangxiang_atlas_profile_v1",
+    "xiangxiang_art_music_profile_v1",
+    "xiangxiang_culture_time_profile_v1",
+    "xiangxiang_city_life_profile_v1",
+    "xiangxiang_city_life_habits_v1",
+  ];
+
+  const MUSEUM_IDBS = [
+    { name: "xiangxiang_encyclopedia_photos_v1", store: "kid_photos" },
+    { name: "xiangxiang_atlas_photos_v1", store: "kid_photos" },
+    { name: "xiangxiang_art_music_photos_v1", store: "kid_photos" },
+    { name: "xiangxiang_city_life_photos_v1", store: "kid_photos" },
+  ];
+
+  const THEMES = ["day", "sepia", "night"];
+  const FONTS = ["md", "lg", "xl"];
+  const STAGES = ["k1", "k2", "k3"];
+
+  const THEME_LABELS = {
+    day: "☀️ 暖纸",
+    sepia: "📜 暖杏护眼",
+    night: "🌙 柔和暗夜",
+  };
+  const FONT_LABELS = {
+    md: "A 标准字",
+    lg: "A+ 大字",
+    xl: "A++ 特大字",
+  };
+
+  function safeJsonParse(raw, fallback) {
+    try {
+      const v = JSON.parse(raw);
+      return v && typeof v === "object" ? v : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function todayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function stageFromDob(dob) {
+    if (!dob || !/^\d{4}-\d{2}$/.test(dob)) return null;
+    const parts = dob.split("-");
+    const now = new Date();
+    const months =
+      (now.getFullYear() - Number(parts[0])) * 12 + (now.getMonth() + 1 - Number(parts[1]));
+    if (months < 48) return "k1";
+    if (months < 60) return "k2";
+    return "k3";
+  }
+
+  // ---------- 1. Shared Cross-Museum Preferences Bus ----------
+  function bootstrapShared() {
+    let cur = null;
+    try {
+      cur = safeJsonParse(localStorage.getItem(SHARED_KEY), null);
+    } catch (_) {
+      cur = null;
+    }
+    if (cur) {
+      return Object.assign({}, DEFAULT_SHARED, cur);
+    }
+    // One-time gentle migration from legacy Hub / 3to6 prefs if present
+    const migrated = Object.assign({}, DEFAULT_SHARED);
+    try {
+      const hub = safeJsonParse(localStorage.getItem("xiangxiang_hub_pref_v2"), null);
+      if (hub) {
+        if (THEMES.includes(hub.theme)) migrated.theme = hub.theme;
+        if (FONTS.includes(hub.font)) migrated.font = hub.font;
+        if (STAGES.includes(hub.stage)) migrated.stage = hub.stage;
+        if (typeof hub.voiceOn === "boolean") migrated.voiceOn = hub.voiceOn;
+      }
+      const c36 = safeJsonParse(localStorage.getItem("xiangxiang_3to6_comfort_v1"), null);
+      if (c36 && !hub) {
+        if (THEMES.includes(c36.theme)) migrated.theme = c36.theme;
+        if (FONTS.includes(c36.font)) migrated.font = c36.font;
+      }
+      const p36 = safeJsonParse(localStorage.getItem("xiangxiang_3to6_profile_v4"), null);
+      if (p36 && typeof p36.dob === "string" && /^\d{4}-\d{2}$/.test(p36.dob)) {
+        migrated.dob = p36.dob;
+      }
+      localStorage.setItem(SHARED_KEY, JSON.stringify(migrated));
+    } catch (_) {
+      /* ignore storage errors */
+    }
+    return migrated;
+  }
+
+  const listeners = new Set();
+
+  function getShared() {
+    return bootstrapShared();
+  }
+
+  function setShared(patch) {
+    const next = Object.assign({}, getShared(), patch || {});
+    if (!THEMES.includes(next.theme)) next.theme = "day";
+    if (!FONTS.includes(next.font)) next.font = "md";
+    if (!STAGES.includes(next.stage)) next.stage = "k1";
+    try {
+      localStorage.setItem(SHARED_KEY, JSON.stringify(next));
+    } catch (_) {
+      /* ignore */
+    }
+    listeners.forEach((fn) => {
+      try {
+        fn(next);
+      } catch (_) {
+        /* ignore */
+      }
+    });
+    return next;
+  }
+
+  function onSharedChange(fn) {
+    if (typeof fn === "function") listeners.add(fn);
+    return () => listeners.delete(fn);
+  }
+
+  function applyComfort(opts) {
+    const cfg = opts || {};
+    const s = getShared();
+    const body = document.body;
+    if (body) {
+      body.classList.toggle("sepia", s.theme === "sepia");
+      body.classList.toggle("night", s.theme === "night");
+      body.classList.toggle("font-lg", s.font === "lg");
+      body.classList.toggle("font-xl", s.font === "xl");
+      body.classList.toggle("xx-kid-mode", Boolean(s.kidFocus));
+      body.dataset.xxStage = s.stage;
+    }
+    if (cfg.themeBtn) {
+      const labels = cfg.themeLabels || THEME_LABELS;
+      cfg.themeBtn.textContent = labels[s.theme] || labels.day;
+    }
+    if (cfg.fontBtn) {
+      const labels = cfg.fontLabels || FONT_LABELS;
+      cfg.fontBtn.textContent = labels[s.font] || labels.md;
+    }
+    return s;
+  }
+
+  function cycleTheme(opts) {
+    const cur = getShared();
+    const nextTheme = THEMES[(THEMES.indexOf(cur.theme) + 1) % THEMES.length];
+    const s = setShared({ theme: nextTheme });
+    applyComfort(opts);
+    return s.theme;
+  }
+
+  function cycleFont(opts) {
+    const cur = getShared();
+    const nextFont = FONTS[(FONTS.indexOf(cur.font) + 1) % FONTS.length];
+    const s = setShared({ font: nextFont });
+    applyComfort(opts);
+    return s.font;
+  }
+
+  global.addEventListener("storage", (ev) => {
+    if (ev.key === SHARED_KEY) {
+      const next = getShared();
+      applyComfort();
+      listeners.forEach((fn) => {
+        try {
+          fn(next);
+        } catch (_) {
+          /* ignore */
+        }
+      });
+    }
+  });
+
+  // ---------- 2. Cross-Museum Cumulative Eye-Care Screen Timer ----------
+  function readEyeState() {
+    const today = todayKey();
+    const fallback = { date: today, totalSec: 0, sinceBreakSec: 0 };
+    try {
+      const raw = safeJsonParse(localStorage.getItem(EYE_KEY), null);
+      if (!raw || raw.date !== today) return fallback;
+      return {
+        date: today,
+        totalSec: Math.max(0, Number(raw.totalSec) || 0),
+        sinceBreakSec: Math.max(0, Number(raw.sinceBreakSec) || 0),
+      };
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function writeEyeState(st) {
+    try {
+      localStorage.setItem(EYE_KEY, JSON.stringify(st));
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
+  let eyeInterval = null;
+  function startEyeTimer(opts) {
+    if (eyeInterval) return;
+    const cfg = opts || {};
+    const limitSec = Number(cfg.limitSec) || 15 * 60;
+    const tipText =
+      cfg.tip ||
+      "抱想想看看窗外远处 20 秒、喝口温水，或用 A4 打印纸卡 / 睡前熄屏电台离屏玩吧。";
+
+    let pillEl = null;
+    if (cfg.pillContainer) {
+      pillEl = document.createElement("span");
+      pillEl.className = "xx-time-pill";
+      pillEl.title = "今日全六馆累计用屏时长（每满 15 分钟温柔提醒远眺）";
+      cfg.pillContainer.appendChild(pillEl);
+    }
+
+    function updatePill(st) {
+      if (!pillEl) return;
+      const mins = Math.floor(st.totalSec / 60);
+      pillEl.textContent = `👀 今日 ${mins}m`;
+      pillEl.classList.toggle("warn", st.sinceBreakSec >= limitSec);
+    }
+
+    function showBanner(st) {
+      if (document.querySelector(".xx-eye-banner")) return;
+      const totalMins = Math.max(15, Math.round(st.totalSec / 60));
+      const el = document.createElement("div");
+      el.className = "xx-eye-banner";
+      el.setAttribute("role", "status");
+      el.innerHTML =
+        `<span>🌿 <strong>全馆护眼小提醒</strong>：跨馆已连续陪伴 15 分钟（今日累计 ${totalMins} 分钟）！${tipText}</span>` +
+        `<button type="button" class="xx-eye-btn">休息好了，继续</button>`;
+      el.querySelector("button").addEventListener("click", () => {
+        const cur = readEyeState();
+        cur.sinceBreakSec = 0;
+        writeEyeState(cur);
+        updatePill(cur);
+        el.remove();
+      });
+      document.body.appendChild(el);
+    }
+
+    updatePill(readEyeState());
+
+    eyeInterval = global.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      const st = readEyeState();
+      st.totalSec += 10;
+      st.sinceBreakSec += 10;
+      writeEyeState(st);
+      updatePill(st);
+      if (st.sinceBreakSec >= limitSec) {
+        showBanner(st);
+      }
+    }, 10 * 1000);
+  }
+
+  // ---------- 3. Kid Focus Mode + Parent Lock ----------
+  function openParentGate(onUnlock) {
+    if (document.querySelector(".xx-gate-backdrop")) return;
+    const a = 4 + Math.floor(Math.random() * 6);
+    const b = 3 + Math.floor(Math.random() * 6);
+    const answer = a + b;
+    const bg = document.createElement("div");
+    bg.className = "xx-gate-backdrop";
+    bg.innerHTML = `
+      <div class="xx-gate-dialog" role="dialog" aria-modal="true" aria-label="家长解锁">
+        <h3>🔒 家长解锁 · 退出宝宝专注模式</h3>
+        <p>为防止宝宝误触打印/外部链接，请爸爸妈妈算一题或直接长按右下角按钮 2 秒：</p>
+        <div class="xx-gate-row">
+          <strong style="font-size:1.05rem;white-space:nowrap;">${a} + ${b} =</strong>
+          <input class="xx-gate-input" type="number" inputmode="numeric" placeholder="输入答案" aria-label="算术答案">
+        </div>
+        <div class="xx-gate-err" aria-live="polite"></div>
+        <div class="xx-gate-actions">
+          <button type="button" class="xx-kid-toggle" data-act="cancel">先留在宝宝模式</button>
+          <button type="button" class="xx-eye-btn" data-act="ok" style="font:inherit;font-size:0.84rem;font-weight:800;border:none;border-radius:999px;padding:0.42rem 0.95rem;background:var(--accent,#c85a32);color:#fff;cursor:pointer;">解锁父母区</button>
+        </div>
+      </div>`;
+    const input = bg.querySelector(".xx-gate-input");
+    const err = bg.querySelector(".xx-gate-err");
+    function close() {
+      bg.remove();
+    }
+    function submit() {
+      if (Number(input.value.trim()) === answer) {
+        close();
+        onUnlock();
+      } else {
+        err.textContent = "不对哦，再算一下～";
+        input.focus();
+      }
+    }
+    bg.querySelector('[data-act="cancel"]').addEventListener("click", close);
+    bg.querySelector('[data-act="ok"]').addEventListener("click", submit);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submit();
+      if (e.key === "Escape") close();
+    });
+    bg.addEventListener("click", (e) => {
+      if (e.target === bg) close();
+    });
+    document.body.appendChild(bg);
+    input.focus();
+  }
+
+  function initKidMode(opts) {
+    const cfg = opts || {};
+    const container =
+      cfg.container ||
+      document.querySelector(".topbar-actions") ||
+      document.querySelector(".controls");
+    if (!container || document.getElementById("xx-btn-kid-mode")) return;
+
+    const btn = document.createElement("button");
+    btn.id = "xx-btn-kid-mode";
+    btn.type = "button";
+    btn.className = "xx-kid-toggle";
+    btn.title = "开启后隐藏外部链接、A4 打印和备课区，防宝宝误触";
+
+    function syncBtn() {
+      const on = Boolean(getShared().kidFocus);
+      document.body.classList.toggle("xx-kid-mode", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? "👶 宝宝模式中" : "👶 宝宝模式";
+    }
+
+    function enterKidMode() {
+      setShared({ kidFocus: true });
+      syncBtn();
+      if (typeof cfg.onEnter === "function") cfg.onEnter();
+    }
+
+    function leaveKidMode() {
+      setShared({ kidFocus: false });
+      syncBtn();
+      if (typeof cfg.onExit === "function") cfg.onExit();
+    }
+
+    btn.addEventListener("click", () => {
+      if (getShared().kidFocus) {
+        openParentGate(leaveKidMode);
+      } else {
+        enterKidMode();
+      }
+    });
+    container.appendChild(btn);
+
+    // Floating 2-second hold bar to unlock comfortably on iPad/phone
+    const bar = document.createElement("div");
+    bar.className = "xx-kid-exit-bar";
+    bar.innerHTML =
+      '<button type="button" class="xx-kid-exit-btn"><i class="xx-hold-fill"></i><span>🔒 长按 2 秒 / 点此算术解锁父母区</span></button>';
+    const holdBtn = bar.querySelector("button");
+    const fill = bar.querySelector(".xx-hold-fill");
+    let holdTimer = null;
+    let holdStart = 0;
+    let unlockedByHold = false;
+
+    function clearHold() {
+      if (holdTimer) {
+        global.clearInterval(holdTimer);
+        holdTimer = null;
+      }
+      fill.style.width = "0%";
+    }
+
+    holdBtn.addEventListener("pointerdown", () => {
+      unlockedByHold = false;
+      holdStart = Date.now();
+      clearHold();
+      holdTimer = global.setInterval(() => {
+        const pct = Math.min(100, ((Date.now() - holdStart) / 2000) * 100);
+        fill.style.width = `${pct}%`;
+        if (pct >= 100) {
+          unlockedByHold = true;
+          clearHold();
+          leaveKidMode();
+        }
+      }, 50);
+    });
+    holdBtn.addEventListener("pointerup", clearHold);
+    holdBtn.addEventListener("pointerleave", clearHold);
+    holdBtn.addEventListener("pointercancel", clearHold);
+    holdBtn.addEventListener("click", () => {
+      if (unlockedByHold) {
+        unlockedByHold = false;
+        return;
+      }
+      openParentGate(leaveKidMode);
+    });
+    document.body.appendChild(bar);
+
+    onSharedChange(syncBtn);
+    syncBtn();
+    if (getShared().kidFocus && typeof cfg.onEnter === "function") {
+      cfg.onEnter();
+    }
+  }
+
+  // ---------- 4. Unified Deep Link Parser ----------
+  function parseDeepLink() {
+    const sp = new URLSearchParams(global.location.search || "");
+    const rawHash = (global.location.hash || "").replace(/^#/, "");
+    let hashTab = "";
+    let hashId = "";
+    if (rawHash) {
+      if (rawHash.includes("=")) {
+        const hp = new URLSearchParams(rawHash);
+        hashTab = hp.get("tab") || "";
+        hashId = hp.get("id") || "";
+      } else {
+        hashTab = rawHash;
+      }
+    }
+    return {
+      tab: sp.get("tab") || hashTab || "",
+      id: sp.get("id") || hashId || "",
+      q: sp.get("q") || "",
+      mode: sp.get("mode") || "",
+      radio: sp.get("radio") === "1" || sp.get("tab") === "radio",
+      print: sp.get("tab") === "print" || rawHash === "print",
+    };
+  }
+
+  // ---------- 5. Dual-Cache Offline Pack Downloader ----------
+  async function downloadOfflinePack(opts) {
+    const cfg = opts || {};
+    const btn = cfg.button;
+    if (!("caches" in global)) {
+      if (btn) btn.textContent = "⚠️ 当前环境不支持离线缓存";
+      return { ok: false, count: 0 };
+    }
+    const shellUrls = [...new Set((cfg.shellUrls || []).filter(Boolean))];
+    const mediaUrls = [...new Set((cfg.mediaUrls || []).filter(Boolean))];
+    const total = shellUrls.length + mediaUrls.length;
+    let done = 0;
+    let failed = 0;
+
+    function updateProgress() {
+      if (btn) btn.textContent = `📥 缓存中 ${done}/${total}`;
+    }
+    updateProgress();
+
+    async function cacheList(cacheName, urls, batchSize) {
+      if (!urls.length) return;
+      const cache = await caches.open(cacheName);
+      for (let i = 0; i < urls.length; i += batchSize) {
+        const slice = urls.slice(i, i + batchSize);
+        await Promise.all(
+          slice.map(async (u) => {
+            try {
+              const hit = await cache.match(u);
+              if (!hit) {
+                const res = await fetch(u);
+                if (res.ok) await cache.put(u, res.clone());
+                else failed += 1;
+              }
+            } catch (_) {
+              failed += 1;
+            } finally {
+              done += 1;
+            }
+          })
+        );
+        updateProgress();
+      }
+    }
+
+    try {
+      await cacheList(cfg.shellCacheName, shellUrls, 8);
+      await cacheList(cfg.mediaCacheName, mediaUrls, 10);
+      const okCount = total - failed;
+      if (btn) {
+        btn.textContent =
+          failed > 0
+            ? `✓ 离线就绪（${okCount}/${total} 项）`
+            : `✓ 全馆离线就绪（${okCount} 项）`;
+      }
+      if (typeof cfg.onDone === "function") cfg.onDone({ ok: true, okCount, total, failed });
+      return { ok: true, okCount, total, failed };
+    } catch (err) {
+      if (btn) btn.textContent = "⚠️ 离线缓存中断，点此重试";
+      return { ok: false, error: err };
+    }
+  }
+
+  // ---------- 6. Media Session API Helper ----------
+  function setMediaSession(meta) {
+    if (!("mediaSession" in navigator) || !global.MediaMetadata) return;
+    try {
+      navigator.mediaSession.metadata = new global.MediaMetadata({
+        title: meta.title || "想想的睡前电台",
+        artist: meta.artist || "想想的家庭启蒙馆",
+        album: meta.album || "零广告离线陪伴",
+        artwork: meta.artwork || [],
+      });
+      if (typeof meta.onPlay === "function") {
+        navigator.mediaSession.setActionHandler("play", meta.onPlay);
+      }
+      if (typeof meta.onPause === "function") {
+        navigator.mediaSession.setActionHandler("pause", meta.onPause);
+      }
+      if (typeof meta.onPrev === "function") {
+        navigator.mediaSession.setActionHandler("previoustrack", meta.onPrev);
+      }
+      if (typeof meta.onNext === "function") {
+        navigator.mediaSession.setActionHandler("nexttrack", meta.onNext);
+      }
+    } catch (_) {
+      /* Media Session optional */
+    }
+  }
+
+  // ---------- 7. Cross-Museum Passport Aggregator & Full Backup/Restore ----------
+  function countKeys(obj) {
+    return obj && typeof obj === "object" ? Object.keys(obj).length : 0;
+  }
+
+  function countArr(arr) {
+    return Array.isArray(arr) ? arr.length : 0;
+  }
+
+  function readAllPassports() {
+    const hub = safeJsonParse(localStorage.getItem("xiangxiang_hub_pref_v2"), {});
+    const p36 = safeJsonParse(localStorage.getItem("xiangxiang_3to6_profile_v4"), {});
+    const enc = safeJsonParse(localStorage.getItem("xiangxiang_encyclopedia_profile_v1"), {});
+    const atl = safeJsonParse(localStorage.getItem("xiangxiang_atlas_profile_v1"), {});
+    const art = safeJsonParse(localStorage.getItem("xiangxiang_art_music_profile_v1"), {});
+    const cul = safeJsonParse(localStorage.getItem("xiangxiang_culture_time_profile_v1"), {});
+    const city = safeJsonParse(localStorage.getItem("xiangxiang_city_life_profile_v1"), {});
+    const eye = readEyeState();
+
+    const storiesRead = countArr(p36.storiesRead || p36.readStories);
+    const wordsLearned = countArr(p36.wordsLearned || p36.knownWords);
+    const hanziLearned = countArr(p36.hanziLearned || p36.knownHanzi);
+    const quotes36 = countArr(p36.quotes);
+
+    const encSpotted = countKeys(enc.spotted_entries) + countArr(enc.viewed);
+    const atlVisited = countKeys(atl.visited || atl.visited_places) + countArr(atl.footprints);
+    const artViewed = countKeys(art.favorites) + countArr(art.viewed || art.done_crafts);
+    const culDone = countKeys(cul.learned || cul.visited) + countArr(cul.badges || cul.quiz_done);
+    const cityDone = countKeys(city.visited || city.completed) + countArr(city.rainbows);
+
+    const hubStars = Number(hub.score) || 0;
+    const hubHabits = Object.values(hub.habits || {}).filter(Boolean).length;
+
+    return {
+      todayEyeMin: Math.floor(eye.totalSec / 60),
+      hub: { stars: hubStars, habitsToday: hubHabits },
+      museums: [
+        {
+          id: "3to6",
+          name: "🎠 3–6 岁成长手账",
+          url: "https://zyaochen.github.io/xiangxiang-3to6/playground/",
+          summary: `已讲 ${storiesRead} 篇故事 · ${wordsLearned} 英语词 · ${hanziLearned} 象形字`,
+          count: storiesRead + wordsLearned + hanziLearned + quotes36,
+        },
+        {
+          id: "encyclopedia",
+          name: "🌿 自然万物大百科",
+          url: "https://zyaochen.github.io/xiangxiang-encyclopedia/playground/?tab=passport",
+          summary: `探险打卡 ${encSpotted} 项 · 猜声音 ${Number(enc.quiz_correct) || 0} 题`,
+          count: encSpotted + (Number(enc.quiz_correct) || 0),
+        },
+        {
+          id: "atlas",
+          name: "🌍 世界地图游历馆",
+          url: "https://zyaochen.github.io/xiangxiang-atlas/playground/?tab=passport",
+          summary: `点亮足迹 ${atlVisited} 处 · 问候语 ${countArr(atl.greetings_heard)} 种`,
+          count: atlVisited,
+        },
+        {
+          id: "art-music",
+          name: "🎨 名画与古典乐馆",
+          url: "https://zyaochen.github.io/xiangxiang-art-music/playground/",
+          summary: `欣赏与手作 ${artViewed} 项 · 听辨 ${Number(art.quiz_correct) || 0} 题`,
+          count: artViewed + (Number(art.quiz_correct) || 0),
+        },
+        {
+          id: "culture-time",
+          name: "🏮 中国文化时间馆",
+          url: "https://zyaochen.github.io/xiangxiang-culture-time/playground/",
+          summary: `已探索文化词条 ${culDone} 项`,
+          count: culDone,
+        },
+        {
+          id: "city-life",
+          name: "🏙️ 城市生活社会馆",
+          url: "https://zyaochen.github.io/xiangxiang-city-life/playground/",
+          summary: `社区与彩虹餐盘 ${cityDone} 项`,
+          count: cityDone,
+        },
+      ],
+    };
+  }
+
+  function readIdbStore(dbName, storeName) {
+    return new Promise((resolve) => {
+      if (!("indexedDB" in global)) return resolve({});
+      try {
+        const req = indexedDB.open(dbName);
+        req.onerror = () => resolve({});
+        req.onupgradeneeded = () => {
+          // Do not create empty DBs on export
+        };
+        req.onsuccess = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(storeName)) {
+            db.close();
+            return resolve({});
+          }
+          const tx = db.transaction(storeName, "readonly");
+          const store = tx.objectStore(storeName);
+          const out = {};
+          const cur = store.openCursor();
+          cur.onsuccess = (ev) => {
+            const c = ev.target.result;
+            if (c) {
+              out[String(c.key)] = c.value;
+              c.continue();
+            } else {
+              db.close();
+              resolve(out);
+            }
+          };
+          cur.onerror = () => {
+            db.close();
+            resolve(out);
+          };
+        };
+      } catch (_) {
+        resolve({});
+      }
+    });
+  }
+
+  function writeIdbStore(dbName, storeName, map) {
+    return new Promise((resolve) => {
+      if (!("indexedDB" in global) || !map || !Object.keys(map).length) return resolve(0);
+      try {
+        const req = indexedDB.open(dbName, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(storeName)) {
+            db.createObjectStore(storeName);
+          }
+        };
+        req.onerror = () => resolve(0);
+        req.onsuccess = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(storeName)) {
+            db.close();
+            return resolve(0);
+          }
+          const tx = db.transaction(storeName, "readwrite");
+          const store = tx.objectStore(storeName);
+          const entries = Object.entries(map);
+          entries.forEach(([k, v]) => {
+            try {
+              store.put(v, k);
+            } catch (_) {
+              /* ignore */
+            }
+          });
+          tx.oncomplete = () => {
+            db.close();
+            resolve(entries.length);
+          };
+          tx.onerror = () => {
+            db.close();
+            resolve(0);
+          };
+        };
+      } catch (_) {
+        resolve(0);
+      }
+    });
+  }
+
+  async function exportFamilyBackup() {
+    const ls = {};
+    MUSEUM_LS_KEYS.forEach((k) => {
+      try {
+        const v = localStorage.getItem(k);
+        if (v !== null) ls[k] = v;
+      } catch (_) {
+        /* ignore */
+      }
+    });
+    const photos = {};
+    for (const spec of MUSEUM_IDBS) {
+      const data = await readIdbStore(spec.name, spec.store);
+      if (Object.keys(data).length) photos[spec.name] = data;
+    }
+    const payload = {
+      schema: "xiangxiang-family-backup-v1",
+      exported_at: new Date().toISOString(),
+      origin: global.location.origin,
+      localStorage: ls,
+      indexedDB: photos,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `xiangxiang-family-full-backup-${todayKey()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    return {
+      lsKeys: Object.keys(ls).length,
+      photoCount: Object.values(photos).reduce((acc, m) => acc + Object.keys(m).length, 0),
+    };
+  }
+
+  async function importFamilyBackup(file) {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if (!data || data.schema !== "xiangxiang-family-backup-v1" || !data.localStorage) {
+      throw new Error("不是有效的想想全馆备份文件（xiangxiang-family-backup-v1）");
+    }
+    let lsCount = 0;
+    Object.entries(data.localStorage).forEach(([k, v]) => {
+      if (MUSEUM_LS_KEYS.includes(k) && typeof v === "string") {
+        try {
+          localStorage.setItem(k, v);
+          lsCount += 1;
+        } catch (_) {
+          /* ignore */
+        }
+      }
+    });
+    let photoCount = 0;
+    if (data.indexedDB && typeof data.indexedDB === "object") {
+      for (const spec of MUSEUM_IDBS) {
+        if (data.indexedDB[spec.name]) {
+          photoCount += await writeIdbStore(spec.name, spec.store, data.indexedDB[spec.name]);
+        }
+      }
+    }
+    applyComfort();
+    return { lsCount, photoCount };
+  }
+
+  global.XXCore = {
+    SHARED_KEY,
+    EYE_KEY,
+    THEME_LABELS,
+    FONT_LABELS,
+    getShared,
+    setShared,
+    onSharedChange,
+    stageFromDob,
+    applyComfort,
+    cycleTheme,
+    cycleFont,
+    readEyeState,
+    startEyeTimer,
+    initKidMode,
+    openParentGate,
+    parseDeepLink,
+    downloadOfflinePack,
+    setMediaSession,
+    readAllPassports,
+    exportFamilyBackup,
+    importFamilyBackup,
+  };
+})(window);

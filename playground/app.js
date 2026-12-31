@@ -14,7 +14,28 @@
   const RESTORATION_ASSETS = DATA.restorationAssets || [];
   const BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 
-  const CACHE_NAME = "xiangxiang-encyclopedia-v5";
+  const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v8";
+  const MEDIA_CACHE = "xiangxiang-encyclopedia-media-v1";
+  const CHUNK_FILES = DATA.chunkFiles || [];
+  const loadedChunks = new Set();
+  async function ensureEntryDetail(entry) {
+    if (!entry || entry.age4 !== undefined || !entry.chunk) return entry;
+    if (!loadedChunks.has(entry.chunk)) {
+      try {
+        const res = await fetch(`./chunks/${entry.chunk}`);
+        if (res.ok) {
+          const map = await res.json();
+          Object.entries(map).forEach(([id, extra]) => {
+            if (BY_ID[id]) Object.assign(BY_ID[id], extra);
+          });
+          loadedChunks.add(entry.chunk);
+        }
+      } catch (_) {
+        /* fallback gracefully if offline and chunk not yet cached */
+      }
+    }
+    return entry;
+  }
   const STORAGE_KEY = "xiangxiang_encyclopedia_profile_v1";
   const IDB_NAME = "xiangxiang_encyclopedia_photos_v1";
   const IDB_STORE = "kid_photos";
@@ -321,53 +342,37 @@
   let offlineBusy = false;
   btnOffline.addEventListener("click", async () => {
     if (offlineBusy) return;
-    if (!("caches" in window)) {
-      btnOffline.textContent = "⚠️ 当前环境不支持离线缓存";
-      return;
-    }
     offlineBusy = true;
-    const urls = [
+    const shellUrls = [
       "./",
       "./index.html",
       "./style.css",
-      "./data.js",
+      "./xx_core.css",
+      "./xx_core.js",
+      "./data-lite.js",
       "./app.js",
       "./manifest.json",
       "./icons/icon-192.png",
       "./icons/apple-touch-icon.png",
+    ];
+    const mediaUrls = [
+      ...CHUNK_FILES,
       ...ENTRIES.map((e) => e.photo),
       ...ENTRIES.filter((e) => e.audio).map((e) => e.audio),
       ...SVG_ASSETS,
       ...RESTORATION_ASSETS,
     ];
-    const unique = [...new Set(urls)];
-    let done = 0;
     try {
-      const cache = await caches.open(CACHE_NAME);
-      const batchSize = 8;
-      for (let i = 0; i < unique.length; i += batchSize) {
-        const batch = unique.slice(i, i + batchSize);
-        await Promise.all(
-          batch.map(async (u) => {
-            try {
-              const hit = await cache.match(u);
-              if (!hit) {
-                const res = await fetch(u);
-                if (res.ok) await cache.put(u, res);
-              }
-            } catch {
-              // Skip transient network error for single asset
-            } finally {
-              done += 1;
-            }
-          })
-        );
-        btnOffline.textContent = `📥 缓存中 ${done}/${unique.length}`;
+      if (window.XXCore) {
+        await window.XXCore.downloadOfflinePack({
+          shellCacheName: SHELL_CACHE,
+          mediaCacheName: MEDIA_CACHE,
+          shellUrls,
+          mediaUrls,
+          button: btnOffline,
+          onDone: () => playChime("win"),
+        });
       }
-      playChime("win");
-      btnOffline.textContent = `✓ 全馆离线就绪（${unique.length}项）`;
-    } catch {
-      btnOffline.textContent = "📥 重试下载离线包";
     } finally {
       offlineBusy = false;
     }
@@ -397,7 +402,7 @@
     radioRunning = true;
 
     let idx = 0;
-    function playNext() {
+    async function playNext() {
       if (!radioRunning) return;
       if (idx >= playlist.length) {
         radioRunning = false;
@@ -406,7 +411,18 @@
         return;
       }
       const e = playlist[idx];
+      await ensureEntryDetail(e);
+      if (!radioRunning) return;
       radioStatus.textContent = `📻 正在播第 ${idx + 1}/${playlist.length} 条：${e.name}（${e.en}）`;
+      if (window.XXCore) {
+        window.XXCore.setMediaSession({
+          title: `${e.name}（${e.en}）`,
+          artist: "想想的自然熄屏电台",
+          album: "自然万物大百科",
+          onPause: () => stopAllAudio(),
+          onNext: () => { if (radioRunning) playNext(); },
+        });
+      }
       const script = `第 ${idx + 1} 位自然好朋友：${e.name}。${e[profile.age_band] || e.age3}。哇，原来如此：${e.fact_wow}。`;
       idx += 1;
       speakText(script, "zh-CN", 0.86, () => {
@@ -447,6 +463,7 @@
   const THEMES = ["day", "sepia", "night"];
   const THEME_LABELS = { day: "☀️ 暖纸", sepia: "📜 暖杏护眼", night: "🌙 柔和暗夜" };
   function currentTheme() {
+    if (window.XXCore) return window.XXCore.getShared().theme;
     if (profile.theme_mode && THEMES.includes(profile.theme_mode)) return profile.theme_mode;
     return profile.night_mode ? "night" : "day";
   }
@@ -462,6 +479,7 @@
     profile.theme_mode = next;
     profile.night_mode = next === "night";
     saveProfile();
+    if (window.XXCore) window.XXCore.setShared({ theme: next });
     applyTheme();
   });
   applyTheme();
@@ -470,16 +488,19 @@
   const FONTS = ["md", "lg", "xl"];
   const FONT_LABELS = { md: "A 标准字", lg: "A+ 大字", xl: "A++ 特大字" };
   function applyFont() {
-    const sz = FONTS.includes(profile.font_size) ? profile.font_size : "md";
+    const raw = window.XXCore ? window.XXCore.getShared().font : profile.font_size;
+    const sz = FONTS.includes(raw) ? raw : "md";
     document.body.classList.toggle("font-lg", sz === "lg");
     document.body.classList.toggle("font-xl", sz === "xl");
     if (btnFont) btnFont.textContent = FONT_LABELS[sz];
   }
   if (btnFont) {
     btnFont.addEventListener("click", () => {
-      const idx = FONTS.indexOf(FONTS.includes(profile.font_size) ? profile.font_size : "md");
+      const cur = window.XXCore ? window.XXCore.getShared().font : profile.font_size;
+      const idx = FONTS.indexOf(FONTS.includes(cur) ? cur : "md");
       profile.font_size = FONTS[(idx + 1) % FONTS.length];
       saveProfile();
+      if (window.XXCore) window.XXCore.setShared({ font: profile.font_size });
       applyFont();
     });
   }
@@ -506,22 +527,13 @@
     });
   })();
 
-  // Gentle 15-min 20-20-20 eye-rest reminder
-  (function scheduleEyeRest() {
-    window.setTimeout(function showRest() {
-      if (document.querySelector(".xx-eye-banner")) return;
-      const el = document.createElement("div");
-      el.className = "xx-eye-banner";
-      el.innerHTML =
-        '<span>🌿 <strong>护眼小提醒</strong>：已经逛博物馆 15 分钟啦！抱想想看看窗外远处 20 秒，或切到「📻 睡前熄屏电台」用耳朵听吧。</span>' +
-        '<button type="button" class="pill-btn">休息好了，继续</button>';
-      el.querySelector("button").addEventListener("click", () => {
-        el.remove();
-        scheduleEyeRest();
-      });
-      document.body.appendChild(el);
-    }, 15 * 60 * 1000);
-  })();
+  // Cross-museum cumulative 15-min eye-rest reminder
+  if (window.XXCore) {
+    window.XXCore.startEyeTimer({
+      pillContainer: document.querySelector(".topbar-actions"),
+      tip: "抱想想看看窗外远处 20 秒，或切到「📻 睡前熄屏电台」用耳朵听吧。",
+    });
+  }
 
   const btnSfx = document.getElementById("btn-sfx");
   function applySfx() {
@@ -803,6 +815,7 @@
   async function openDetailModal(entryId, keepMediaMode = false) {
     const e = BY_ID[entryId];
     if (!e) return;
+    await ensureEntryDetail(e);
     state.currentModalId = entryId;
     if (!keepMediaMode) state.modalMediaMode = "photo";
 
@@ -827,17 +840,23 @@
     if (cl && ((cl.vocab && cl.vocab.length) || (cl.hanzi && cl.hanzi.length))) {
       const badges = [
         ...(cl.vocab || []).map(
-          (v) => `<span class="mini-tag" style="background:#fff;">🔤 英语 ${esc(v.id)} · ${esc(v.word)}（${esc(v.meaning)}）</span>`
+          (v) =>
+            `<a class="mini-tag" style="background:#fff;text-decoration:none;color:inherit;" href="https://zyaochen.github.io/xiangxiang-3to6/playground/?tab=words&q=${encodeURIComponent(v.word)}" target="_blank" rel="noopener">🔤 英语 ${esc(v.id)} · ${esc(v.word)}（${esc(v.meaning)}）</a>`
         ),
         ...(cl.hanzi || []).map(
-          (h) => `<span class="mini-tag" style="background:#fff;">🀄 象形字 ${esc(h.id)}「${esc(h.char)}」（${esc(h.pictograph)}）</span>`
+          (h) =>
+            `<a class="mini-tag" style="background:#fff;text-decoration:none;color:inherit;" href="https://zyaochen.github.io/xiangxiang-3to6/playground/?tab=hanzi&q=${encodeURIComponent(h.char)}" target="_blank" rel="noopener">🀄 象形字 ${esc(h.id)}「${esc(h.char)}」（${esc(h.pictograph)}）</a>`
         ),
       ].join(" ");
+      const firstDeep =
+        cl.vocab && cl.vocab.length
+          ? `https://zyaochen.github.io/xiangxiang-3to6/playground/?tab=words&q=${encodeURIComponent(cl.vocab[0].word)}`
+          : `https://zyaochen.github.io/xiangxiang-3to6/playground/?tab=hanzi&q=${encodeURIComponent(cl.hanzi[0].char)}`;
       crossHtml = `
         <div class="cross-box">
-          <strong>📚 姐妹馆《想想的 3–6 岁成长手账》联动：</strong>
+          <strong>📚 姐妹馆《想想的 3–6 岁成长手账》直达联动：</strong>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.4rem 0;">${badges}</div>
-          <a href="https://zyaochen.github.io/xiangxiang-3to6/playground/" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue);">去姐妹馆游乐场练英语词卡与象形字 →</a>
+          <a href="${firstDeep}" target="_blank" rel="noopener" style="font-weight:700;color:var(--blue);">直达姐妹馆对应词卡 / 象形字 →</a>
         </div>`;
     }
 
@@ -1687,7 +1706,22 @@
   renderSeasonRadar();
   buildFilterChips();
   renderExplore();
-  if (window.location.hash === "#print") {
+  if (window.XXCore) {
+    window.XXCore.initKidMode({ container: document.querySelector(".topbar-actions") });
+    const dl = window.XXCore.parseDeepLink();
+    if (dl.tab && document.querySelector(`.tab-btn[data-tab="${dl.tab}"]`)) {
+      switchTab(dl.tab);
+      if (dl.tab === "quiz" && dl.mode === "audio") {
+        setQuizMode("audio");
+      }
+    }
+    if (dl.radio && radioBar) {
+      radioBar.classList.add("open");
+    }
+    if (dl.id && BY_ID[dl.id]) {
+      openDetailModal(dl.id);
+    }
+  } else if (window.location.hash === "#print") {
     switchTab("print");
   } else if (window.location.hash === "#lookalikes") {
     switchTab("lookalikes");

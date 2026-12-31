@@ -20,6 +20,25 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 BOOK_DIR = ROOT / "book"
 PLAYGROUND_DATA_JS = ROOT / "playground" / "data.js"
+PLAYGROUND_DATA_LITE_JS = ROOT / "playground" / "data-lite.js"
+PLAYGROUND_CHUNKS_DIR = ROOT / "playground" / "chunks"
+DETAIL_ONLY_KEYS = frozenset(
+    {
+        "age4",
+        "age5",
+        "lookalike_hint",
+        "where_to_find",
+        "safety",
+        "cross_links",
+        "credit",
+        "source_url",
+        "audio_credit",
+        "restoration_credit",
+        "restoration_url",
+        "wiki_title",
+        "commons_fallback",
+    }
+)
 
 SCENE_LABELS = {
     "zoo": "🦁 动物园",
@@ -557,7 +576,7 @@ def build_ch18(scenes: list[dict], entries: list[dict]) -> str:
 """
 
 
-def build_playground_data_js(
+def build_playground_bundles(
     entries: list[dict],
     lookalikes: list[dict],
     scenes: list[dict],
@@ -566,37 +585,48 @@ def build_playground_data_js(
     cross_links: dict,
     ecosystems: list[dict],
     rest_manifest: dict,
-) -> str:
+) -> tuple[str, str, dict[Path, str]]:
     slim_entries = []
     svg_files = sorted(
         f"../assets/svg/{p.name}"
         for p in (ROOT / "book" / "assets" / "svg").glob("*.svg")
     )
     restoration_files = sorted(f"../{r['file']}" for r in rest_manifest.values())
+    vol_to_slug: dict[str, str] = {}
+    chunks: dict[str, dict[str, dict]] = {}
+    lite_entries = []
+
     for e in entries:
         rec = manifest[e["id"]]
         arec = audio_manifest.get(e["id"])
         rrec = rest_manifest.get(e["id"])
-        slim_entries.append(
-            {
-                **e,
-                "photo": f"../assets/photos/{e['id']}.webp",
-                "credit": f"{rec['license']} · {rec['author']}",
-                "source_url": rec["source_url"],
-                "audio": f"../assets/audio/{e['id']}.mp3" if arec else None,
-                "audio_credit": f"{arec['license']} · {arec['author']}"
-                if arec
-                else None,
-                "restoration_img": f"../{rrec['file']}" if rrec else None,
-                "restoration_credit": f"{rrec['license']} · {rrec['author']}"
-                if rrec
-                else None,
-                "restoration_url": rrec["source_url"] if rrec else None,
-                "cross_links": cross_links.get(e["id"], None),
-            }
-        )
-    payload = {
-        "entries": slim_entries,
+        vol = e.get("volume", "misc")
+        if vol not in vol_to_slug:
+            vol_to_slug[vol] = f"vol-{len(vol_to_slug) + 1}.json"
+        chunk_file = vol_to_slug[vol]
+        full_entry = {
+            **e,
+            "photo": f"../assets/photos/{e['id']}.webp",
+            "credit": f"{rec['license']} · {rec['author']}",
+            "source_url": rec["source_url"],
+            "audio": f"../assets/audio/{e['id']}.mp3" if arec else None,
+            "audio_credit": f"{arec['license']} · {arec['author']}" if arec else None,
+            "restoration_img": f"../{rrec['file']}" if rrec else None,
+            "restoration_credit": f"{rrec['license']} · {rrec['author']}"
+            if rrec
+            else None,
+            "restoration_url": rrec["source_url"] if rrec else None,
+            "cross_links": cross_links.get(e["id"], None),
+            "chunk": chunk_file,
+        }
+        slim_entries.append(full_entry)
+        lite_entry = {k: v for k, v in full_entry.items() if k not in DETAIL_ONLY_KEYS}
+        detail_entry = {k: v for k, v in full_entry.items() if k in DETAIL_ONLY_KEYS}
+        lite_entries.append(lite_entry)
+        chunks.setdefault(chunk_file, {})[e["id"]] = detail_entry
+
+    chunk_files = sorted(chunks.keys())
+    base_payload = {
         "lookalikes": lookalikes,
         "scenes": scenes,
         "ecosystems": ecosystems,
@@ -604,11 +634,30 @@ def build_playground_data_js(
         "svgAssets": svg_files,
         "restorationAssets": restoration_files,
         "audioCount": len(audio_manifest),
+        "chunkFiles": [f"./chunks/{f}" for f in chunk_files],
     }
-    encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    full_encoded = json.dumps(
+        {"entries": slim_entries, **base_payload},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    lite_encoded = json.dumps(
+        {"entries": lite_entries, **base_payload},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    header = "// Auto-generated from data/*.json by tools/sync_data.py — DO NOT edit by hand.\n"
+    chunk_targets = {
+        PLAYGROUND_CHUNKS_DIR / fname: json.dumps(
+            payload, ensure_ascii=False, separators=(",", ":")
+        )
+        + "\n"
+        for fname, payload in sorted(chunks.items())
+    }
     return (
-        "// Auto-generated from data/*.json by tools/sync_data.py — DO NOT edit by hand.\n"
-        f"window.ENCYCLOPEDIA_DATA = {encoded};\n"
+        f"{header}window.ENCYCLOPEDIA_DATA = {full_encoded};\n",
+        f"{header}window.ENCYCLOPEDIA_DATA = {lite_encoded};\n",
+        chunk_targets,
     )
 
 
@@ -635,22 +684,25 @@ def main() -> int:
     for e in entries:
         by_ch.setdefault(e["chapter"], []).append(e)
 
+    full_js, lite_js, chunk_targets = build_playground_bundles(
+        entries,
+        lookalikes,
+        scenes,
+        manifest,
+        audio_manifest,
+        cross_links,
+        ecosystems,
+        rest_manifest,
+    )
     targets: dict[Path, str] = {
         BOOK_DIR / "README.md": build_readme(entries, lookalikes, scenes),
         BOOK_DIR / "01-how-to-use-with-kids.md": build_ch01(),
         BOOK_DIR / "02-safety-nature-redlines.md": build_ch02(entries),
         BOOK_DIR / "17-lookalikes-24-pairs.md": build_ch17(lookalikes, entries),
         BOOK_DIR / "18-field-trips-and-print-kit.md": build_ch18(scenes, entries),
-        PLAYGROUND_DATA_JS: build_playground_data_js(
-            entries,
-            lookalikes,
-            scenes,
-            manifest,
-            audio_manifest,
-            cross_links,
-            ecosystems,
-            rest_manifest,
-        ),
+        PLAYGROUND_DATA_JS: full_js,
+        PLAYGROUND_DATA_LITE_JS: lite_js,
+        **chunk_targets,
     }
     for ch in CHAPTER_META:
         targets[BOOK_DIR / ch] = build_volume_chapter(
