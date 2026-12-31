@@ -1,7 +1,8 @@
 /* ==========================================================================
    xx_core.css — Shared Family Foundation for Xiangxiang Hub & 6 Museums
    Byte-identical across xiangxiang/shared/ and all 6 playground/ directories.
-   Zero external dependencies; warm, anxiety-free, preschooler-safe UX.
+   Includes: minimalist 1-row topbar + ⚙️ parent drawer, compact tab overflow,
+   Kid Focus Mode + Parent Lock, cross-museum eye-care banner & blackout curtain.
    ========================================================================== */
 
 /* Cross-museum eye-care reminder banner */
@@ -11,7 +12,7 @@
   bottom: 1rem;
   transform: translateX(-50%);
   z-index: 9990;
-  max-width: min(640px, calc(100vw - 1.5rem));
+  max-width: min(620px, calc(100vw - 1.5rem));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -39,14 +40,14 @@
   white-space: nowrap;
 }
 
-/* Global screen-time pill in topbar */
+/* Global screen-time pill (lives inside ⚙️ drawer or Hub controls) */
 .xx-time-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.28rem 0.65rem;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
   background: var(--surface-soft, #f4ecdd);
   color: var(--muted, #6c5a49);
@@ -59,20 +60,204 @@
   border-color: #f59e0b;
 }
 
-/* Kid Focus Mode (宝宝专注模式) */
-.xx-kid-toggle {
+/* ==========================================================================
+   Minimalist Museum Chrome (collapses 4-layer clutter into 1 calm row + ⚙️ drawer)
+   ========================================================================== */
+body.xx-minimal .topbar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.6rem !important;
+  padding: 0.55rem 0.85rem !important;
+  margin-bottom: 0.85rem !important;
+  background: var(--surface, #fffdf8) !important;
+  border: 1.5px solid var(--line, #e6dac6) !important;
+  border-radius: 16px !important;
+}
+body.xx-minimal .topbar .back-links,
+body.xx-minimal .topbar .back-link,
+body.xx-minimal .topbar .subtitle {
+  display: none !important;
+}
+body.xx-minimal .topbar h1 {
+  font-size: 1.08rem !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.xx-minimal .topbar .brand,
+body.xx-minimal .topbar > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+.xx-home-back {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink, #2f261e);
+  background: var(--surface-soft, #f4ecdd);
+  border: 1px solid var(--line, #e6dac6);
+  border-radius: 999px;
+  padding: 0.34rem 0.72rem;
+  text-decoration: none !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.xx-home-back:hover { border-color: var(--accent, #c85a32); }
+
+body.xx-minimal .topbar-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.xx-gear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 800;
-  padding: 0.36rem 0.8rem;
+  padding: 0.36rem 0.78rem;
   border-radius: 999px;
   border: 1.5px solid var(--line, #e6dac6);
   background: var(--surface-soft, #f4ecdd);
   color: var(--ink, #2f261e);
   cursor: pointer;
+  white-space: nowrap;
+}
+.xx-gear-btn:hover { border-color: var(--accent, #c85a32); }
+
+/* Slide-down ⚙️ Parent & Settings Drawer */
+.xx-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9960;
+  background: rgba(20, 16, 12, 0.36);
+  display: none;
+  justify-content: flex-end;
+  padding: 0.75rem;
+}
+.xx-drawer-backdrop.open { display: flex; }
+.xx-drawer {
+  width: min(360px, 100%);
+  max-height: calc(100vh - 1.5rem);
+  overflow-y: auto;
+  background: var(--surface, #fffdf8);
+  color: var(--ink, #2f261e);
+  border: 1.5px solid var(--line, #e6dac6);
+  border-radius: 20px;
+  padding: 1.1rem 1.15rem;
+  box-shadow: 0 18px 46px rgba(20, 16, 12, 0.24);
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.xx-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line, #e6dac6);
+}
+.xx-drawer-head strong { font-size: 0.96rem; }
+.xx-drawer-sec-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muted, #6c5a49);
+  margin: 0 0 0.45rem;
+  letter-spacing: 0.03em;
+}
+.xx-drawer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+.xx-drawer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.xx-drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.52rem 0.68rem;
+  border-radius: 12px;
+  border: 1px solid var(--line, #e6dac6);
+  background: var(--surface-soft, #f4ecdd);
+  color: var(--ink, #2f261e);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+.xx-drawer-link:hover { border-color: var(--accent, #c85a32); }
+
+/* Compact Tab Overflow ("⋯ 更多") */
+.xx-tab-hidden { display: none !important; }
+.xx-more-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.xx-more-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 9920;
+  min-width: 185px;
+  padding: 0.45rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--line, #e6dac6);
+  background: var(--surface, #fffdf8);
+  box-shadow: 0 12px 30px rgba(20, 16, 12, 0.18);
+  display: none;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.xx-more-menu.open { display: flex; }
+.xx-more-menu .tab-btn {
+  width: 100% !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  display: flex !important;
+}
+
+/* Hide redundant tonight-strip in minimal mode to keep first screen clean */
+body.xx-minimal #tonight-strip,
+body.xx-minimal #tonight-story-strip {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Kid Focus Mode (宝宝专注模式)
+   ========================================================================== */
+.xx-kid-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line, #e6dac6);
+  background: var(--surface-soft, #f4ecdd);
+  color: var(--ink, #2f261e);
+  cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 .xx-kid-toggle:hover {
@@ -85,8 +270,10 @@ body.xx-kid-mode .xx-kid-toggle {
   color: #fff;
 }
 
-/* Elements hidden while child is holding the iPad/phone */
 body.xx-kid-mode .xx-parent-only,
+body.xx-kid-mode .xx-home-back,
+body.xx-kid-mode .xx-gear-btn,
+body.xx-kid-mode .xx-more-wrap,
 body.xx-kid-mode .back-link,
 body.xx-kid-mode .sister-nav,
 body.xx-kid-mode .topbar-links,
@@ -98,7 +285,6 @@ body.xx-kid-mode [data-tab="passport"] {
   display: none !important;
 }
 
-/* Slightly roomier tap targets for 3–6yo fingers in Kid Focus Mode */
 body.xx-kid-mode .tab-btn,
 body.xx-kid-mode .choice-btn,
 body.xx-kid-mode .primary-btn,
@@ -106,7 +292,6 @@ body.xx-kid-mode .pill-btn {
   min-height: 44px;
 }
 
-/* Floating exit pill in Kid Focus Mode (2-second long-press or parent math gate) */
 .xx-kid-exit-bar {
   position: fixed;
   right: 0.9rem;
@@ -167,20 +352,9 @@ body.xx-kid-mode .xx-kid-exit-bar {
   padding: 1.35rem 1.4rem;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25);
 }
-.xx-gate-dialog h3 {
-  font-size: 1.05rem;
-  margin: 0 0 0.45rem;
-}
-.xx-gate-dialog p {
-  font-size: 0.86rem;
-  color: var(--muted, #6c5a49);
-  margin: 0 0 0.85rem;
-}
-.xx-gate-row {
-  display: flex;
-  gap: 0.55rem;
-  align-items: center;
-}
+.xx-gate-dialog h3 { font-size: 1.05rem; margin: 0 0 0.45rem; }
+.xx-gate-dialog p { font-size: 0.86rem; color: var(--muted, #6c5a49); margin: 0 0 0.85rem; }
+.xx-gate-row { display: flex; gap: 0.55rem; align-items: center; }
 .xx-gate-input {
   flex: 1;
   min-width: 0;
@@ -193,18 +367,8 @@ body.xx-kid-mode .xx-kid-exit-bar {
   background: var(--bg, #faf6ee);
   color: var(--ink, #2f261e);
 }
-.xx-gate-err {
-  font-size: 0.8rem;
-  color: #c2410c;
-  margin-top: 0.5rem;
-  min-height: 1.1rem;
-}
-.xx-gate-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
+.xx-gate-err { font-size: 0.8rem; color: #c2410c; margin-top: 0.5rem; min-height: 1.1rem; }
+.xx-gate-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
 
 /* Full-screen dark eye-rest screen-off curtain (used by Bedtime Radio) */
 .xx-blackout {
@@ -223,15 +387,8 @@ body.xx-kid-mode .xx-kid-exit-bar {
   user-select: none;
 }
 .xx-blackout.open { display: flex; }
-.xx-blackout .xx-bo-title {
-  font-size: 1.1rem;
-  color: #b7aa98;
-  font-weight: 700;
-}
-.xx-blackout .xx-bo-sub {
-  font-size: 0.88rem;
-  color: #70675c;
-}
+.xx-blackout .xx-bo-title { font-size: 1.1rem; color: #b7aa98; font-weight: 700; }
+.xx-blackout .xx-bo-sub { font-size: 0.88rem; color: #70675c; }
 .xx-blackout .xx-bo-btn {
   margin-top: 0.6rem;
   font: inherit;
@@ -249,7 +406,10 @@ body.xx-kid-mode .xx-kid-exit-bar {
   .xx-kid-exit-bar,
   .xx-gate-backdrop,
   .xx-blackout,
+  .xx-drawer-backdrop,
   .xx-kid-toggle,
+  .xx-gear-btn,
+  .xx-home-back,
   .xx-time-pill {
     display: none !important;
   }
