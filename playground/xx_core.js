@@ -779,6 +779,125 @@
     return { lsCount, photoCount };
   }
 
+  // ---------- 8. Minimalist Museum Chrome (1-Row Topbar + ⚙️ Drawer + Tab Overflow) ----------
+  const ALL_MUSEUMS = [
+    { slug: "3to6", label: "📖 睡前故事 & 词卡", url: "https://zyaochen.github.io/xiangxiang-3to6/" },
+    { slug: "encyclopedia", label: "🐾 听声猜动物 & 自然", url: "https://zyaochen.github.io/xiangxiang-encyclopedia/" },
+    { slug: "atlas", label: "🌍 世界地图 & 小钟", url: "https://zyaochen.github.io/xiangxiang-atlas/" },
+    { slug: "art-music", label: "🎨 名画、古典乐 & 调色", url: "https://zyaochen.github.io/xiangxiang-art-music/" },
+    { slug: "culture-time", label: "🏮 中国节日 & 成语故事", url: "https://zyaochen.github.io/xiangxiang-culture-time/" },
+    { slug: "city-life", label: "🏙️ 小小商店 & 社区生活", url: "https://zyaochen.github.io/xiangxiang-city-life/" },
+  ];
+
+  function initMinimalChrome(opts) {
+    const cfg = opts || {};
+    document.body.classList.add("xx-minimal");
+
+    const topbar = document.querySelector(".topbar");
+    const actions = document.querySelector(".topbar-actions");
+    const brandWrap = topbar ? topbar.querySelector(".brand") || topbar.firstElementChild : null;
+
+    if (brandWrap && !brandWrap.querySelector(".xx-home-back")) {
+      const back = document.createElement("a");
+      back.className = "xx-home-back";
+      back.href = cfg.homeUrl || "https://zyaochen.github.io/xiangxiang/";
+      back.textContent = "← 首页";
+      brandWrap.insertBefore(back, brandWrap.firstChild);
+    }
+
+    // Build slide-down ⚙️ Settings & Parent Drawer
+    const backdrop = document.createElement("div");
+    backdrop.className = "xx-drawer-backdrop";
+    const notesUrl = cfg.notesUrl || (global.XX_ROOT_MODE ? "./notes/" : "../");
+    const otherLinks = ALL_MUSEUMS.filter((m) => m.slug !== cfg.slug)
+      .map((m) => `<a class="xx-drawer-link" href="${m.url}">${m.label}</a>`)
+      .join("");
+
+    backdrop.innerHTML = `
+      <div class="xx-drawer" role="dialog" aria-modal="true" aria-label="设置与家长区">
+        <div class="xx-drawer-head">
+          <strong>⚙️ 设置与家长工具</strong>
+          <button type="button" class="xx-gear-btn" data-xx-close>✕ 关闭</button>
+        </div>
+        <div>
+          <p class="xx-drawer-sec-title">护眼、音效与离线</p>
+          <div class="xx-drawer-row" id="xx-drawer-controls"></div>
+        </div>
+        <div>
+          <p class="xx-drawer-sec-title">父母速查与打印</p>
+          <div class="xx-drawer-links">
+            <a class="xx-drawer-link" href="${notesUrl}">📖 父母速查手册</a>
+            <a class="xx-drawer-link" href="https://zyaochen.github.io/xiangxiang/library.html#family-passport">🛂 全馆护照与备份</a>
+          </div>
+        </div>
+        <div>
+          <p class="xx-drawer-sec-title">去逛其他主题</p>
+          <div class="xx-drawer-links">${otherLinks}</div>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+
+    const drawerControls = backdrop.querySelector("#xx-drawer-controls");
+    if (actions && drawerControls) {
+      // Move secondary/parent buttons into the ⚙️ drawer while preserving all event listeners
+      Array.from(actions.children).forEach((child) => {
+        if (child.id === "xx-btn-kid-mode") return;
+        drawerControls.appendChild(child);
+      });
+      const gearBtn = document.createElement("button");
+      gearBtn.type = "button";
+      gearBtn.className = "xx-gear-btn";
+      gearBtn.id = "xx-btn-gear";
+      gearBtn.textContent = "⚙️ 更多";
+      gearBtn.addEventListener("click", () => backdrop.classList.add("open"));
+      actions.appendChild(gearBtn);
+    }
+
+    const closeDrawer = () => backdrop.classList.remove("open");
+    backdrop.querySelector("[data-xx-close]").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", (ev) => {
+      if (ev.target === backdrop) closeDrawer();
+    });
+
+    // Trim overcrowded 7–10 Tab bar down to 3–4 Primary Play Tabs + "⋯ 更多" popover
+    const primaryTabs = Array.isArray(cfg.primaryTabs) ? cfg.primaryTabs : [];
+    const tabBar = document.querySelector(".tab-bar") || document.querySelector('[role="tablist"]');
+    if (tabBar && primaryTabs.length) {
+      const allTabs = Array.from(tabBar.querySelectorAll(".tab-btn[data-tab]"));
+      const overflowTabs = allTabs.filter((b) => !primaryTabs.includes(b.dataset.tab));
+      if (overflowTabs.length) {
+        const moreWrap = document.createElement("div");
+        moreWrap.className = "xx-more-wrap";
+        const moreBtn = document.createElement("button");
+        moreBtn.type = "button";
+        moreBtn.className = "tab-btn";
+        moreBtn.textContent = "⋯ 更多";
+        const menu = document.createElement("div");
+        menu.className = "xx-more-menu";
+        overflowTabs.forEach((btn) => {
+          btn.addEventListener("click", () => menu.classList.remove("open"));
+          menu.appendChild(btn);
+        });
+        moreBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          menu.classList.toggle("open");
+        });
+        document.addEventListener("click", (ev) => {
+          if (!moreWrap.contains(ev.target)) menu.classList.remove("open");
+        });
+        moreWrap.appendChild(moreBtn);
+        moreWrap.appendChild(menu);
+        tabBar.appendChild(moreWrap);
+      }
+    }
+
+    // If no deep link requested a specific tab, land on a clean play tab instead of parent radar
+    if (cfg.defaultTab && !parseDeepLink().tab) {
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${cfg.defaultTab}"]`);
+      if (targetBtn) targetBtn.click();
+    }
+  }
+
   global.XXCore = {
     SHARED_KEY,
     EYE_KEY,
@@ -801,5 +920,6 @@
     readAllPassports,
     exportFamilyBackup,
     importFamilyBackup,
+    initMinimalChrome,
   };
 })(window);

@@ -14,7 +14,7 @@
   const RESTORATION_ASSETS = DATA.restorationAssets || [];
   const BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 
-  const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v8";
+  const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v9";
   const MEDIA_CACHE = "xiangxiang-encyclopedia-media-v1";
   const CHUNK_FILES = DATA.chunkFiles || [];
   const loadedChunks = new Set();
@@ -1708,6 +1708,7 @@
   renderExplore();
   if (window.XXCore) {
     window.XXCore.initKidMode({ container: document.querySelector(".topbar-actions") });
+    window.XXCore.initMinimalChrome({ slug: "encyclopedia", primaryTabs: ["explore", "quiz", "ruler"] });
     const dl = window.XXCore.parseDeepLink();
     if (dl.tab && document.querySelector(`.tab-btn[data-tab="${dl.tab}"]`)) {
       switchTab(dl.tab);

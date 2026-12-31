@@ -1,6 +1,6 @@
 /* Dual-cache Service Worker for 想想的自然博物馆
    SHELL_CACHE refreshes on deploy; MEDIA_CACHE persists downloaded photos/audio/SVGs/chunks across updates. */
-const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v8";
+const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v9";
 const MEDIA_CACHE = "xiangxiang-encyclopedia-media-v1";
 
 const CORE_ASSETS = [
@@ -54,6 +54,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.includes("/assets/svg/") ||
     url.pathname.includes("/assets/audio/") ||
     url.pathname.includes("/playground/audio/") ||
+    url.pathname.includes("/audio/") ||
+    url.pathname.includes("/chunks/") ||
     url.pathname.includes("/playground/chunks/");
 
   if (isMedia) {
