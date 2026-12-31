@@ -1,0 +1,256 @@
+/* ==========================================================================
+   xx_core.css — Shared Family Foundation for Xiangxiang Hub & 6 Museums
+   Byte-identical across xiangxiang/shared/ and all 6 playground/ directories.
+   Zero external dependencies; warm, anxiety-free, preschooler-safe UX.
+   ========================================================================== */
+
+/* Cross-museum eye-care reminder banner */
+.xx-eye-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 9990;
+  max-width: min(640px, calc(100vw - 1.5rem));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 0.9rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 16px;
+  background: var(--surface, #fffdf8);
+  color: var(--ink, #2f261e);
+  border: 2px solid var(--accent, #c85a32);
+  box-shadow: 0 12px 32px rgba(47, 38, 30, 0.22);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.xx-eye-banner .xx-eye-btn {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  background: var(--accent, #c85a32);
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Global screen-time pill in topbar */
+.xx-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-soft, #f4ecdd);
+  color: var(--muted, #6c5a49);
+  border: 1px solid var(--line, #e6dac6);
+  white-space: nowrap;
+}
+.xx-time-pill.warn {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+/* Kid Focus Mode (宝宝专注模式) */
+.xx-kid-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line, #e6dac6);
+  background: var(--surface-soft, #f4ecdd);
+  color: var(--ink, #2f261e);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.xx-kid-toggle:hover {
+  border-color: var(--accent, #c85a32);
+  transform: translateY(-1px);
+}
+body.xx-kid-mode .xx-kid-toggle {
+  background: var(--ok, #1f6e4a);
+  border-color: var(--ok, #1f6e4a);
+  color: #fff;
+}
+
+/* Elements hidden while child is holding the iPad/phone */
+body.xx-kid-mode .xx-parent-only,
+body.xx-kid-mode .back-link,
+body.xx-kid-mode .sister-nav,
+body.xx-kid-mode .topbar-links,
+body.xx-kid-mode .footer-links,
+body.xx-kid-mode #btn-offline-pack,
+body.xx-kid-mode #btn-print-kit,
+body.xx-kid-mode [data-tab="print"],
+body.xx-kid-mode [data-tab="passport"] {
+  display: none !important;
+}
+
+/* Slightly roomier tap targets for 3–6yo fingers in Kid Focus Mode */
+body.xx-kid-mode .tab-btn,
+body.xx-kid-mode .choice-btn,
+body.xx-kid-mode .primary-btn,
+body.xx-kid-mode .pill-btn {
+  min-height: 44px;
+}
+
+/* Floating exit pill in Kid Focus Mode (2-second long-press or parent math gate) */
+.xx-kid-exit-bar {
+  position: fixed;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 9980;
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+}
+body.xx-kid-mode .xx-kid-exit-bar {
+  display: inline-flex;
+}
+.xx-kid-exit-btn {
+  position: relative;
+  overflow: hidden;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line, #e6dac6);
+  background: color-mix(in srgb, var(--surface, #fffdf8) 92%, transparent);
+  color: var(--muted, #6c5a49);
+  box-shadow: 0 6px 18px rgba(47, 38, 30, 0.16);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.xx-kid-exit-btn .xx-hold-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: color-mix(in srgb, var(--accent, #c85a32) 26%, transparent);
+  pointer-events: none;
+  transition: width 0.05s linear;
+}
+.xx-kid-exit-btn span { position: relative; z-index: 1; }
+
+/* Parent math gate modal */
+.xx-gate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  background: rgba(20, 16, 12, 0.52);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.xx-gate-dialog {
+  width: min(360px, 100%);
+  background: var(--surface, #fffdf8);
+  color: var(--ink, #2f261e);
+  border: 1.5px solid var(--line, #e6dac6);
+  border-radius: 20px;
+  padding: 1.35rem 1.4rem;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25);
+}
+.xx-gate-dialog h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.45rem;
+}
+.xx-gate-dialog p {
+  font-size: 0.86rem;
+  color: var(--muted, #6c5a49);
+  margin: 0 0 0.85rem;
+}
+.xx-gate-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.xx-gate-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--line, #e6dac6);
+  background: var(--bg, #faf6ee);
+  color: var(--ink, #2f261e);
+}
+.xx-gate-err {
+  font-size: 0.8rem;
+  color: #c2410c;
+  margin-top: 0.5rem;
+  min-height: 1.1rem;
+}
+.xx-gate-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Full-screen dark eye-rest screen-off curtain (used by Bedtime Radio) */
+.xx-blackout {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: #050506;
+  color: #8c8276;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 0.9rem;
+  user-select: none;
+}
+.xx-blackout.open { display: flex; }
+.xx-blackout .xx-bo-title {
+  font-size: 1.1rem;
+  color: #b7aa98;
+  font-weight: 700;
+}
+.xx-blackout .xx-bo-sub {
+  font-size: 0.88rem;
+  color: #70675c;
+}
+.xx-blackout .xx-bo-btn {
+  margin-top: 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #302b25;
+  background: #141210;
+  color: #b7aa98;
+  cursor: pointer;
+}
+
+@media print {
+  .xx-eye-banner,
+  .xx-kid-exit-bar,
+  .xx-gate-backdrop,
+  .xx-blackout,
+  .xx-kid-toggle,
+  .xx-time-pill {
+    display: none !important;
+  }
+}
