@@ -14,7 +14,7 @@
   const RESTORATION_ASSETS = DATA.restorationAssets || [];
   const BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 
-  const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v9";
+  const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v10";
   const MEDIA_CACHE = "xiangxiang-encyclopedia-media-v1";
   const CHUNK_FILES = DATA.chunkFiles || [];
   const loadedChunks = new Set();
