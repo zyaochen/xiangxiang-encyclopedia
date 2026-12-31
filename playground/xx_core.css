@@ -571,8 +571,11 @@ body {
 }
 
 @media (max-width: 720px) {
-  body {
+  body:not(.xx-embedded) {
     padding-bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+  body.xx-embedded .xx-bottom-nav {
+    display: none !important;
   }
   .paper-shell,
   .shell,
