@@ -907,45 +907,118 @@
     deferredInstallPrompt = ev;
   });
 
+  function getActiveInstallPrompt() {
+    if (deferredInstallPrompt) return { prompt: deferredInstallPrompt, host: "self" };
+    try {
+      if (global.top && global.top !== global.self && global.top.__xxDeferredInstallPrompt) {
+        return { prompt: global.top.__xxDeferredInstallPrompt, host: "top" };
+      }
+    } catch (_) {
+      /* cross-origin frame */
+    }
+    return null;
+  }
+
   function isStandalonePwa() {
-    return (
-      (global.matchMedia && global.matchMedia("(display-mode: standalone)").matches) ||
-      global.navigator.standalone === true
-    );
+    const checkWin = (w) =>
+      Boolean(
+        (w.matchMedia && w.matchMedia("(display-mode: standalone)").matches) ||
+          (w.navigator && w.navigator.standalone === true)
+      );
+    if (checkWin(global)) return true;
+    try {
+      if (global.top && global.top !== global.self) return checkWin(global.top);
+    } catch (_) {
+      /* cross-origin frame */
+    }
+    return false;
   }
 
   function openInstallGuide() {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.finally(() => {
-        deferredInstallPrompt = null;
+    const active = getActiveInstallPrompt();
+    if (active && active.prompt) {
+      active.prompt.prompt();
+      active.prompt.userChoice.finally(() => {
+        if (active.host === "self") deferredInstallPrompt = null;
+        else {
+          try {
+            global.top.__xxDeferredInstallPrompt = null;
+          } catch (_) {}
+        }
       });
       return;
     }
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    const ua = navigator.userAgent || "";
+    const isIos = /iphone|ipad|ipod/i.test(ua);
+    const isQuarkLike = /quark|ucbrowser|micromessenger|mqqbrowser|baiduboxapp|weibo/i.test(ua);
+    const shareUrl = "https://zyaochen.github.io/xiangxiang/";
+    const guideHtml = isIos
+      ? "1. 点 Safari 底部中间的 <strong>分享按钮 ⬆️</strong><br>2. 往下滑点 <strong>「添加到主屏幕」➕</strong><br>3. 桌面就会出现想想水彩图标，点开全屏无地址栏、离线也能听故事！"
+      : isQuarkLike
+        ? "当前浏览器（夸克 / 微信 / QQ 等）<strong>不支持把网页安装成独立 App</strong>。<br><br><strong>推荐装法（全屏真 App）：</strong><br>1. 点下方「复制链接」，用 <strong>Edge、Chrome 或手机自带系统浏览器</strong> 打开<br>2. 点菜单 ⋮ → <strong>「安装应用 / 添加到主屏幕」</strong><br><br><small>若桌面没出现图标，请在手机「设置 → 应用管理 → 浏览器 → 权限」开启「创建桌面快捷方式」。</small>"
+        : "1. 点浏览器右上角 <strong>菜单 ⋮</strong><br>2. 点 <strong>「安装应用 / 添加到主屏幕」</strong><br>3. 桌面直接生成独立 App 图标，全屏护眼离线畅玩！<br><br><small>若菜单里没有安装选项（如夸克等浏览器），可复制链接改用 <strong>Edge / Chrome / 手机自带浏览器</strong> 打开，并开启「创建桌面快捷方式」权限。</small>";
     const bg = document.createElement("div");
     bg.className = "xx-gate-backdrop";
     bg.innerHTML = `<div class="xx-gate-dialog" role="dialog" aria-modal="true">
       <h3>📲 把「想想启蒙馆」装到手机桌面</h3>
-      <p>${
-        isIos
-          ? "1. 点 Safari 底部中间的 <strong>分享按钮 ⬆️</strong><br>2. 往下滑点 <strong>「添加到主屏幕」➕</strong><br>3. 桌面就会出现想想水彩图标，点开全屏无地址栏、离线也能听故事！"
-          : "1. 点浏览器右上角 <strong>菜单 ⋮</strong><br>2. 点 <strong>「安装应用 / 添加到主屏幕」</strong><br>3. 桌面直接生成独立 App 图标，全屏护眼离线畅玩！"
-      }</p>
+      <p>${guideHtml}</p>
       <div class="xx-gate-actions">
+        ${isIos ? "" : '<button type="button" class="xx-gear-btn" data-xx-inst-copy>📋 复制链接</button>'}
         <button type="button" class="xx-kid-toggle" data-xx-inst-ok>知道啦</button>
       </div>
     </div>`;
     document.body.appendChild(bg);
     const close = () => bg.remove();
+    const copyBtn = bg.querySelector("[data-xx-inst-copy]");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const done = () => {
+          copyBtn.textContent = "✅ 已复制链接";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(done).catch(() => {
+            window.prompt("复制下方链接到 Edge / Chrome / 系统浏览器打开：", shareUrl);
+          });
+        } else {
+          window.prompt("复制下方链接到 Edge / Chrome / 系统浏览器打开：", shareUrl);
+        }
+      });
+    }
     bg.querySelector("[data-xx-inst-ok]").addEventListener("click", close);
     bg.addEventListener("click", (ev) => {
       if (ev.target === bg) close();
     });
   }
 
+  function mountInstallButton() {
+    if (isStandalonePwa()) return;
+    const mount = () => {
+      if (document.getElementById("xx-btn-install-pwa")) return;
+      const box =
+        document.getElementById("xx-drawer-controls") ||
+        document.getElementById("pop-controls") ||
+        document.querySelector(".topbar .controls");
+      if (!box) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "xx-btn-install-pwa";
+      btn.className =
+        box.id === "pop-controls"
+          ? "pill"
+          : box.id === "xx-drawer-controls"
+            ? "xx-gear-btn"
+            : "ctrl-btn";
+      btn.textContent = "📲 安装到手机桌面";
+      btn.addEventListener("click", openInstallGuide);
+      box.appendChild(btn);
+    };
+    setTimeout(mount, 120);
+  }
+
   function initMobileAppShell() {
     if (!document.body) return;
+    // Always wire 1-tap Install button into ⚙️ settings / drawer when not yet standalone
+    mountInstallButton();
     // When running inside single-app shell (xiangxiang/app.html), let outer shell own bottom nav
     if (global.self !== global.top) {
       document.body.classList.add("xx-embedded");
@@ -975,22 +1048,6 @@
       )
       .join("");
     document.body.appendChild(nav);
-
-    // Add 1-tap Install button into ⚙️ parent drawer if present & not yet standalone
-    if (!isStandalonePwa()) {
-      const mountInstall = () => {
-        const box = document.getElementById("xx-drawer-controls");
-        if (!box || document.getElementById("xx-btn-install-pwa")) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.id = "xx-btn-install-pwa";
-        btn.className = "xx-gear-btn";
-        btn.textContent = "📲 安装到手机桌面";
-        btn.addEventListener("click", openInstallGuide);
-        box.appendChild(btn);
-      };
-      setTimeout(mountInstall, 120);
-    }
   }
 
   if (document.readyState === "loading") {
