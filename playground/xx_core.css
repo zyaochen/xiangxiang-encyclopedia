@@ -551,7 +551,121 @@ body.xx-minimal .topbar {
   padding: 0.45rem 0.9rem !important;
 }
 
+/* ==========================================================================
+   Mobile WebApp (PWA) Foundation — Zero Overflow, Safe-Area & Bottom Tab Bar
+   ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.xx-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+  .paper-shell,
+  .shell,
+  .wrap {
+    max-width: 100% !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    overflow-x: clip;
+  }
+  body.xx-minimal .topbar {
+    padding: 0.48rem 0.62rem !important;
+    gap: 0.35rem !important;
+  }
+  body.xx-minimal .topbar h1 {
+    font-size: 0.92rem !important;
+  }
+  .xx-home-back,
+  .xx-kid-toggle,
+  .xx-gear-btn {
+    font-size: 0.74rem !important;
+    padding: 0.32rem 0.56rem !important;
+  }
+  .tab-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 0.35rem !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-bar > * {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  .panel-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .panel-head > div {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Native frosted-glass thumb navigation bar */
+  .xx-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9940;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.15rem;
+    padding: 0.38rem 0.45rem calc(0.42rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--surface, #fffdf8) 90%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line, #e5dac6);
+    box-shadow: 0 -6px 24px rgba(47, 38, 30, 0.08);
+  }
+  body.xx-kid-mode .xx-bottom-nav {
+    display: none !important;
+  }
+  .xx-bnav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12rem;
+    min-height: 44px;
+    border-radius: 12px;
+    text-decoration: none !important;
+    color: var(--muted, #766656);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.1;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .xx-bnav-item .xx-bnav-ico {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+  .xx-bnav-item.active {
+    color: var(--accent, #c85a32);
+    background: var(--accent-soft, #f9ebe4);
+  }
+}
+
 @media print {
+  .xx-bottom-nav,
   .xx-eye-banner,
   .xx-kid-exit-bar,
   .xx-gate-backdrop,
