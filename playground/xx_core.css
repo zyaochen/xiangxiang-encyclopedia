@@ -401,6 +401,156 @@ body.xx-kid-mode .xx-kid-exit-bar {
   cursor: pointer;
 }
 
+/* ==========================================================================
+   Editorial Watercolor Storybook Design System (Shared across Hub & 6 Museums)
+   Warm paper palette, zero harsh tech-blue, bookish serif headings, and
+   single-row horizontal filter rails that keep artwork & play above the fold.
+   ========================================================================== */
+:root {
+  --xx-serif: "Songti SC", "Noto Serif SC", "STSong", "Kaiti SC", Georgia, serif;
+  --xx-en-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Charter, serif;
+  --bg: #faf6ee;
+  --card: #fffdf9;
+  --surface: #f4ede0;
+  --surface-soft: #f4ede0;
+  --ink: #2b231c;
+  --muted: #766656;
+  --border: #e5dac6;
+  --line: #e5dac6;
+  --accent: #c85a32;
+  --accent-soft: #f9ebe4;
+  --blue: #52677d;
+  --blue-soft: #f3ede1;
+  --shadow: rgba(68, 52, 32, 0.06);
+}
+
+body.sepia {
+  --bg: #f1e6d2;
+  --card: #faf2e3;
+  --surface: #e9dcc2;
+  --surface-soft: #e9dcc2;
+  --ink: #382c20;
+  --muted: #6e5c48;
+  --border: #d8c6a6;
+  --line: #d8c6a6;
+  --blue: #5a6b78;
+  --blue-soft: #ebe0cb;
+}
+
+body.night {
+  --bg: #171513;
+  --card: #211e1b;
+  --surface: #2a2521;
+  --surface-soft: #2a2521;
+  --ink: #f1e8da;
+  --muted: #b0a291;
+  --border: #3b342d;
+  --line: #3b342d;
+  --accent: #e58e62;
+  --accent-soft: rgba(229, 142, 98, 0.16);
+  --blue: #9fb4c7;
+  --blue-soft: rgba(159, 180, 199, 0.12);
+}
+
+/* Bookish editorial headings */
+body.xx-minimal .topbar h1,
+.panel-head h2,
+.reader-bar h2 {
+  font-family: var(--xx-serif) !important;
+  letter-spacing: 0.01em;
+}
+.panel-head h2 {
+  font-size: clamp(1.16rem, 2.2vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.38;
+}
+.panel-head p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 66ch;
+}
+
+/* Warm linen secondary buttons (eliminates harsh #2563eb tech-blue clutter) */
+.secondary-btn {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1.25px solid var(--border) !important;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.secondary-btn:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+.secondary-btn.is-active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+/* Calm 1-row horizontal scrollable filter rails instead of 5-row chip walls */
+.chip-row,
+.mood-row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  align-items: center !important;
+  gap: 0.42rem !important;
+  padding: 0.25rem 0.1rem 0.45rem !important;
+  margin-bottom: 0.5rem !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.chip-row::-webkit-scrollbar,
+.mood-row::-webkit-scrollbar {
+  display: none;
+}
+.chip-row > *,
+.mood-row > * {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+.mood-row {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  padding-bottom: 0.65rem !important;
+  margin-bottom: 1rem !important;
+}
+.mood-label {
+  font-size: 0.78rem !important;
+  color: var(--muted) !important;
+  margin-right: 0.15rem;
+}
+.chip,
+.mood-chip {
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  padding: 0.34rem 0.82rem !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+}
+.chip.active,
+.mood-chip.active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+/* Refined calm topbar & tab pills */
+body.xx-minimal .topbar {
+  border-width: 1px !important;
+  box-shadow: 0 4px 16px var(--shadow);
+}
+.tab-btn {
+  border-width: 1px !important;
+  font-size: 0.86rem !important;
+  padding: 0.45rem 0.9rem !important;
+}
+
 @media print {
   .xx-eye-banner,
   .xx-kid-exit-bar,
