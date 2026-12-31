@@ -898,6 +898,101 @@
     }
   }
 
+  /* ---------------------------------------------------------------------- */
+  /* 10. Mobile WebApp (PWA) Shell: Bottom Tab Bar + Install to Home Screen */
+  /* ---------------------------------------------------------------------- */
+  let deferredInstallPrompt = null;
+  global.addEventListener("beforeinstallprompt", (ev) => {
+    ev.preventDefault();
+    deferredInstallPrompt = ev;
+  });
+
+  function isStandalonePwa() {
+    return (
+      (global.matchMedia && global.matchMedia("(display-mode: standalone)").matches) ||
+      global.navigator.standalone === true
+    );
+  }
+
+  function openInstallGuide() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.finally(() => {
+        deferredInstallPrompt = null;
+      });
+      return;
+    }
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    const bg = document.createElement("div");
+    bg.className = "xx-gate-backdrop";
+    bg.innerHTML = `<div class="xx-gate-dialog" role="dialog" aria-modal="true">
+      <h3>📲 把「想想启蒙馆」装到手机桌面</h3>
+      <p>${
+        isIos
+          ? "1. 点 Safari 底部中间的 <strong>分享按钮 ⬆️</strong><br>2. 往下滑点 <strong>「添加到主屏幕」➕</strong><br>3. 桌面就会出现想想水彩图标，点开全屏无地址栏、离线也能听故事！"
+          : "1. 点浏览器右上角 <strong>菜单 ⋮</strong><br>2. 点 <strong>「安装应用 / 添加到主屏幕」</strong><br>3. 桌面直接生成独立 App 图标，全屏护眼离线畅玩！"
+      }</p>
+      <div class="xx-gate-actions">
+        <button type="button" class="xx-kid-toggle" data-xx-inst-ok>知道啦</button>
+      </div>
+    </div>`;
+    document.body.appendChild(bg);
+    const close = () => bg.remove();
+    bg.querySelector("[data-xx-inst-ok]").addEventListener("click", close);
+    bg.addEventListener("click", (ev) => {
+      if (ev.target === bg) close();
+    });
+  }
+
+  function initMobileAppShell() {
+    if (!document.body || document.querySelector(".xx-bottom-nav")) return;
+    const p = location.pathname || "";
+    const isLittle = p.includes("/little");
+    const isLibrary = p.includes("library.html");
+    const is3to6 = p.includes("xiangxiang-3to6") || Boolean(global.STORIES_120);
+    const isHubRoot =
+      !isLibrary && !isLittle && !is3to6 && (/\/xiangxiang\/?(index\.html)?$/.test(p) || Boolean(document.getElementById("bedtime-radio")));
+
+    const nav = document.createElement("nav");
+    nav.className = "xx-bottom-nav";
+    nav.setAttribute("aria-label", "手机底部快捷导航");
+    const items = [
+      { ico: "🏠", lbl: "首页", href: "https://zyaochen.github.io/xiangxiang/", active: isHubRoot },
+      { ico: "🐰", lbl: "小绘本", href: "https://zyaochen.github.io/xiangxiang/little/", active: isLittle },
+      { ico: "🌙", lbl: "故事馆", href: "https://zyaochen.github.io/xiangxiang-3to6/?tab=library", active: is3to6 },
+      { ico: "📚", lbl: "全六馆", href: "https://zyaochen.github.io/xiangxiang/library.html", active: isLibrary || (!isHubRoot && !isLittle && !is3to6) },
+    ];
+    nav.innerHTML = items
+      .map(
+        (it) =>
+          `<a class="xx-bnav-item${it.active ? " active" : ""}" href="${it.href}"><span class="xx-bnav-ico">${it.ico}</span><span>${it.lbl}</span></a>`
+      )
+      .join("");
+    document.body.appendChild(nav);
+
+    // Add 1-tap Install button into ⚙️ parent drawer if present & not yet standalone
+    if (!isStandalonePwa()) {
+      const mountInstall = () => {
+        const box = document.getElementById("xx-drawer-controls");
+        if (!box || document.getElementById("xx-btn-install-pwa")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "xx-btn-install-pwa";
+        btn.className = "xx-gear-btn";
+        btn.textContent = "📲 安装到手机桌面";
+        btn.addEventListener("click", openInstallGuide);
+        box.appendChild(btn);
+      };
+      setTimeout(mountInstall, 120);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMobileAppShell);
+  } else {
+    initMobileAppShell();
+  }
+
   global.XXCore = {
     SHARED_KEY,
     EYE_KEY,
@@ -921,5 +1016,6 @@
     exportFamilyBackup,
     importFamilyBackup,
     initMinimalChrome,
+    openInstallGuide,
   };
 })(window);
