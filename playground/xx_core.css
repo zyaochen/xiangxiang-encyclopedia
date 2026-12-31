@@ -313,6 +313,7 @@ body.xx-kid-mode .xx-kid-exit-bar {
   padding: 0.48rem 0.9rem;
   border-radius: 999px;
   border: 1.5px solid var(--line, #e6dac6);
+  background: var(--surface, #fffdf8);
   background: color-mix(in srgb, var(--surface, #fffdf8) 92%, transparent);
   color: var(--muted, #6c5a49);
   box-shadow: 0 6px 18px rgba(47, 38, 30, 0.16);
@@ -327,6 +328,7 @@ body.xx-kid-mode .xx-kid-exit-bar {
   top: 0;
   bottom: 0;
   width: 0%;
+  background: rgba(200, 90, 50, 0.26);
   background: color-mix(in srgb, var(--accent, #c85a32) 26%, transparent);
   pointer-events: none;
   transition: width 0.05s linear;
@@ -596,7 +598,9 @@ body.xx-reading-little .xx-bottom-nav {
   .modal-card {
     width: 100vw !important;
     max-width: 100vw !important;
+    height: 100vh !important;
     height: 100dvh !important;
+    max-height: 100vh !important;
     max-height: 100dvh !important;
     border-radius: 0 !important;
     border: none !important;
@@ -664,6 +668,7 @@ body.xx-reading-little .xx-bottom-nav {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.15rem;
     padding: 0.38rem 0.45rem calc(0.42rem + env(safe-area-inset-bottom));
+    background: var(--surface, #fffdf8);
     background: color-mix(in srgb, var(--surface, #fffdf8) 90%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
