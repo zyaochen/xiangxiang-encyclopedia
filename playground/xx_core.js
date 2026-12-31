@@ -945,7 +945,13 @@
   }
 
   function initMobileAppShell() {
-    if (!document.body || document.querySelector(".xx-bottom-nav")) return;
+    if (!document.body) return;
+    // When running inside single-app shell (xiangxiang/app.html), let outer shell own bottom nav
+    if (global.self !== global.top) {
+      document.body.classList.add("xx-embedded");
+      return;
+    }
+    if (document.querySelector(".xx-bottom-nav")) return;
     const p = location.pathname || "";
     const isLittle = p.includes("/little");
     const isLibrary = p.includes("library.html");

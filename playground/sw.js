@@ -1,6 +1,6 @@
 /* Dual-cache Service Worker for 想想的自然博物馆
    SHELL_CACHE refreshes on deploy; MEDIA_CACHE persists downloaded photos/audio/SVGs/chunks across updates. */
-const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v11";
+const SHELL_CACHE = "xiangxiang-encyclopedia-shell-v12";
 const MEDIA_CACHE = "xiangxiang-encyclopedia-media-v1";
 
 const CORE_ASSETS = [
